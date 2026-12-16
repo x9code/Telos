@@ -83,7 +83,7 @@ private const val MIN_INDENT_LENGTH = 90
         snapshotFlow { list.isScrollInProgress || notice }.collect { if (!it)save() }
     }
     if (notice) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(pagePadding())) {
+        Column(Modifier.pageScroll().padding(pagePadding())) {
             Title(e.title, 26)
             Primary(if (start.first > 0 || start.second > 0)"Continue reading" else "Start reading") { notice = false }
             Link("Full licence") { panel = if (panel == "Licence")"" else "Licence" }
@@ -103,11 +103,11 @@ private const val MIN_INDENT_LENGTH = 90
             }
         }
         when (panel) {
-            "Licence" -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(pagePadding())) {
+            "Licence" -> Column(Modifier.weight(1f).pageScroll().padding(pagePadding())) {
                 SelectionContainer { Prose(data.notice + "\n\n" + data.license, 15, 23, sans) }
             }
-            "Type" -> Column(Modifier.heightIn(max = 215.dp).verticalScroll(rememberScrollState())) { ReadingControls(s, vm) }
-            "Contents" -> LazyColumn(Modifier.weight(1f), contentPadding = pagePadding()) {
+            "Type" -> Column(Modifier.heightIn(max = 215.dp).pageScroll()) { ReadingControls(s, vm) }
+            "Contents" -> PageList(Modifier.weight(1f), contentPadding = pagePadding()) {
                 item { Item("Beginning") { jump(0) } }
                 items(data.headings) { i -> Item(blocks[i], "Passage " + (i + 1)) { jump(i) } }
                 item { Item("End") { jump(blocks.lastIndex) } }
@@ -119,7 +119,7 @@ private const val MIN_INDENT_LENGTH = 90
                     value = if (needle.isBlank())emptyList() else withContext(Dispatchers.Default) { blocks.indices.filter { blocks[it].contains(needle, true) } }
                 }
                 Meta("${results.size} matching passages")
-                LazyColumn(Modifier.weight(1f), contentPadding = pagePadding()) {
+                PageList(Modifier.weight(1f), contentPadding = pagePadding()) {
                     items(results) { i ->
                         val at = blocks[i].indexOf(query.trim(), ignoreCase = true).coerceAtLeast(0)
                         Item(blocks[i].drop((at - 35).coerceAtLeast(0)).take(120), "Passage " + (i + 1)) { jump(i) }
@@ -143,7 +143,7 @@ private const val MIN_INDENT_LENGTH = 90
         }
         val footer = Modifier.align(Alignment.BottomCenter).padding(bottom = LocalTabBarInset.current).height(controls)
         val padding = pagePadding(top = 18.dp, bottom = 18.dp + controls)
-        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = padding) {
+        PageList(Modifier.fillMaxSize(), state = list, contentPadding = padding) {
             itemsIndexed(blocks) { i, text ->
                 SelectionContainer {
                     if (i in headings) {

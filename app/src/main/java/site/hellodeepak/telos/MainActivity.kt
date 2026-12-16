@@ -260,7 +260,7 @@ private const val LIGHT_SURFACE = .4f
                             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                                 if (LocalReading.current) PageTurns(scroll) { scroll.viewportSize }
                                 val margin = if (LocalReading.current) s.number("margins").dp else 22.dp
-                                Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().verticalScroll(scroll).padding(horizontal = margin).padding(pagePadding())) {
+                                Column(Modifier.widthIn(max = 690.dp).fillMaxWidth().pageScroll(scroll).padding(horizontal = margin).padding(pagePadding())) {
                                     Gap(12)
                                     if (page !in tabs && !focus) {
                                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

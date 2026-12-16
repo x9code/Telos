@@ -47,7 +47,7 @@ class Configure : ComponentActivity() {
             val book = repo.book.await()
             setContent {
                 Paper(theme) {
-                    Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(22.dp)) {
+                    Column(Modifier.safeDrawingPadding().pageScroll().padding(22.dp)) {
                         WidgetEditor(id, book, theme) {
                             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
                             finish()

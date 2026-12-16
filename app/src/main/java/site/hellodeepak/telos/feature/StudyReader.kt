@@ -51,7 +51,7 @@ fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Ses
     }
     if (menu) {
         androidx.activity.compose.BackHandler { menu = false }
-        LazyColumn(contentPadding = pagePadding()) {
+        PageList(contentPadding = pagePadding()) {
             item {
                 Title("Reading size", 22)
                 Choices(listOf("17", "19", "22", "25"), size.toString()) { size = it.toInt() }
@@ -83,7 +83,7 @@ fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Ses
             color = accent
         )
     }
-    LazyColumn(state = state, contentPadding = pagePadding(top = 18.dp, bottom = 18.dp)) {
+    PageList(state = state, contentPadding = pagePadding(top = 18.dp, bottom = 18.dp)) {
         item {
             Meta(course.title, accent)
             Gap(10)

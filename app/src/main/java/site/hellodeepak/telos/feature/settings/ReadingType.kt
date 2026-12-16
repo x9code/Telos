@@ -76,7 +76,7 @@ internal fun State.lineSize() = number("size") + number("leading") + if (has("as
     Box(Modifier.fillMaxWidth().height(212.dp).clip(appShape())) {
         Paper(theme) {
             Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(
+                Modifier.pageScroll().padding(
                     horizontal = s.number("margins").dp,
                     vertical = 16.dp
                 )

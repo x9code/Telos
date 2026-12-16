@@ -93,7 +93,7 @@ fun Books(s: State, go: (String) -> Unit, savedOnly: Boolean, offline: Boolean =
             }
             value = subset
         }
-        LazyColumn(state = scroll, modifier = Modifier.fillMaxSize(), contentPadding = pagePadding()) {
+        PageList(state = scroll, modifier = Modifier.fillMaxSize(), contentPadding = pagePadding()) {
             item {
                 Title("Books")
                 Field("Title, author, subject or language", query) {

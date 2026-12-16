@@ -42,7 +42,7 @@ internal val goals = listOf(
     val scroll = rememberScrollState()
     LaunchedEffect(step) { scroll.scrollTo(0) }
     Arrival(step, s.has("still")) {
-        Column(Modifier.safeDrawingPadding().verticalScroll(scroll).padding(26.dp)) {
+        Column(Modifier.safeDrawingPadding().pageScroll(scroll).padding(26.dp)) {
             Gap(48)
             if (step == 0) {
                 Gap(48)

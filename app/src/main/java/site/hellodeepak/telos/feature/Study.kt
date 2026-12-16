@@ -99,7 +99,7 @@ fun StudyShelf(s: State, go: (String) -> Unit) {
 }
 
 @Composable fun Sources(index: StudyIndex) {
-    LazyColumn(contentPadding = pagePadding()) {
+    PageList(contentPadding = pagePadding()) {
         item {
             Title("Sources & licences")
             Prose("Adapted for Telos from three open textbooks. Text has been reformatted and abridged for offline reading. Illustrations, embedded resources and some activities are omitted. Tables appear as rows. Some diagrams are described in words. For missing illustrations and cross-references, consult the source.")
@@ -120,7 +120,7 @@ fun StudyShelf(s: State, go: (String) -> Unit) {
 
 @Composable fun CourseList(index: StudyIndex, course: Int, s: State, go: (String) -> Unit) {
     val lessons = index.data.units.filter { it.course == course }
-    LazyColumn(contentPadding = pagePadding()) {
+    PageList(contentPadding = pagePadding()) {
         item {
             Meta("COURSE " + (course + 1), accent)
             Title(index.data.courses[course].title, 28)
@@ -160,7 +160,7 @@ fun StudyShelf(s: State, go: (String) -> Unit) {
     fun top() {
         scope.launch { state.scrollToItem(0) }
     }
-    LazyColumn(state = state, contentPadding = pagePadding(bottom = 38.dp)) {
+    PageList(state = state, contentPadding = pagePadding(bottom = 38.dp)) {
         item {
             Title(
                 if (saved) {
@@ -229,7 +229,7 @@ private fun LazyListScope.studyResults(concepts: List<Concept>?, q: String, hits
         val q = query.normal()
         index.thinkers.filter { q in (it.name + it.question + index.units.getValue(it.lesson).title).normal() }
     }
-    LazyColumn(contentPadding = pagePadding(bottom = 28.dp)) {
+    PageList(contentPadding = pagePadding(bottom = 28.dp)) {
         item {
             Title("Thinker index", 28)
             Meta("Follow a question into a course passage. These are Telos prompts, not quotations.")

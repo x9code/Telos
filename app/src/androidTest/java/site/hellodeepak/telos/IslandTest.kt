@@ -1,14 +1,15 @@
 package site.hellodeepak.telos
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
@@ -23,13 +24,33 @@ import org.junit.Test
 class IslandTest {
     @get:Rule val rule = createComposeRule()
 
+    @Test fun topFadeFollowsScrollAndLeavesBodyUntouched() {
+        rule.setContent {
+            Paper("OLED") {
+                Box {
+                    Column(Modifier.size(144.dp).testTag("scroll").pageScroll()) {
+                        Box(Modifier.fillMaxWidth().height(640.dp).background(Color.White))
+                    }
+                }
+            }
+        }
+        val scroll = rule.onNodeWithTag("scroll")
+        assertTrue(scroll.captureToImage().toPixelMap()[10, 1].red > .95f)
+        scroll.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, 400f) }
+        val pixels = scroll.captureToImage().toPixelMap()
+        assertTrue(pixels[10, 1].red < .1f)
+        assertTrue(pixels[10, pixels.height / 2].red > .95f)
+        scroll.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -400f) }
+        assertTrue(scroll.captureToImage().toPixelMap()[10, 1].red > .95f)
+    }
+
     @Test fun pageScrollsBehindIslandAndLastRowClearsIt() {
         rule.setContent {
             Paper("Ivory") {
                 FloatingTabLayout(bottomBar = { Island("Today", true) {} }) {
                     Column(
                         Modifier.fillMaxSize().testTag("viewport")
-                            .verticalScroll(rememberScrollState()).padding(pagePadding())
+                            .pageScroll(rememberScrollState()).padding(pagePadding())
                     ) {
                         Spacer(Modifier.height(1600.dp))
                         Text("Last row")

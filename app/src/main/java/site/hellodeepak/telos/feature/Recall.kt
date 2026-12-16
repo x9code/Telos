@@ -51,7 +51,7 @@ fun Recall(index: StudyIndex, s: State, vm: Session, go: (String) -> Unit) {
         revealed = false
         scope.launch { scroll.scrollTo(0) }
     }
-    Column(Modifier.verticalScroll(scroll).padding(pagePadding())) {
+    Column(Modifier.pageScroll(scroll).padding(pagePadding())) {
         Title("Recall cards", 28)
         Gap()
         if (card == null) {
