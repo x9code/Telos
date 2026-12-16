@@ -1,13 +1,14 @@
 const root = document.documentElement;
 const theme = document.querySelector('.theme');
 const hero = document.querySelector('.phone img');
+const dayScreen = hero.getAttribute('src');
 const toggle = document.querySelector('.toggle');
 const nav = document.querySelector('nav');
 
 function setTheme(dark) {
   root.classList.toggle('dark', dark);
   theme.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
-  hero.src = dark ? 'screens/dark.png' : 'screens/today.png';
+  hero.src = dark ? dayScreen.replace('today.png', 'dark.png') : dayScreen;
   document.querySelector('meta[name="theme-color"]').content = dark ? '#23241f' : '#fbf8f1';
 }
 theme.hidden = false;
@@ -59,9 +60,24 @@ function showPhoto(index) {
   preview.alt = shot.querySelector('img').alt;
   viewer.querySelector('span').textContent = shot.textContent.trim();
 }
-shots.forEach((shot, index) => {
-  shot.onclick = event => {
-    if (!viewer.showModal || event.ctrlKey || event.metaKey) return;
+// The tour and gallery share one keyboard-accessible viewer.
+const steps = [...document.querySelectorAll('.tour-steps details')];
+for (const step of steps) {
+  step.querySelector('summary').onclick = event => {
+    event.preventDefault();
+    const stacked = getComputedStyle(step.querySelector('.tour-phone')).position === 'static';
+    if (stacked && step.open) {
+      step.open = false;
+      return;
+    }
+    for (const item of steps) item.open = item === step;
+    if (stacked) step.scrollIntoView({block: 'start'});
+  };
+}
+document.querySelectorAll('.tour-phone, .shot').forEach(link => {
+  link.onclick = event => {
+    const index = shots.findIndex(shot => shot.href === link.href);
+    if (index < 0 || !viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     showPhoto(index);
     viewer.showModal();

@@ -16,6 +16,7 @@
 <p align="center">
   Android 8.0+ &nbsp; · &nbsp; Works offline &nbsp; · &nbsp; No account or ads<br>
   <a href="https://github.com/x9code/Telos/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
+  <a href="#new-in-the-04-series">What’s new</a> &nbsp; · &nbsp;
   <a href="#install-on-android">Installation</a> &nbsp; · &nbsp;
   <a href="docs/PRIVACY.md">Privacy</a>
 </p>
@@ -23,61 +24,99 @@
 ## A day with Telos
 
 <p align="center">
-  <img src="docs/screens/today.png" width="31%" alt="Today in ivory with a question about courage">
+  <a href="docs/screens/0.4.1/today.png"><img src="docs/screens/0.4.1/today.png" width="31%" alt="An idea about courage from Aristotle and a question for the evening"></a>
   &nbsp;
-  <img src="docs/screens/study-shelf.png" width="31%" alt="Learn with philosophy courses and a shelf of offline books">
+  <a href="docs/screens/0.4.1/explore.png"><img src="docs/screens/0.4.1/explore.png" width="31%" alt="Search filters and philosopher profiles in Charcoal with the terracotta tab selected"></a>
   &nbsp;
-  <img src="docs/screens/book-paragraphs.png" width="31%" alt="The first book of Meditations with numbered passages and reading controls">
+  <a href="docs/screens/0.4.1/learn.png"><img src="docs/screens/0.4.1/learn.png" width="31%" alt="The course shelf, offline books and learning paths in Learn"></a>
 </p>
 
 > When have I confused taking a risk with being brave?
 
-That’s one of the questions you might find in **Today**. Read the idea behind it, open Aristotle’s *Nicomachean Ethics* in **Learn**, or take a minute to write about a risk you faced. Your reading position is saved if you want to return tomorrow.
+This is one question you might find on **Today**. Read the idea behind it, check the passage in Aristotle’s *Nicomachean Ethics*, then write about a risk you took. If the question stays with you, save it for tomorrow.
 
-### What you can do
-
-| | |
+| Open | What you can do |
 | --- | --- |
-| **Today** | Read a daily paraphrase, check the source passage, and explore one interpretation. Add the Daily Wisdom widget to your home screen. |
-| **Explore** | Search by thinker, school, or concept. Compare up to three perspectives on the same screen. |
-| **Learn** | Follow a course, read a classic, or try one of 20 Thought Lab dilemmas. Consider a second view before revising your answer. |
-| **Journal** | Start with a blank page or one of 15 writing templates. Tag, pin, and revisit entries as your thinking changes. |
-| **Library** | Collect favorite ideas, open saved books and course readings, and return to highlighted passages. |
+| **Today** | Choose your favorite philosophers and traditions. Reorder the day’s thought, question, practice and challenge. Add morning or evening reflections and set a reading goal. |
+| **Explore** | Search for a thinker, school or concept. Compare up to three perspectives side by side, or follow a question into a course. |
+| **Learn** | Pick a course, open a classic, or try one of 20 Thought Lab dilemmas. Set a daily target, preferred lesson length and difficulty, then schedule recall cards for spaced practice. |
+| **Journal** | Write from a blank page or one of 15 templates. Choose a writing font and autosave interval. Add tags and moods, pin entries, and revisit earlier reflections in the archive. |
+| **Library** | Organize saved ideas, books and course readings. Find a highlighted passage or pick up where you left off. |
+
+## New in the 0.4 series
 
 <p align="center">
-  <img src="docs/screens/explore.png" width="31%" alt="Explore in charcoal with search filters and philosopher profiles">
+  <a href="docs/screens/0.4.1/settings.png"><img src="docs/screens/0.4.1/settings.png" width="31%" alt="Searchable settings with a profile and categories for display and daily life"></a>
   &nbsp;
-  <img src="docs/screens/study-thinkers.png" width="31%" alt="Thinker index with questions about Sophie Olúwọlé, Patañjali, and Confucius">
+  <a href="docs/screens/0.4.1/navigation.png"><img src="docs/screens/0.4.1/navigation.png" width="31%" alt="Navigation and motion controls with an interactive Clear Liquid Glass preview"></a>
   &nbsp;
-  <img src="docs/screens/widget.png" width="31%" alt="Daily Wisdom widget preview with size, paper, and typography settings">
+  <a href="docs/screens/0.4.1/goal.png"><img src="docs/screens/0.4.1/goal.png" width="31%" alt="Daily thought selection, repeat avoidance and a ten-minute reading goal"></a>
 </p>
+
+**Search Settings from Today.** Find a control by name across 15 categories. Change your profile, interests, daily intention or startup tab without repeating onboarding. Reset one category without losing your notebook or reading progress.
+
+**Make the floating tabs your own.** Drag between tabs, change their order, or hide the bar while scrolling. Try clear glass, frosted glass, solid or minimal in the live preview. Adjust the selection bubble, reflections, motion and haptics. The active tab follows your accent in dark mode, too.
+
+**Choose a rhythm.** Set the daily refresh time, favor shorter or longer passages, and avoid recent thoughts. Choose weekdays, quiet hours and private previews for six kinds of reminders. Give each Daily Wisdom widget its own appearance, refresh schedule and tap action.
+
+[Try the settings tour](https://x9code.github.io/Telos/#personalize) · [See all 16 screenshots](https://x9code.github.io/Telos/#screenshots) · [Read the 0.4.1 release notes](https://github.com/x9code/Telos/releases/tag/v0.4.1)
 
 ## Inside the library
 
-**43 books are ready to read offline.** Open *Meditations*, the *Bhagavad Gita*, the *Analects*, or *On Liberty*. Jump to a chapter, find a passage, adjust the type and line spacing, or switch to Focus to hide the controls.
+<p align="center">
+  <a href="docs/screens/0.4.1/thinkers.png"><img src="docs/screens/0.4.1/thinkers.png" width="31%" alt="Questions about oral traditions and reasoning in the thinker index"></a>
+  &nbsp;
+  <a href="docs/screens/0.4.1/focus.png"><img src="docs/screens/0.4.1/focus.png" width="31%" alt="The first book of Meditations in Focus mode, with numbered paragraphs in serif type"></a>
+  &nbsp;
+  <a href="docs/screens/0.4.1/type-dark.png"><img src="docs/screens/0.4.1/type-dark.png" width="31%" alt="A reading sample above font, weight and spacing controls"></a>
+</p>
 
-**14 courses bring together 69 readings.** Start with classical Indian or Chinese philosophy, investigate free will, or study how ethical theories apply to technology. Each reading connects to a reflection question, a related lesson, and a companion book.
+**43 books are ready to read offline.** Open *Meditations*, the *Bhagavad Gita*, the *Analects*, or *On Liberty*. Jump to a chapter, search within a book, or hide the controls in Focus mode.
 
-**65 thinkers and 318 glossary entries** give you other ways into the material. Follow a question from the thinker index into a chapter, or try ten recall cards and review the definitions you missed.
+**14 courses bring together 69 readings.** Start with Indian or Chinese philosophy, investigate free will, or study how ethical theories apply to technology. Follow connections between 65 thinkers and 318 glossary entries. Choose a recall round length and return to the cards you missed.
 
-The searchable catalogue includes 3,746 Project Gutenberg records, including translations and alternate editions. Download additional titles when connected or import a matching plain-text edition. Availability and copyright status vary by country.
+**3,746 Project Gutenberg records** include translations and alternate editions. Download more titles when connected or import a matching plain-text edition. Choose Wi-Fi only, manage individual downloads and clear temporary files in **Books & storage**. Availability and copyright status vary by country.
 
 [Book sources and editions](docs/BOOKS.md) · [Course authors and licences](docs/STUDY.md) · [Daily reading sources](docs/CONTENT_SOURCES.md)
 
+### Reading and accessibility
+
+Preview fonts, weight, spacing, alignment and margins on a sample passage. Give the reader its own theme and brightness. Switch between continuous scrolling and page turns, use the volume buttons to navigate, and choose whether to resume your place.
+
+In **0.4.1**, scrolling text fades gently into the paper at the top of the screen. Returning to the top restores full contrast. High contrast or Reduce transparency turns the fade off.
+
+<p align="center">
+  <a href="docs/screens/0.4.1/appearance.png"><img src="docs/screens/0.4.1/appearance.png" width="31%" alt="Theme, accent, paper and typography controls in Charcoal"></a>
+  &nbsp;
+  <a href="docs/screens/0.4.1/widget-sage.png"><img src="docs/screens/0.4.1/widget-sage.png" width="31%" alt="Daily Wisdom preview on sage paper with size and layout options"></a>
+  &nbsp;
+  <a href="docs/screens/0.4.1/updates.png"><img src="docs/screens/0.4.1/updates.png" width="31%" alt="Telos 0.4.1 update preferences with a manual check and an automatic updates switch"></a>
+</p>
+
+Follow the system theme, choose Ivory, Charcoal or OLED, or schedule a change at night. Adjust text and interface scaling separately. Accessibility options include reading assistance, bold text, larger touch targets, reduced motion and a blue and orange palette.
+
 ## Install on Android
 
-1. [Download Telos.apk](https://github.com/x9code/Telos/releases/latest/download/Telos.apk) on your phone. You can download it without signing in to GitHub.
+1. [Download Telos.apk](https://github.com/x9code/Telos/releases/latest/download/Telos.apk) on your phone. Android 8.0 or newer is required. No GitHub account is needed.
 2. Open the file from **Downloads**. If Android asks, allow your browser or file manager to install apps from this source.
-3. Tap **Install**. You can turn the permission off again afterward.
+3. Tap **Install**. You can turn the permission off afterward.
 
-**Already using a public release?** Install the new APK over the current app. Starting with 0.4.0, open **Settings → App updates** and turn on **Automatic updates** to check daily and download on unmetered networks. Tap the notice on Today and approve the update in Android. Manual checks are available in the same place.
+### Update in place
+
+Already on a public release? Install the latest APK over the existing app and tap **Update**. Your local data stays in place.
+
+From 0.4.0 onward, open **Settings → App updates** to check manually or turn on **Automatic updates**. Telos checks GitHub daily on unmetered networks, downloads a newer version and verifies the file, version and signature. Tap the notice on Today or return to App updates to approve installation in Android.
 
 > [!IMPORTANT]
-> **Switching from a debug build?** First use **Settings → Encrypted backup** (under **Backup & data** on newer builds) and keep the backup file and password safe. The public APK uses a different signing key. Uninstalling the old app erases your local notebook. Restore your backup after installing the public release.
+> A debug build may use a different signing key. Save an encrypted backup outside the app and keep the passphrase safe before switching builds. Uninstalling clears local data, including local snapshots.
 
-### Your journal stays on your device
+### Your journal and backups
 
-Telos encrypts journal entries locally and offers an optional device credential lock. Your notes stay on your phone unless you export them. Reading history and preferences use ordinary app storage. Use an encrypted backup when changing phones. Journal backups are encrypted. A separate plain settings file contains only display and reader preferences.
+Telos encrypts journal entries on your device and blocks screenshots on private screens. Choose an app lock timeout, use a biometric or device credential on supported devices, hide recent app previews, and control reading and search history under **Privacy & security**.
+
+- **Moving phones** — Open **Settings → Backup & data → Encrypted backup**. Select journal entries, bookmarks or reading progress, then create a passphrase-protected file. Restore the file on the new device.
+- **Local recovery** — Schedule daily or weekly encrypted snapshots. Telos keeps the latest three on this device. These copies disappear on uninstall.
+- **Transferring preferences** — Export your appearance, navigation, reading and accessibility preferences separately. This plain settings file excludes personal information, journal entries and history.
 
 <details>
 <summary><strong>Add the Daily Wisdom widget</strong></summary>

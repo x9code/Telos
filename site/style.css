@@ -25,7 +25,7 @@ a,button{transition:background .2s,color .2s,transform .2s}
 header{border-bottom:1px solid var(--line);position:relative;z-index:3}
 .bar{min-height:86px;justify-content:space-between;position:relative}
 .brand{gap:9px;font:2.15rem/1 var(--serif);letter-spacing:-.055em;text-decoration:none}
-nav{gap:clamp(22px,3.6vw,58px);position:absolute;left:50%;transform:translateX(-50%)}
+nav{gap:clamp(18px,2.45vw,42px);position:absolute;left:50%;transform:translateX(-50%)}
 nav a,footer a,.more,.github,.release{text-decoration:none;font-size:.93rem;font-weight:500}
 nav a:hover,footer a:hover,.more:hover,.release:hover,.theme:hover,summary:hover{color:var(--rust)}
 .tools{gap:20px}
@@ -57,11 +57,11 @@ em{font-family:Georgia,'Times New Roman',serif;color:var(--rust);letter-spacing:
 .small span{padding-inline:6px}
 .hero-art{display:grid;place-items:center;transform:translateX(6%)}
 .phone{
-  width:clamp(228px,20vw,296px);padding:7px;position:relative;border-radius:15% / 7%;
+  width:clamp(228px,20vw,296px);padding:7px;position:relative;border-radius:10% / 4.6%;
   background:#181917;border:2px solid #555550;
   box-shadow:inset 0 0 0 2px #10110e,0 2px 2px #17170d42,0 16px 21px -10px #26150c5e,0 30px 60px var(--shadow)
 }
-.phone img{width:100%;height:auto;display:block;border-radius:12.8% / 5.8%}
+.phone img{width:100%;height:auto;display:block;border-radius:6.5% / 3%}
 .phone:before,.phone:after{position:absolute;content:"";background:#181917}
 .phone:before{width:3.5%;aspect-ratio:1;border-radius:50%;top:2.7%;left:48.25%}
 .phone:after{width:3px;height:10%;right:-4px;top:23%;border-radius:2px;box-shadow:0 79px #181917}
@@ -96,7 +96,7 @@ article p,details p{color:var(--muted);line-height:1.78;font-size:.96rem}
 .shot .icon{width:18px;color:#ddd7ca}
 dialog{background:transparent;border:none;padding:0;max-width:100%;max-height:100%;color:white;overflow:visible}
 dialog::backdrop{background:#10130ff0}
-dialog img{display:block;border-radius:20px;width:min(82vw,36dvh);height:auto;margin:auto}
+dialog img{display:block;border-radius:6% / 2.7%;width:min(82vw,36dvh);height:auto;margin:auto}
 dialog div{justify-content:space-between;margin-top:14px;gap:20px}
 .dismiss{position:fixed;right:16px;top:16px;background:#222}
 html:has(dialog[open]){overflow:hidden}
@@ -180,7 +180,7 @@ footer .brand img{width:34px;height:34px}
 }
 /* Match layout changes to the reader's chosen text size as well as the viewport. */
 body{container-type:inline-size}
-@container (max-width:52rem){
+@container (max-width:64rem){
   .bar{min-height:76px}
   .toggle{display:grid}
   nav{display:none;position:absolute;top:100%;transform:none;left:0;width:100%;background:var(--paper);padding:12px 6% 22px;box-shadow:0 18px 20px #1f130b12}
@@ -215,4 +215,47 @@ body{container-type:inline-size}
   .section,.end,dialog{overflow-wrap:anywhere}
   dialog{font-size:.7rem}
   .summary{font-size:1rem}
+}
+
+/* The expanded setting supplies its own screenshot, even without JavaScript. */
+.tour{background:var(--soft);border-top:1px solid var(--line)}
+.tour-layout{position:relative;display:grid;align-items:center;grid-template-columns:50% 1fr;min-height:820px}
+.tour-layout:before{
+  content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:43%;aspect-ratio:1;
+  border:1px solid color-mix(in srgb,var(--rust) 22%,transparent);border-radius:50%;
+  background:radial-gradient(circle at 47% 47%,color-mix(in srgb,var(--rust) 24%,transparent),transparent 72%)
+}
+.tour-intro{color:var(--muted);margin:20px 0 30px;max-width:31em;line-height:1.7}
+.tour summary{justify-content:flex-start;gap:18px;line-height:1.4;padding:16px 0}
+.tour summary span{color:var(--rust);font-size:.75rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.tour summary:after{margin-left:auto}
+.tour [open] summary{color:var(--rust)}
+.tour details p{padding:0 12px 22px 36px;max-width:35em}
+.tour-phone{
+  display:block;position:absolute;top:50%;right:21.5%;width:clamp(236px,22vw,284px);
+  transform:translate(50%,-50%);border-radius:6.5% / 3%;overflow:hidden;
+  box-shadow:0 18px 45px var(--shadow);cursor:zoom-in
+}
+.tour-phone img{display:block;width:100%;height:auto}
+.gallery-note{margin-top:14px;color:#d3d5ca;font-size:.88rem}
+dialog div{max-width:92vw}
+dialog button{flex-shrink:0}
+dialog span{text-align:center}
+@media(prefers-reduced-motion:no-preference){
+  .tour [open] img{animation:show-screen .32s ease-out}
+  @keyframes show-screen{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+@container (max-width:47rem){
+  .tour-layout{display:block;min-height:0}
+  .tour-layout:before{display:none}
+  .tour details p{padding-left:0}
+  .tour-phone{position:static;transform:none;margin:0 auto 28px;width:min(71%,224px)}
+  .tour summary{gap:12px}
+  .gallery-note{max-width:23em}
+}
+@container (max-width:28rem){
+  .gallery-head{flex-wrap:wrap;gap:18px}
+  .tour summary{font-size:1rem}
+  .gallery-head .arrows{width:100%;justify-content:flex-start}
+  dialog div{gap:8px}
 }

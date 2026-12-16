@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Telos — Philosophy reader &amp; private journal for Android</title>
-  <meta name="description" content="Explore philosophy with 43 offline books, 14 courses, and daily questions for your private journal. Download Telos for Android. No ads or account.">
+  <meta name="description" content="Read 43 offline books, explore 14 philosophy courses and keep an encrypted journal. Personalize your daily questions, reading and widgets. Download Telos for Android. No ads or account.">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="canonical" href="https://x9code.github.io/Telos/">
   <link rel="icon" href="sunrise.svg">
   <link rel="preload" as="font" href="sourceserif4.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.4.1">
+  <script src="site.js?v=0.4.1" defer></script>
 </head>
 <body id="home">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -39,6 +39,7 @@
       <a href="#home" class="brand"><img width="42" height="42" src="sunrise.svg" alt="">Telos</a>
       <nav id="navigation" aria-label="Main">
         <a href="#features">Features</a>
+        <a href="#personalize">Settings</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -65,7 +66,7 @@
         </div>
         <div class="hero-art">
           <div class="phone">
-            <img fetchpriority="high" width="1080" height="2400" src="screens/today.png" alt="Telos Today screen with a daily reflection and a question about courage">
+            <img fetchpriority="high" width="1080" height="2400" src="screens/0.4.1/today.png" alt="Today in Telos, with an idea from Aristotle and a question about courage">
           </div>
         </div>
       </div>
@@ -78,40 +79,93 @@
         <div><dt><svg class="icon glossary" aria-hidden="true"><use href="#i-glossary"/></svg>Glossary entries</dt><dd>318</dd></div>
       </dl>
     </div>
-    <section class="wrap section" id="features">
+    <section class="wrap section" id="features" aria-labelledby="feature-title">
       <p class="eyebrow">Features</p>
-      <h2>From reading to reflection.</h2>
+      <h2 id="feature-title">From reading to reflection.</h2>
       <div class="features">
         <article>
           <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <h3>Begin with a question</h3>
-          <p>Read a daily paraphrase, see the passage behind it, and take a question into your day. Add the Daily Wisdom widget to your home screen for a quieter reminder.</p>
+          <h3>Start with a question</h3>
+          <p>Read a daily thought in your own time. See the source passage behind each paraphrase, try a small practice, or take the question into your journal.</p>
         </article>
         <article>
           <svg class="icon compass" aria-hidden="true"><use href="#i-compass"/></svg>
           <h3>Compare perspectives</h3>
-          <p>What does it mean to live well? Compare up to three thinkers, or follow a question from the thinker index to the passage that explores it.</p>
+          <p>What does it mean to live well? Compare up to three perspectives side by side. Follow a thinker’s question into a course reading or look up a term in the glossary.</p>
         </article>
         <article>
           <svg class="icon courses" aria-hidden="true"><use href="#i-courses"/></svg>
-          <h3>Study at your own pace</h3>
-          <p>Work through 69 readings across 14 courses. Test an idea in one of 20 thought experiments, then revisit unfamiliar terms with recall cards.</p>
+          <h3>Learn at your own pace</h3>
+          <p>Choose from 69 readings across 14 courses and 20 thought experiments. Set a daily target, pick a lesson length and difficulty, and schedule recall cards for spaced practice.</p>
         </article>
         <article>
           <svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg>
-          <h3>Read the classics offline</h3>
-          <p>Open Meditations, the Bhagavad Gita, or the Analects. Find a passage, change the type size, and pick up where you left off.</p>
+          <h3>Build an offline library</h3>
+          <p>Start with 43 included books. Search 3,746 Project Gutenberg catalogue records, download more editions over Wi-Fi, and keep your favorite passages together with bookmarks and highlights.</p>
         </article>
         <article>
           <svg class="icon pen" aria-hidden="true"><use href="#i-pen"/></svg>
           <h3>Keep a private journal</h3>
-          <p>Start with a blank page or one of 15 templates. Telos encrypts entries on your device. You can lock the app with your device credential and export an encrypted backup.</p>
+          <p>Start with a blank page or one of 15 templates. Choose a writing font, tags, mood tracking and autosave interval. Telos encrypts entries on your device and lets you lock the app.</p>
         </article>
         <article>
           <svg class="icon widget" aria-hidden="true"><use href="#i-widget"/></svg>
-          <h3>Make it your own</h3>
-          <p>Choose a light or dark theme, adjust reading preferences, and customize your home screen widget with a paper color, layout, and daily refresh time.</p>
+          <h3>Bring an idea home</h3>
+          <p>Keep a Daily Wisdom widget in sync with Today, or give each widget its own schedule. Preview sizes, change the paper, type and corners, and choose what a tap opens.</p>
         </article>
+      </div>
+    </section>
+    <section class="tour" id="personalize" aria-labelledby="tour-title">
+      <div class="wrap section tour-layout">
+        <div class="tour-copy">
+          <p class="eyebrow">Settings tour</p>
+          <h2 id="tour-title">Telos, <em>your way.</em></h2>
+          <p class="tour-intro">Open Settings from Today to choose your startup screen, tune the reader and explore 15 categories.</p>
+          <div class="tour-steps">
+            <details name="tour" open>
+              <summary><span aria-hidden="true">01</span>Find a setting</summary>
+              <p>Search for a control by name, update your experience level and interests, or reset a category without losing saved work.</p>
+              <a class="tour-phone" href="screens/0.4.1/settings.png" aria-label="Enlarge screenshot for find a setting">
+                <img loading="lazy" width="1080" height="2400" src="screens/0.4.1/settings.png" alt="Searchable settings with a profile and categories for display and daily life">
+              </a>
+            </details>
+            <details name="tour">
+              <summary><span aria-hidden="true">02</span>Shape your day</summary>
+              <p>Choose philosophers and traditions, set a reading goal and rearrange Today. Schedule up to six reminders by weekday, with quiet hours and private previews.</p>
+              <a class="tour-phone" href="screens/0.4.1/goal.png" aria-label="Enlarge screenshot for shape your day">
+                <img loading="lazy" width="1080" height="2400" src="screens/0.4.1/goal.png" alt="Daily thought selection, repeat avoidance and a ten-minute reading goal">
+              </a>
+            </details>
+            <details name="tour">
+              <summary><span aria-hidden="true">03</span>Choose your colors</summary>
+              <p>Follow your device theme or choose Ivory, Charcoal or OLED. Schedule a night theme and adjust the accent, paper tone, typography, spacing and corner shape.</p>
+              <a class="tour-phone" href="screens/0.4.1/appearance.png" aria-label="Enlarge the appearance settings">
+                <img loading="lazy" width="1080" height="2400" src="screens/0.4.1/appearance.png" alt="Theme, accent, paper and typography controls in Charcoal">
+              </a>
+            </details>
+            <details name="tour">
+              <summary><span aria-hidden="true">04</span>Make the tabs yours</summary>
+              <p>Try the live preview, drag between tabs and change their order. Choose clear or frosted glass, solid or minimal. The selected tab follows your accent in dark mode, too.</p>
+              <a class="tour-phone" href="screens/0.4.1/navigation.png" aria-label="Enlarge screenshot for make the tabs yours">
+                <img loading="lazy" width="1080" height="2400" src="screens/0.4.1/navigation.png" alt="Navigation and motion controls with an interactive Clear Liquid Glass preview">
+              </a>
+            </details>
+            <details name="tour">
+              <summary><span aria-hidden="true">05</span>Set the page</summary>
+              <p>Preview fonts, spacing and margins. Choose a reader theme and brightness. Scroll continuously or turn pages with the volume buttons. As you scroll, the text fades gently at the top.</p>
+              <a class="tour-phone" href="screens/0.4.1/type-dark.png" aria-label="Enlarge screenshot for set the page">
+                <img loading="lazy" width="1080" height="2400" src="screens/0.4.1/type-dark.png" alt="A reading sample above font, weight and spacing controls">
+              </a>
+            </details>
+            <details name="tour">
+              <summary><span aria-hidden="true">06</span>Keep Telos up to date</summary>
+              <p>Check GitHub from Settings → App updates. Turn on Automatic updates for daily checks and verified downloads on unmetered networks. Tap the notice on Today and approve the update in Android.</p>
+              <a class="tour-phone" href="screens/0.4.1/updates.png" aria-label="Enlarge screenshot for keep telos up to date">
+                <img loading="lazy" width="1080" height="2400" src="screens/0.4.1/updates.png" alt="Telos 0.4.1 update preferences with a manual check and an automatic updates switch">
+              </a>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
     <section class="gallery section" id="screenshots">
@@ -120,6 +174,7 @@
           <div>
             <p class="eyebrow">Screenshots</p>
             <h2>Inside Telos.</h2>
+            <p class="gallery-note">16 screens from Telos 0.4.1 · Select one to enlarge</p>
           </div>
           <div class="arrows">
             <button type="button" aria-controls="strip" aria-label="Previous screenshots"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
@@ -127,29 +182,69 @@
           </div>
         </div>
         <div class="strip" id="strip" tabindex="0" role="region" aria-label="App screenshots">
-          <a class="shot" href="screens/today.png">
-            <img loading="lazy" src="screens/today.png" alt="A reflection on courage inspired by Aristotle" width="1080" height="2400">
+          <a class="shot" id="screen-today" href="screens/0.4.1/today.png">
+            <img loading="lazy" src="screens/0.4.1/today.png" alt="An idea about courage from Aristotle and a question for the evening" width="1080" height="2400">
             <span>Today <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
           </a>
-          <a class="shot" href="screens/explore.png">
-            <img loading="lazy" src="screens/explore.png" alt="A searchable index of philosophers and their traditions" width="1080" height="2400">
-            <span>Explore <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
-          </a>
-          <a class="shot" href="screens/study-shelf.png">
-            <img loading="lazy" src="screens/study-shelf.png" alt="Course progress and the offline bookshelf" width="1080" height="2400">
+          <a class="shot" id="screen-learn" href="screens/0.4.1/learn.png">
+            <img loading="lazy" src="screens/0.4.1/learn.png" alt="The course shelf, offline books and learning paths in Learn" width="1080" height="2400">
             <span>Learn <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
           </a>
-          <a class="shot" href="screens/book-paragraphs.png">
-            <img loading="lazy" src="screens/book-paragraphs.png" alt="The first book of Meditations with numbered passages" width="1080" height="2400">
-            <span>Reader <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          <a class="shot" id="screen-explore" href="screens/0.4.1/explore.png">
+            <img loading="lazy" src="screens/0.4.1/explore.png" alt="Search filters and philosopher profiles in Charcoal with the terracotta tab selected" width="1080" height="2400">
+            <span>Explore <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
           </a>
-          <a class="shot" href="screens/journal.png">
-            <img loading="lazy" src="screens/journal.png" alt="Journal tools and a sample entry on a test device" width="1080" height="2400">
-            <span>Journal <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          <a class="shot" id="screen-focus" href="screens/0.4.1/focus.png">
+            <img loading="lazy" src="screens/0.4.1/focus.png" alt="The first book of Meditations in Focus mode, with numbered paragraphs in serif type" width="1080" height="2400">
+            <span>Focus mode <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
           </a>
-          <a class="shot" href="screens/widget.png">
-            <img loading="lazy" src="screens/widget.png" alt="Daily Wisdom widget appearance and size controls" width="1080" height="2400">
+          <a class="shot" id="screen-settings" href="screens/0.4.1/settings.png">
+            <img loading="lazy" src="screens/0.4.1/settings.png" alt="Searchable settings with a profile and categories for display and daily life" width="1080" height="2400">
+            <span>Settings <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-navigation" href="screens/0.4.1/navigation.png">
+            <img loading="lazy" src="screens/0.4.1/navigation.png" alt="Navigation and motion controls with an interactive Clear Liquid Glass preview" width="1080" height="2400">
+            <span>Glass tabs <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-appearance" href="screens/0.4.1/appearance.png">
+            <img loading="lazy" src="screens/0.4.1/appearance.png" alt="Theme, accent, paper and typography controls in Charcoal" width="1080" height="2400">
+            <span>Appearance <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-goal" href="screens/0.4.1/goal.png">
+            <img loading="lazy" src="screens/0.4.1/goal.png" alt="Daily thought selection, repeat avoidance and a ten-minute reading goal" width="1080" height="2400">
+            <span>Daily goals <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-type-dark" href="screens/0.4.1/type-dark.png">
+            <img loading="lazy" src="screens/0.4.1/type-dark.png" alt="A reading sample above font, weight and spacing controls" width="1080" height="2400">
+            <span>Reading <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-widget-sage" href="screens/0.4.1/widget-sage.png">
+            <img loading="lazy" src="screens/0.4.1/widget-sage.png" alt="Daily Wisdom preview on sage paper with size and layout options" width="1080" height="2400">
             <span>Widget <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-thinkers" href="screens/0.4.1/thinkers.png">
+            <img loading="lazy" src="screens/0.4.1/thinkers.png" alt="Questions about oral traditions and reasoning in the thinker index" width="1080" height="2400">
+            <span>Thinker index <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-learning" href="screens/0.4.1/learning.png">
+            <img loading="lazy" src="screens/0.4.1/learning.png" alt="Daily learning target, course recommendations, difficulty and recall schedule" width="1080" height="2400">
+            <span>Learning <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-access" href="screens/0.4.1/access.png">
+            <img loading="lazy" src="screens/0.4.1/access.png" alt="High contrast, larger touch targets, text scaling and reading assistance" width="1080" height="2400">
+            <span>Accessibility <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-fade" href="screens/0.4.1/fade.png">
+            <img loading="lazy" src="screens/0.4.1/fade.png" alt="Text in Meditations fading at the top of the reading area during a scroll" width="1080" height="2400">
+            <span>Scrolling <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-updates" href="screens/0.4.1/updates.png">
+            <img loading="lazy" src="screens/0.4.1/updates.png" alt="Telos 0.4.1 update preferences with a manual check and an automatic updates switch" width="1080" height="2400">
+            <span>App updates <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" id="screen-dark" href="screens/0.4.1/dark.png">
+            <img loading="lazy" src="screens/0.4.1/dark.png" alt="Today in Charcoal with the active tab in the app accent" width="1080" height="2400">
+            <span>After dark <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
           </a>
         </div>
       </div>
@@ -160,11 +255,13 @@
         <h2>Before you begin.</h2>
       </div>
       <div>
-        <details><summary>How do I install Telos?</summary><p>On an Android 8.0 or newer device, <a href="https://github.com/x9code/Telos/releases/latest/download/Telos.apk">download Telos.apk</a> and open it from Downloads. If prompted, allow your browser or file manager to install apps from this source. Tap Install. You can turn the permission off again afterward. No GitHub account is required.</p></details>
-        <details><summary>Can I read without an internet connection?</summary><p>Yes. All courses, the glossary, journal, and 43 included books work offline. You’ll need a connection to download more books from the searchable catalogue of 3,746 Project Gutenberg records. <a href="https://github.com/x9code/Telos/blob/main/docs/BOOKS.md">See book sources and availability</a>.</p></details>
-        <details><summary>Is my journal private?</summary><p>Telos encrypts your entries on your device. There’s no account, analytics, or automatic cloud upload. Use Settings → Encrypted backup before changing phones or uninstalling. Keep your backup and password safe. Markdown exports are plain text. <a href="https://github.com/x9code/Telos/blob/main/docs/PRIVACY.md">Read the privacy notes</a>.</p></details>
-        <details><summary>How do I update the app?</summary><p>Install the <a href="https://github.com/x9code/Telos/releases/latest">latest public release</a> over your previous public release. If you’re switching from a debug build, save an encrypted backup first. Android requires you to remove the differently signed build, which erases local data. Restore your backup after installing.</p></details>
-        <details><summary>Where do the readings come from?</summary><p>The daily reflections use original paraphrases with <a href="https://github.com/x9code/Telos/blob/main/docs/CONTENT_SOURCES.md">source references</a>. The courses adapt open textbooks from OpenStax and the Rebus Community. <a href="https://github.com/x9code/Telos/blob/main/docs/STUDY.md">See course credits and licences</a>.</p></details>
+        <details><summary>How do I install Telos?</summary><p>On Android 8.0 or newer, <a href="https://github.com/x9code/Telos/releases/latest/download/Telos.apk">download Telos.apk</a> and open it from Downloads. If prompted, allow your browser or file manager to install apps from this source. Tap Install. You can turn the permission off afterward. No GitHub account is required.</p></details>
+        <details><summary>How do I get updates?</summary><p>Open <strong>Settings → App updates</strong> to check manually. Turn on Automatic updates for daily checks and downloads on unmetered networks. Telos verifies each new APK. Tap the notice on Today and approve installation in Android. You can also install the <a href="https://github.com/x9code/Telos/releases/latest">latest public release</a> over a previous public release without uninstalling.</p><p>A debug build may use a different signing key. Save an encrypted backup outside Telos before switching. Uninstalling deletes local data.</p></details>
+        <details><summary>What works offline?</summary><p>The journal, daily thoughts, courses, glossary and 43 included books work offline. You need a connection for updates and additional downloads. Manage books, Wi-Fi preferences and temporary files in Settings → Books &amp; storage. <a href="https://github.com/x9code/Telos/blob/main/docs/BOOKS.md">See book sources and availability</a>.</p></details>
+        <details><summary>How do I protect my journal?</summary><p>Telos encrypts entries locally and blocks screenshots on private screens. In Privacy &amp; security, choose when the app locks, hide it from recent app previews, and manage reading and search history. On compatible devices, unlock with a biometric or your device credential. No account, analytics or automatic cloud upload. <a href="https://github.com/x9code/Telos/blob/main/docs/PRIVACY.md">Read the privacy notes</a>.</p></details>
+        <details><summary>How do I move to another phone?</summary><p>Go to <strong>Settings → Backup &amp; data → Encrypted backup</strong>. Choose your journal, bookmarks or progress, save the file outside the app, and keep the passphrase safe. Open that backup on the new phone to restore it. You can transfer display preferences separately.</p><p>For recovery on this device, schedule daily or weekly encrypted snapshots. Telos keeps the latest three. These local copies are lost on uninstall.</p></details>
+        <details><summary>Can I change the text and motion?</summary><p>Adjust text and interface scaling, choose bold text or high contrast, and enlarge touch targets under Accessibility. Reading assistance adds space between letters and lines. The top fade turns off with High contrast or Reduce transparency. Reduce motion simplifies transitions.</p></details>
+        <details><summary>Where do the readings come from?</summary><p>Daily reflections use original paraphrases with <a href="https://github.com/x9code/Telos/blob/main/docs/CONTENT_SOURCES.md">source references</a>. Courses adapt open textbooks from OpenStax and the Rebus Community. <a href="https://github.com/x9code/Telos/blob/main/docs/STUDY.md">See course credits and licences</a>.</p></details>
       </div>
     </section>
     <section class="end">
