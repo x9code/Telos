@@ -1,0 +1,41 @@
+name: Publish Telos website
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'docs/screens/**'
+      - 'docs/*OFL.txt'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Include app screenshots and font licences
+        run: |
+          mkdir site/screens
+          cp docs/screens/{today,dark,explore,study-shelf,book-paragraphs,journal,widget}.png site/screens/
+          cp docs/*OFL.txt site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

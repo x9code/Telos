@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telos — Philosophy reader &amp; private journal for Android</title>
+  <meta name="description" content="Explore philosophy with 43 offline books, 14 courses, and daily questions for your private journal. Download Telos for Android. No ads or account.">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="canonical" href="https://x9code.github.io/Telos/">
+  <link rel="icon" href="sunrise.svg">
+  <link rel="preload" as="font" href="sourceserif4.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="i-courses" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8zm4 3v6q6 5 12 0v-6m4-3v8"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><path d="M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21a8 7 0 0 1 16 0m-1-17q6 4 0 8m2 3q3 2 3 6"/></symbol>
+    <symbol id="i-glossary" viewBox="0 0 24 24"><path d="M5 18a3 3 0 0 1 3-3h12V3H8a3 3 0 0 0-3 3zm0 0a3 3 0 0 0 3 3h12m-2-6v6M10 7h6m-6 4h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-read" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM8 4v16m4-11h5m-5 4h5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1 1-5Zm10-10 4 4M4 16l4 4"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 16l2-6 6-2-2 6Z"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-7 7M10 21H3v-7m0 7 7-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M8 21v-3.4c-3.4 1-4-1.6-4-1.6-.6-1.3-1.5-1.6-1.5-1.6M16 21v-3.7c0-1-.3-1.6-.8-2.1 3.2-.4 6.5-1.5 6.5-7a5.5 5.5 0 0 0-1.5-3.8c.2-1 .1-2-.4-3-1.7-.3-3.7 1.1-4.4 1.6a15 15 0 0 0-6.8 0C7 2 5.7 1.3 4.2 1.4c-.5 1-.6 2-.4 3a5.5 5.5 0 0 0-1.5 3.8c0 5.5 3.3 6.6 6.5 7-.5.5-.8 1.1-.8 2.1"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#home" class="brand"><img width="42" height="42" src="sunrise.svg" alt="">Telos</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="tools">
+        <button class="theme" hidden type="button" aria-label="Use dark theme"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <a href="https://github.com/x9code/Telos" class="github"><svg class="icon github-icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a>
+        <button class="toggle" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="landscape"></div>
+      <div class="wrap intro">
+        <div class="copy">
+          <p class="eyebrow">Philosophy for Android</p>
+          <h1 id="headline">The art of living<br><em>deliberately.</em></h1>
+          <p class="summary">Read the classics, explore a daily question, and write what you think in a private journal. All offline.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/x9code/Telos/releases/latest/download/Telos.apk"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg> Download APK</a>
+            <a class="more" href="#screenshots">See screenshots <svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></a>
+          </div>
+          <p class="small">Android 8.0+ <span>·</span> No account <span>·</span> No ads</p>
+        </div>
+        <div class="hero-art">
+          <div class="phone">
+            <img fetchpriority="high" width="1080" height="2400" src="screens/today.png" alt="Telos Today screen with a daily reflection and a question about courage">
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="numbers">
+      <dl class="wrap">
+        <div><dt><svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg>Offline books</dt><dd>43</dd></div>
+        <div><dt><svg class="icon courses" aria-hidden="true"><use href="#i-courses"/></svg>Guided courses</dt><dd>14</dd></div>
+        <div><dt><svg class="icon people" aria-hidden="true"><use href="#i-people"/></svg>Thinkers</dt><dd>65</dd></div>
+        <div><dt><svg class="icon glossary" aria-hidden="true"><use href="#i-glossary"/></svg>Glossary entries</dt><dd>318</dd></div>
+      </dl>
+    </div>
+    <section class="wrap section" id="features">
+      <p class="eyebrow">Features</p>
+      <h2>From reading to reflection.</h2>
+      <div class="features">
+        <article>
+          <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <h3>Begin with a question</h3>
+          <p>Read a daily paraphrase, see the passage behind it, and take a question into your day. Add the Daily Wisdom widget to your home screen for a quieter reminder.</p>
+        </article>
+        <article>
+          <svg class="icon compass" aria-hidden="true"><use href="#i-compass"/></svg>
+          <h3>Compare perspectives</h3>
+          <p>What does it mean to live well? Compare up to three thinkers, or follow a question from the thinker index to the passage that explores it.</p>
+        </article>
+        <article>
+          <svg class="icon courses" aria-hidden="true"><use href="#i-courses"/></svg>
+          <h3>Study at your own pace</h3>
+          <p>Work through 69 readings across 14 courses. Test an idea in one of 20 thought experiments, then revisit unfamiliar terms with recall cards.</p>
+        </article>
+        <article>
+          <svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg>
+          <h3>Read the classics offline</h3>
+          <p>Open Meditations, the Bhagavad Gita, or the Analects. Find a passage, change the type size, and pick up where you left off.</p>
+        </article>
+        <article>
+          <svg class="icon pen" aria-hidden="true"><use href="#i-pen"/></svg>
+          <h3>Keep a private journal</h3>
+          <p>Start with a blank page or one of 15 templates. Telos encrypts entries on your device. You can lock the app with your device credential and export an encrypted backup.</p>
+        </article>
+        <article>
+          <svg class="icon widget" aria-hidden="true"><use href="#i-widget"/></svg>
+          <h3>Make it your own</h3>
+          <p>Choose a light or dark theme, adjust reading preferences, and customize your home screen widget with a paper color, layout, and daily refresh time.</p>
+        </article>
+      </div>
+    </section>
+    <section class="gallery section" id="screenshots">
+      <div class="wrap">
+        <div class="gallery-head">
+          <div>
+            <p class="eyebrow">Screenshots</p>
+            <h2>Inside Telos.</h2>
+          </div>
+          <div class="arrows">
+            <button type="button" aria-controls="strip" aria-label="Previous screenshots"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button type="button" aria-controls="strip" aria-label="Next screenshots"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="strip" id="strip" tabindex="0" role="region" aria-label="App screenshots">
+          <a class="shot" href="screens/today.png">
+            <img loading="lazy" src="screens/today.png" alt="A reflection on courage inspired by Aristotle" width="1080" height="2400">
+            <span>Today <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" href="screens/explore.png">
+            <img loading="lazy" src="screens/explore.png" alt="A searchable index of philosophers and their traditions" width="1080" height="2400">
+            <span>Explore <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" href="screens/study-shelf.png">
+            <img loading="lazy" src="screens/study-shelf.png" alt="Course progress and the offline bookshelf" width="1080" height="2400">
+            <span>Learn <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" href="screens/book-paragraphs.png">
+            <img loading="lazy" src="screens/book-paragraphs.png" alt="The first book of Meditations with numbered passages" width="1080" height="2400">
+            <span>Reader <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" href="screens/journal.png">
+            <img loading="lazy" src="screens/journal.png" alt="Journal tools and a sample entry on a test device" width="1080" height="2400">
+            <span>Journal <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+          <a class="shot" href="screens/widget.png">
+            <img loading="lazy" src="screens/widget.png" alt="Daily Wisdom widget appearance and size controls" width="1080" height="2400">
+            <span>Widget <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section faq" id="faq">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Before you begin.</h2>
+      </div>
+      <div>
+        <details><summary>How do I install Telos?</summary><p>On an Android 8.0 or newer device, <a href="https://github.com/x9code/Telos/releases/latest/download/Telos.apk">download Telos.apk</a> and open it from Downloads. If prompted, allow your browser or file manager to install apps from this source. Tap Install. You can turn the permission off again afterward. No GitHub account is required.</p></details>
+        <details><summary>Can I read without an internet connection?</summary><p>Yes. All courses, the glossary, journal, and 43 included books work offline. You’ll need a connection to download more books from the searchable catalogue of 3,746 Project Gutenberg records. <a href="https://github.com/x9code/Telos/blob/main/docs/BOOKS.md">See book sources and availability</a>.</p></details>
+        <details><summary>Is my journal private?</summary><p>Telos encrypts your entries on your device. There’s no account, analytics, or automatic cloud upload. Use Settings → Encrypted backup before changing phones or uninstalling. Keep your backup and password safe. Markdown exports are plain text. <a href="https://github.com/x9code/Telos/blob/main/docs/PRIVACY.md">Read the privacy notes</a>.</p></details>
+        <details><summary>How do I update the app?</summary><p>Install the <a href="https://github.com/x9code/Telos/releases/latest">latest public release</a> over your previous public release. If you’re switching from a debug build, save an encrypted backup first. Android requires you to remove the differently signed build, which erases local data. Restore your backup after installing.</p></details>
+        <details><summary>Where do the readings come from?</summary><p>The daily reflections use original paraphrases with <a href="https://github.com/x9code/Telos/blob/main/docs/CONTENT_SOURCES.md">source references</a>. The courses adapt open textbooks from OpenStax and the Rebus Community. <a href="https://github.com/x9code/Telos/blob/main/docs/STUDY.md">See course credits and licences</a>.</p></details>
+      </div>
+    </section>
+    <section class="end">
+      <img src="sunrise.svg" width="55" height="55" alt="">
+      <h2>One question a day.</h2>
+      <a class="button" href="https://github.com/x9code/Telos/releases/latest/download/Telos.apk"><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg> Download APK</a>
+      <a class="release" href="https://github.com/x9code/Telos/releases/latest">Release notes &amp; checksum <svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#home" class="brand"><img width="42" height="42" src="sunrise.svg" alt="">Telos</a>
+    <a href="https://github.com/x9code/Telos">GitHub</a>
+    <a href="https://github.com/x9code/Telos/blob/main/docs/PRIVACY.md">Privacy</a>
+    <a href="https://github.com/x9code/Telos/issues">Feedback</a>
+  </footer>
+  <dialog aria-label="Screenshot viewer">
+    <button type="button" class="dismiss" aria-label="Close viewer"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img alt="">
+    <div>
+      <button type="button" aria-label="Previous screenshot"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next screenshot"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
