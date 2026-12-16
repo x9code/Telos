@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="268" viewBox="0 0 1100 268" role="img" aria-labelledby="title">
+  <title id="title">Telos — The art of living deliberately</title>
+  <defs>
+    <clipPath id="paper"><rect width="1100" height="268" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#paper)">
+    <rect width="1100" height="268" fill="#faf7ef"/>
+    <g fill="none" stroke="#bd6d4a" stroke-width="1.2" opacity=".48">
+      <circle cx="979" cy="280" r="235"/>
+      <circle cx="979" cy="280" r="217"/>
+      <circle cx="979" cy="280" r="199"/>
+      <circle cx="979" cy="280" r="181"/>
+    </g>
+    <circle cx="979" cy="280" r="162" fill="#c05c39"/>
+    <path d="M0 95 Q76 103 177 172 T422 268 H0Z" fill="#eadbcb"/>
+    <path d="M0 155 Q116 124 254 229 L368 268 H0Z" fill="#d2ad92"/>
+    <path d="M0 202 Q71 155 183 220 T436 268 H0Z" fill="#a94c32"/>
+    <path d="M590 268 Q722 243 800 200 T938 192 T1100 174 V268Z" fill="#ddbaa0"/>
+    <path d="M695 268 Q810 189 915 220 T1100 170 V268Z" fill="#894432"/>
+    <path d="M0 231 Q91 204 163 245 L240 268 H0Z M812 268 Q885 239 940 242 T1100 216 V268Z" fill="#393e34"/>
+    <g transform="translate(496 -2)" fill="none" stroke="#aa4528" stroke-width="3.2" stroke-linecap="round">
+      <path d="M74 34 A28 28 0 1 0 81 47 M34 59 H74 M42 59 A12 12 0 0 1 66 59 M48 66 H60"/>
+    </g>
+    <g fill="#272721" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+      <text x="550" y="168" font-size="104" letter-spacing="-3">Telos</text>
+      <text x="550" y="218" font-style="italic" font-size="32">The art of living deliberately</text>
+    </g>
+  </g>
+</svg>
