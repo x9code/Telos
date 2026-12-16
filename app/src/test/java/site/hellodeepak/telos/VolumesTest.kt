@@ -17,8 +17,31 @@ class VolumesTest {
             assertTrue(e.title, data.paragraphs.size > 10)
             assertTrue(e.title, data.notice.contains("Gutenberg"))
             assertTrue(e.title, data.license.contains("1.E.1."))
-            assertTrue(data.paragraphs.all { it.length <= 4000 })
+            assertTrue(data.paragraphs.all { it.length <= 950 })
+            val source = File(folder, "books/${e.id}.txt").readText().substringAfter("*** START OF").substringAfter('\n').substringBeforeLast("*** END OF")
+            assertEquals(e.title, source.filterNot(Char::isWhitespace), data.paragraphs.joinToString("").filterNot(Char::isWhitespace))
         }
+    }
+
+    @Test fun proseVerseAndNumberedEntries() {
+        val first = "I. The first observation spans more than one printed line in this edition\nand finishes here."
+        val second = "II. Here is another."
+        assertEquals(listOf(first.replace('\n', ' '), second), BookLayout.layout(first + "\n" + second))
+        val verse = "  The water flows,\n  the reed bends,\n  the light returns."
+        assertEquals(listOf("The water flows,\nthe reed bends,\nthe light returns."), BookLayout.layout(verse))
+        val long = List(150) { "This is an example of a complete sentence." }.joinToString(" ")
+        val parts = BookLayout.layout(long)
+        assertEquals(long, parts.joinToString(" "))
+        assertTrue(parts.size > 5 && parts.all { it.endsWith('.') })
+    }
+
+    @Test fun positionsSurviveReflow() {
+        val body = List(40) { "Thought is an activity we can practise." }.joinToString(" ")
+        val data = Volume.parse("[#42]\n*** START OF TEST\n$body\n\nCHAPTER II\n\nA new thought.\n*** END OF TEST\n1.E.1.", 42)
+        val chapter = data.paragraphs.indexOf("CHAPTER II")
+        assertTrue(chapter > 1)
+        assertEquals(chapter to 8, data.position("1,8"))
+        assertEquals(1 to 8, data.position("1,8,v2"))
     }
 
     @Test fun rejectsPartialOrUnrelatedText() {

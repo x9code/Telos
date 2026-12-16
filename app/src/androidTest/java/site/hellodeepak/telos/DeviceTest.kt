@@ -144,8 +144,11 @@ class DeviceTest {
         visible("Find in this book")
         rule.onNode(hasSetTextAction()).performTextInput("first book")
         rule.onNode(hasSetTextAction()).performImeAction()
-        visible("THE FIRST BOOK")
-        rule.onAllNodesWithText("THE FIRST BOOK").onFirst().performClick()
+        // Wait for the first result before scrolling to the later chapter heading.
+        visible("FIRST BOOK")
+        val chapter = hasText("THE FIRST BOOK")
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(chapter)
+        rule.onNode(chapter).performClick()
         visible("Contents")
         visible("THE FIRST BOOK")
     }

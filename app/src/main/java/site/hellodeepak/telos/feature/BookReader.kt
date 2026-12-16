@@ -14,9 +14,20 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.*
+
+private const val MIN_INDENT_LENGTH = 90
 
 @Composable fun BookReader(id: Int, s: State, vm: Session, go: (String) -> Unit, focus: Boolean, setFocus: (Boolean) -> Unit) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -52,8 +63,8 @@ import kotlinx.coroutines.*
     val key = "volume:" + e.id
     val scope = rememberCoroutineScope()
     val blocks = data.paragraphs
-    val start = remember(e.id) { s.value(key).split(",").map { it.toIntOrNull() ?: 0 } }
-    val list = rememberLazyListState(start.first().coerceIn(blocks.indices), (start.getOrNull(1) ?: 0).coerceIn(0, 500000))
+    val start = remember(e.id) { data.position(s.value(key)) }
+    val list = rememberLazyListState(start.first, start.second)
     val index by remember { derivedStateOf { list.firstVisibleItemIndex } }
     val percent = if (!list.canScrollForward && list.layoutInfo.totalItemsCount > 0)100 else (100L * index / blocks.size).toInt()
     var panel by rememberSaveable { mutableStateOf("") }
@@ -65,7 +76,7 @@ import kotlinx.coroutines.*
     }
     fun save() {
         if (notice) return
-        vm.set(key, "${list.firstVisibleItemIndex},${list.firstVisibleItemScrollOffset}")
+        vm.set(key, "${list.firstVisibleItemIndex},${list.firstVisibleItemScrollOffset},v2")
     }
     DisposableEffect(key) { onDispose { save() } }
     LaunchedEffect(key) {
@@ -74,7 +85,7 @@ import kotlinx.coroutines.*
     if (notice) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Title(e.title, 26)
-            Primary(if (start.first() > 0 || (start.getOrNull(1) ?: 0) > 0)"Continue reading" else "Start reading") { notice = false }
+            Primary(if (start.first > 0 || start.second > 0)"Continue reading" else "Start reading") { notice = false }
             Link("Full licence") { panel = if (panel == "Licence")"" else "Licence" }
             SelectionContainer { Prose(if (panel == "Licence")data.license else data.notice, 15, 23, sans) }
         }
@@ -120,9 +131,39 @@ import kotlinx.coroutines.*
         itemsIndexed(blocks) { i, text ->
             SelectionContainer {
                 if (i in headings) {
-                    Title(text, size + 3)
+                    Text(
+                        text,
+                        Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 20.dp).semantics { heading() },
+                        color = ink,
+                        fontFamily = serif,
+                        fontSize = (size + 4).sp,
+                        lineHeight = (size + 13).sp,
+                        textAlign = TextAlign.Center,
+                        letterSpacing = 0.6.sp
+                    )
                 } else {
-                    Prose(text, size, size + leading, face)
+                    val verse = '\n' in text
+                    val marker = remember(text) { BookLayout.label(text) }
+                    val opening = i == 0 || i - 1 in headings
+                    val plain = marker == 0 && text.length >= MIN_INDENT_LENGTH
+                    val indent = if (plain && !opening) size.sp else 0.sp
+                    val paragraph = buildAnnotatedString {
+                        append(text)
+                        if (marker > 0)addStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold), 0, marker)
+                    }
+                    Text(
+                        paragraph,
+                        Modifier.fillMaxWidth().padding(bottom = if (verse)20.dp else 14.dp),
+                        color = ink,
+                        fontFamily = face,
+                        fontSize = size.sp,
+                        lineHeight = (size + leading).sp,
+                        style = LocalTextStyle.current.copy(
+                            textIndent = if (verse)TextIndent(0.sp, size.sp) else TextIndent(indent, 0.sp),
+                            lineBreak = LineBreak.Paragraph,
+                            hyphens = if (verse)Hyphens.None else Hyphens.Auto
+                        )
+                    )
                 }
             }
         }

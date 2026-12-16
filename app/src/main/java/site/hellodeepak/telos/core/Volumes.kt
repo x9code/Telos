@@ -93,10 +93,23 @@ class Catalogue(private val ctx: Context) {
     }
 }
 
-data class Volume(val notice: String, val license: String, val paragraphs: List<String>, val headings: List<Int>) {
+data class Volume(
+    val notice: String,
+    val license: String,
+    val paragraphs: List<String>,
+    val headings: List<Int>,
+    private val legacy: List<Int>
+) {
+    fun position(saved: String): Pair<Int, Int> {
+        val parts = saved.split(",")
+        val old = parts.firstOrNull()?.toIntOrNull() ?: 0
+        val index = if (parts.getOrNull(2) == "v2")old else legacy.getOrNull(old) ?: 0
+        val offset = parts.getOrNull(1)?.toIntOrNull() ?: 0
+        return index.coerceIn(paragraphs.indices) to offset.coerceIn(0, MAX_SCROLL_OFFSET)
+    }
     companion object {
+        private const val MAX_SCROLL_OFFSET = 500000
         private val gaps = Regex("\\n[ \\t]*\\n(?:[ \\t]*\\n)*")
-        private val heading = Regex("(?i)^(book|chapter|section|part|preface|introduction|conclusion|appendix|prologue|epilogue|contents|foreword)\\b.*")
         fun validate(raw: String, id: Int) {
             require("#$id]" in raw.take(5000))
             val start = raw.indexOf("*** START OF")
@@ -108,18 +121,31 @@ data class Volume(val notice: String, val license: String, val paragraphs: List<
             val header = text.substringBefore("*** START OF")
             val license = text.substring(text.lastIndexOf("*** END OF"))
             val contents = text.substringAfter("*** START OF").substringAfter('\n').substringBeforeLast("*** END OF")
-            val paragraphs = contents.trim().split(gaps).flatMap { block ->
+            val paragraphs = mutableListOf<String>()
+            val legacy = mutableListOf<Int>()
+            contents.trim().split(gaps).forEach { block ->
+                val formatted = BookLayout.layout(block)
+                // Map checkpoints saved by the 0.3 reader to their original source block.
                 val lines = block.trim().lines()
                 val verse = lines.size > 1 && lines.count { it.length < 56 || it.startsWith(' ') } * 2 >= lines.size
                 val paragraph = if (verse) lines.joinToString("\n") { it.trimEnd() } else lines.joinToString(" ") { it.trim() }
-                paragraph.chunked(4000)
+                var cursor = 0
+                var consumed = 0
+                for (offset in paragraph.indices step 4000) {
+                    while (cursor < formatted.lastIndex && consumed + formatted[cursor].length < offset) {
+                        consumed += formatted[cursor].length + 1
+                        cursor++
+                    }
+                    legacy.add(paragraphs.size + cursor)
+                }
+                paragraphs.addAll(formatted)
             }
             require(paragraphs.isNotEmpty())
             val headings = paragraphs.indices.filter {
                 val p = paragraphs[it]
-                p.length in 3..96 && (heading.matches(p) || (p.none(Char::isLowerCase) && p.count(Char::isUpperCase) >= 4))
+                BookLayout.isHeading(p)
             }
-            return Volume(header.trim(), license, paragraphs, headings)
+            return Volume(header.trim(), license, paragraphs, headings, legacy)
         }
     }
 }
