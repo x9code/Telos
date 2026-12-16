@@ -25,7 +25,7 @@ private val symbols = listOf(
     R.drawable.pref_person, R.drawable.pref_moon, R.drawable.pref_island, R.drawable.today,
     R.drawable.learn, R.drawable.pref_cap, R.drawable.journal, R.drawable.pref_bell,
     R.drawable.pref_grid, R.drawable.library, R.drawable.pref_lock, R.drawable.pref_backup,
-    R.drawable.pref_access, R.drawable.pref_info
+    R.drawable.pref_access, R.drawable.pref_update, R.drawable.pref_info
 )
 
 // One short status per destination.
@@ -44,7 +44,9 @@ private fun State.summary(group: String) = when (group) {
     "privacy" -> if (has("lock")) "App lock on" else "App lock, history and permissions"
     "backup" -> "Encrypted copies and restore"
     "access" -> "Text, contrast and movement"
-    else -> "Updates, credits and feedback"
+    "updates" -> offeredUpdate()?.let { "Telos " + it.tag + " available" }
+        ?: if (has("autoUpdate")) "Automatic · Unmetered only" else "Installed · " + BuildConfig.VERSION_NAME
+    else -> "Credits and feedback"
 }
 
 @Composable
@@ -244,6 +246,7 @@ private fun CategoryTools(panel: Panel, s: State, vm: Session, go: (String) -> U
         "privacy" -> PrivacyControls(s, vm)
         "backup" -> DataControls(s, vm, go)
         "storage" -> StorageControls(s, vm, go)
+        "updates" -> AppUpdateControls(s, vm, go)
         "about" -> AboutTelos(go)
         "learning" -> CourseControls(s, vm)
         "journal" -> JournalControls(s, vm, go)

@@ -275,6 +275,12 @@ internal val panels = listOf(
         )
     ),
     Panel(
+        "updates",
+        "App updates",
+        "automatic updates auto-update check for updates install version GitHub downloads",
+        UPDATE_KEYS
+    ),
+    Panel(
         "about",
         "About Telos",
         "version build share updates website github issue feature feedback privacy policy licenses sources " +

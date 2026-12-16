@@ -70,12 +70,14 @@ The searchable catalogue includes 3,746 Project Gutenberg records, including tra
 2. Open the file from **Downloads**. If Android asks, allow your browser or file manager to install apps from this source.
 3. Tap **Install**. You can turn the permission off again afterward.
 
+**Already using a public release?** Install the new APK over the current app. Starting with 0.4.0, open **Settings → App updates** and turn on **Automatic updates** to check daily and download on unmetered networks. Tap the notice on Today and approve the update in Android. Manual checks are available in the same place.
+
 > [!IMPORTANT]
-> **Switching from a debug build?** First use **Settings → Encrypted backup** and keep the backup file and password safe. The public APK uses a different signing key. Uninstalling the old app erases your local notebook. Restore your backup after installing the public release.
+> **Switching from a debug build?** First use **Settings → Encrypted backup** (under **Backup & data** on newer builds) and keep the backup file and password safe. The public APK uses a different signing key. Uninstalling the old app erases your local notebook. Restore your backup after installing the public release.
 
 ### Your journal stays on your device
 
-Telos encrypts journal entries locally and offers an optional device credential lock. Your notes stay on your phone unless you export them. Reading history and preferences use ordinary app storage. Use an encrypted backup when changing phones. Markdown exports are plain text.
+Telos encrypts journal entries locally and offers an optional device credential lock. Your notes stay on your phone unless you export them. Reading history and preferences use ordinary app storage. Use an encrypted backup when changing phones. Journal backups are encrypted. A separate plain settings file contains only display and reader preferences.
 
 <details>
 <summary><strong>Add the Daily Wisdom widget</strong></summary>

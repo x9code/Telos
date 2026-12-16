@@ -39,6 +39,7 @@ internal suspend fun Repository.resetPanel(panel: Panel?) {
     }
     if (panel == null || panel.id == "appearance") appearance("System")
     if (panel == null) setBackupSchedule(null)
+    if (panel == null || panel.id == "updates") resetUpdates()
     reminders(context)
     context.updateWidgets()
 }

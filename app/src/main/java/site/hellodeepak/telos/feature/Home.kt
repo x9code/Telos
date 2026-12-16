@@ -146,6 +146,7 @@ fun android.content.Context.share(text: String) = startActivity(
         IconButton({ go("Settings") }) { Icon(painterResource(R.drawable.settings), "Settings") }
     }
     Gap(24)
+    UpdateNotice(s, go)
     if (s.number("goal") > 0) {
         Meta("Reading today · ${s.value("minutes:$date", "0")} of ${s.number("goal")} min", accent)
         Gap()

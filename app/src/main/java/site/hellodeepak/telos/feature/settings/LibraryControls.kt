@@ -132,7 +132,7 @@ private fun Repository.usage() = DiskUsage(
         18
     )
     Item("What’s new", "Personal settings, floating navigation and reading controls") { open("$repo/releases") }
-    Item("Check for updates", "Open the latest GitHub release") { open("$repo/releases/latest") }
+    Item("App updates", "Check for updates and manage automatic downloads") { go("prefs-updates") }
     Item("Official website") { open(site) }
     Item("GitHub repository") { open(repo) }
     Item("Report an issue") { open("$repo/issues/new?title=Bug%3A%20") }

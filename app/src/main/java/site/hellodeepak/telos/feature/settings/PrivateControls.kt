@@ -104,8 +104,8 @@ internal fun Session.openSystemAccess() {
     Meta("${s.notes.size} encrypted entries · ${s.rows.count { it.id.startsWith("save") }} bookmarks")
     Prose(
         "Preferences, reading positions, saved items and optional recent searches stay in app storage. No " +
-            "account or advertising. Optional book downloads send the edition number to gutenberg.pglaf.org. Links " +
-            "open outside Telos.",
+            "account or advertising. Optional book downloads send the edition number to gutenberg.pglaf.org. " +
+            "Optional update checks and downloads contact GitHub. Links open outside Telos.",
         16
     )
 }
