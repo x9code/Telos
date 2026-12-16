@@ -9,6 +9,8 @@
 
 <p align="center">
   <a href="https://github.com/x9code/Telos/releases/latest/download/Telos.apk"><img src="docs/readme/download.svg" width="296" alt="Download the latest Telos APK for Android"></a>
+  &nbsp;
+  <a href="https://x9code.github.io/Telos/"><img src="docs/readme/website.svg" width="204" alt="Visit the Telos website"></a>
 </p>
 
 <p align="center">
