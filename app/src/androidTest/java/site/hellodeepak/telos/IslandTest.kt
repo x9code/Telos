@@ -15,6 +15,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -53,18 +54,19 @@ class IslandTest {
         rule.waitForIdle()
         for (tab in tabs.keys) {
             val pixels = rule.onNodeWithText(tab).captureToImage().toPixelMap()
-            var gold = false
+            var terracotta = false
             for (y in 0 until pixels.height) {
                 for (x in 0 until pixels.width) {
                     val color = pixels[x, y]
-                    if (color.red - color.blue > .4f) gold = true
+                    if (color.red - color.green > .25f && color.red - color.blue > .35f) terracotta = true
+                    assertFalse("Yellow tint on $tab", color.green - color.blue > .35f)
                     if (tab == "Learn" && y < pixels.height / 12) {
                         val channels = listOf(color.red, color.green, color.blue)
                         assertTrue("Colored reflection at ($x, $y)", channels.max() - channels.min() < .04f)
                     }
                 }
             }
-            assertEquals(tab, tab == "Learn", gold)
+            assertEquals(tab, tab == "Learn", terracotta)
         }
     }
 

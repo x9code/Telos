@@ -3,6 +3,7 @@ package site.hellodeepak.telos
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -57,14 +58,26 @@ internal suspend fun Repository.setAutomaticUpdates(enabled: Boolean) {
 
 private val Context.packageFile get() = File(cacheDir, "updates/Telos.apk")
 
-// The legacy signing API is present across the entire supported Android range.
-// Require the same signer and package, and a strictly newer installable build.
+// A rotated installation reports its oldest identity through the legacy signatures field.
+// Compare the current APK signers on Android 9 and newer.
+@Suppress("DEPRECATION")
+private fun PackageInfo.currentSigners() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+    requireNotNull(requireNotNull(signingInfo).apkContentsSigners)
+} else {
+    requireNotNull(signatures)
+}
+
 @Suppress("DEPRECATION")
 internal fun Context.verifyUpgrade(apk: File, file: ReleaseFile) {
-    val installed = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
-    val next = requireNotNull(packageManager.getPackageArchiveInfo(apk.path, PackageManager.GET_SIGNATURES))
-    val signatures = requireNotNull(installed.signatures)
-    require(signatures.isNotEmpty() && signatures.contentEquals(next.signatures))
+    val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        PackageManager.GET_SIGNING_CERTIFICATES
+    } else {
+        PackageManager.GET_SIGNATURES
+    }
+    val installed = packageManager.getPackageInfo(packageName, flags)
+    val next = requireNotNull(packageManager.getPackageArchiveInfo(apk.path, flags))
+    val signatures = installed.currentSigners()
+    require(signatures.isNotEmpty() && signatures.contentEquals(next.currentSigners()))
     require(next.packageName == packageName && next.versionCode > installed.versionCode)
     require(file.tag == "v" + next.versionName)
     val info = requireNotNull(next.applicationInfo)

@@ -33,7 +33,6 @@ import kotlin.math.roundToInt
 private const val CHARCOAL_BAR = 0xff393939L
 private const val IVORY_BAR = 0xffeeebe6L
 private const val IVORY_OUTLINE = 0xffded8ceL
-private const val GOLD_INK = 0xffffd44bL
 private const val MAX_LABEL_SIZE = 11.5f
 private const val LABEL_EMS = 4.5f
 private val glide = CubicBezierEasing(.2f, .75f, .2f, 1f)
@@ -133,8 +132,7 @@ fun Island(current: String, still: Boolean, preview: Boolean = false, select: (S
                 }
             }
             val selected = prefs?.pref("selected") ?: "Automatic"
-            val automatic = if (dark) Color(GOLD_INK) else accent
-            TabStrip(glass, label, if (selected == "Automatic") automatic else tintFor(selected, dark), null, activate)
+            TabStrip(glass, label, if (selected == "Automatic") accent else tintFor(selected, dark), null, activate)
         }
     }
 }
