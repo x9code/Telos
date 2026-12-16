@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+<uses-permission android:name="android.permission.VIBRATE"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 <application android:name=".Telos" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/privacy" android:icon="@mipmap/ic_launcher" android:label="Telos" android:theme="@style/Telos" android:supportsRtl="true">
 <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>

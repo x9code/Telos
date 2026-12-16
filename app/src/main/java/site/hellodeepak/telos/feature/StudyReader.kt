@@ -18,10 +18,13 @@ import kotlinx.coroutines.flow.*
 @Composable
 fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Session, go: (String) -> Unit) {
     val completed = s.value(u.key) == "done"
-    val start = (anchor ?: s.value(u.key).toIntOrNull() ?: 0).coerceIn(0, u.blocks.size + 1)
+    val start = (anchor ?: s.value(u.key).toIntOrNull()?.takeUnless { s.has("restart") } ?: 0).coerceIn(
+        0,
+        u.blocks.size + 1
+    )
     val state = rememberLazyListState(start)
     var menu by rememberSaveable { mutableStateOf(false) }
-    var size by rememberSaveable { mutableIntStateOf(19) }
+    var size by rememberSaveable(s.number("size")) { mutableIntStateOf(s.number("size")) }
     val scope = rememberCoroutineScope()
     val inquiry = index.questions.getValue(u.id)
     val progress by remember { derivedStateOf { state.firstVisibleItemIndex * 100 / (u.blocks.size + 1) } }
@@ -48,7 +51,7 @@ fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Ses
     }
     if (menu) {
         androidx.activity.compose.BackHandler { menu = false }
-        LazyColumn {
+        LazyColumn(contentPadding = pagePadding()) {
             item {
                 Title("Reading size", 22)
                 Choices(listOf("17", "19", "22", "25"), size.toString()) { size = it.toInt() }
@@ -72,14 +75,22 @@ fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Ses
 @Composable private fun StudyBody(u: StudyText, index: StudyIndex, go: (String) -> Unit, state: LazyListState, anchor: Int?, size: Int, progress: Int, done: Boolean, begin: () -> Unit, changeDone: () -> Unit) {
     val course = index.data.courses[u.course]
     val inquiry = index.questions.getValue(u.id)
-    LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth(), color = accent)
-    LazyColumn(state = state, contentPadding = PaddingValues(vertical = 18.dp)) {
+    PageTurns(state) { state.layoutInfo.viewportSize.height }
+    if (LocalPrefs.current?.has("noProgress") != true) {
+        LinearProgressIndicator(
+            progress = { progress / 100f },
+            modifier = Modifier.fillMaxWidth(),
+            color = accent
+        )
+    }
+    LazyColumn(state = state, contentPadding = pagePadding(top = 18.dp, bottom = 18.dp)) {
         item {
             Meta(course.title, accent)
             Gap(10)
             Title(u.title, 28)
             Gap()
-            Meta(u.author + "  ·  " + u.minutes + " min  ·  CC BY 4.0")
+            val duration = if (LocalPrefs.current?.has("estimate") == true) "  ·  ${u.minutes} min" else ""
+            Meta(u.author + duration + "  ·  CC BY 4.0")
             Link("Adaptation & sources") { go("study:credits") }
             Gap()
             Prose(inquiry.prompt, 18)
@@ -111,17 +122,22 @@ fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Ses
 @Composable private fun StudyPassage(b: Passage, highlight: Boolean, size: Int) {
     Column(if (highlight)Modifier.background(accent.copy(alpha = .10f), RoundedCornerShape(8.dp)).padding(8.dp) else Modifier) {
         if (b.kind == "heading") {
-            Title(b.body, 23)
+            if (LocalPrefs.current?.has("noHeadings") != true) Title(b.body, 23)
         } else {
+            val prefs = LocalPrefs.current
             SelectionContainer {
-                when (b.kind) {
-                    "row" -> Prose(b.body, 16)
-                    "quote" -> Column(Modifier.padding(start = 18.dp)) { Prose(b.body, size) }
-                    else -> Prose(b.body, size)
+                if (prefs != null) {
+                    ReadingParagraph(b.body, prefs, size)
+                } else {
+                    when (b.kind) {
+                        "row" -> Prose(b.body, 16)
+                        "quote" -> Column(Modifier.padding(start = 18.dp)) { Prose(b.body, size) }
+                        else -> Prose(b.body, size)
+                    }
                 }
             }
         }
-        Gap(18)
+        if (b.kind == "heading") Gap(18)
     }
 }
 

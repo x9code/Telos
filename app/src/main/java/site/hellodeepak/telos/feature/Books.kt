@@ -42,7 +42,12 @@ import kotlinx.coroutines.*
     WithCatalogue { _, all ->
         val recent = s.rows.firstOrNull { it.id.startsWith("volume:") }?.id?.substringAfter(":")?.toIntOrNull()
         val last = all.find { it.id == recent }
-        if (last != null) Item("Resume · " + last.title, last.by) { go(if (last.bundled)"volume:" + last.id else "edition:" + last.id) }
+        if (last != null && !s.has("noResume")) {
+            Item(
+                "Resume · " + last.title,
+                last.by
+            ) { go(if (last.bundled)"volume:" + last.id else "edition:" + last.id) }
+        }
         Gap(8)
         val tones = listOf(0xff384d44, 0xff8a4635, 0xff4e5365, 0xff6a523e)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -67,29 +72,28 @@ import kotlinx.coroutines.*
     Gap(24)
 }
 
-@Composable fun Books(s: State, go: (String) -> Unit, savedOnly: Boolean) {
+@Suppress("FunctionNaming") // Compose screen
+@Composable
+fun Books(s: State, go: (String) -> Unit, savedOnly: Boolean, offline: Boolean = false) {
     WithCatalogue { catalogue, all ->
         var query by rememberSaveable { mutableStateOf("") }
-        var mode by rememberSaveable { mutableStateOf(if (savedOnly)"Saved" else "All") }
+        val initial = when {
+            savedOnly -> "Saved"
+            offline -> "Offline"
+            else -> "All"
+        }
+        var mode by rememberSaveable { mutableStateOf(initial) }
         val scroll = rememberLazyListState()
         val downloads by produceState(emptySet<Int>()) { value = withContext(Dispatchers.IO) { catalogue.available() } }
         val results by produceState<List<Edition>?>(null, query, mode, downloads, s.rows) {
             val q = query.trim()
             val filter = mode
             val subset = withContext(Dispatchers.Default) {
-                val words = q.split(Regex("\\s+")).filter(String::isNotBlank).map { it.normal() }
-                all.filter { e ->
-                    when (filter) {
-                        "Offline" -> e.bundled || e.id in downloads
-                        "Saved" -> s.has("savebook:" + e.id)
-                        "Started" -> s.has("volume:" + e.id)
-                        else -> true
-                    } && words.all { it in e.index }
-                }
+                s.filterBooks(all, q, filter, downloads)
             }
             value = subset
         }
-        LazyColumn(state = scroll, modifier = Modifier.fillMaxSize()) {
+        LazyColumn(state = scroll, modifier = Modifier.fillMaxSize(), contentPadding = pagePadding()) {
             item {
                 Title("Books")
                 Field("Title, author, subject or language", query) {
@@ -147,6 +151,7 @@ import kotlinx.coroutines.*
                 throw cancel
             } catch (error: Exception) {
                 message = when (error) {
+                    is IllegalStateException -> error.message ?: "Check your connection and storage."
                     is IllegalArgumentException -> "Choose the complete plain text for edition #${e.id}, up to 8 MiB."
                     is javax.net.ssl.SSLException -> "Could not verify the secure connection. Use the source link or import a text file."
                     is java.net.UnknownHostException -> "Book host unreachable. Check your connection or import a text file."
@@ -179,7 +184,10 @@ import kotlinx.coroutines.*
         }
     }
     if (message.isNotEmpty())Meta(message)
-    Link(if (s.has(saved))"Remove from saved books" else "Save book") { vm.toggle(saved) }
+    Link(if (s.has(saved))"Remove from saved books" else "Save book") {
+        if (!s.has(saved) && s.has("autoBook") && ready == false) getText(null)
+        vm.toggle(saved)
+    }
     if (ready == true && !e.bundled) Link("Remove download") { remove = true }
     if (remove) {
         Confirm("Remove the local copy and keep your reading position?", { remove = false }) {
@@ -197,4 +205,16 @@ import kotlinx.coroutines.*
         runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(e.source))) }.onFailure { message = "No browser available." }
     }
     Meta("Editions and translations can have different copyright terms by country. The source notice and licence are included with the text.")
+}
+
+private fun State.filterBooks(all: List<Edition>, q: String, filter: String, downloads: Set<Int>): List<Edition> {
+    val words = q.split(Regex("\\s+")).filter(String::isNotBlank).map { it.normal() }
+    return all.filter { e ->
+        when (filter) {
+            "Offline" -> e.bundled || e.id in downloads
+            "Saved" -> has("savebook:" + e.id)
+            "Started" -> has("volume:" + e.id)
+            else -> true
+        } && words.all { it in e.index }
+    }
 }

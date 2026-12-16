@@ -157,7 +157,25 @@ class Configure : ComponentActivity() {
         Meta("Tap to open")
         Choices(listOf("Meaning", "Today", "Profile", "Reflect"), s.tap) { change(s.copy(tap = it)) }
     }
-    ClockPicker("Daily refresh", s.time) { change(s.copy(time = it)) }
+    Meta("Corner radius")
+    Choices(listOf("Square", "Soft", "Round"), s.radius) { change(s.copy(radius = it)) }
+    SwitchRow("Use Today refresh time", s.followsApp) {
+        change(s.copy(ownTime = !it, time = if (it) "00:00" else s.time))
+    }
+    if (!s.followsApp) ClockPicker("Daily refresh", s.time) { change(s.copy(time = it, ownTime = true)) }
+    Meta("Refresh widget layout and actions")
+    Choices(
+        listOf("Daily", "1 hour", "3 hours", "6 hours"),
+        if (s.interval == 0) {
+            "Daily"
+        } else if (s.interval == 1) {
+            "1 hour"
+        } else {
+            "${s.interval} hours"
+        }
+    ) {
+        change(s.copy(interval = it.substringBefore(" ").toIntOrNull() ?: 0))
+    }
     Meta("Android may delay refresh while asleep.")
     Link("Reset preview to defaults") { change(Style()) }
     if (id > 0 && ctx.widgets().size > 1) {
@@ -165,7 +183,20 @@ class Configure : ComponentActivity() {
             scope.launch {
                 ctx.widgets().forEach { other ->
                     val old = repo.style(other)
-                    repo.dao.put(Record("widget$other", Json.encodeToString(s.copy(filter = old.filter, tap = old.tap, time = old.time))))
+                    repo.dao.put(
+                        Record(
+                            "widget$other",
+                            Json.encodeToString(
+                                s.copy(
+                                    filter = old.filter,
+                                    tap = old.tap,
+                                    time = old.time,
+                                    ownTime = old.ownTime,
+                                    interval = old.interval
+                                )
+                            )
+                        )
+                    )
                 }
                 ctx.updateWidgets()
                 message = "Appearance applied"

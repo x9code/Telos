@@ -39,7 +39,9 @@ import kotlinx.coroutines.launch
 
 @Composable fun Interests(s: State, vm: Session) = Multi("interests", s.book.chapters.map { it.topic }, s, vm)
 
-@Composable fun ReadingControls(s: State, vm: Session) {
+@Suppress("FunctionNaming")
+@Composable
+fun ReadingControls(s: State, vm: Session) {
     Meta("Text size (sp)")
     Choices(listOf("16", "18", "19", "21", "24", "28"), s.value("size", "19")) { vm.set("size", it) }
     Meta("Extra line spacing (sp)")
@@ -53,7 +55,10 @@ import kotlinx.coroutines.launch
     val ctx = LocalContext.current
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
         denied = !allowed
-        if (allowed)vm.set("reminder", time)
+        if (allowed) {
+            vm.set("muteAlerts", null)
+            vm.set("reminder", time)
+        }
     }
     fun enable(t: String) {
         time = t
@@ -81,56 +86,9 @@ import kotlinx.coroutines.launch
     }
 }
 
-@Composable fun Settings(s: State, vm: Session, go: (String) -> Unit) {
-    val ctx = LocalContext.current
-    Title("Settings")
-    Item("Home screen widgets", "Daily Wisdom · Appearance and schedule") { go("Widgets") }
-    Gap()
-    Meta("Appearance")
-    Choices(listOf("System", "Ivory", "Charcoal", "OLED"), s.theme) {
-        vm.runOp {
-            appearance(it)
-            context.updateWidgets()
-        }
-    }
-    SwitchRow("Reduce motion", s.has("still")) { vm.toggle("still") }
-    Section("Reading")
-    ReadingControls(s, vm)
-    Section("Daily reminder")
-    ReminderControl(s, vm)
-    Section("Personalization")
-    var name by rememberSaveable { mutableStateOf(s.value("name")) }
-    Field("Display name", name) {
-        name = it
-        vm.set("name", it)
-    }
-    Gap(14)
-    Text("Interests", fontFamily = serif, fontSize = 20.sp, color = ink)
-    Interests(s, vm)
-    Gap(14)
-    Text("Experience", fontFamily = serif, fontSize = 20.sp, color = ink)
-    Experience(s, vm)
-    Gap(14)
-    Text("Daily intention", fontFamily = serif, fontSize = 20.sp, color = ink)
-    Commitment(s, vm)
-    Section("Privacy")
-    Item("Encrypted backup", "Create, merge or restore a file") { go("Backup") }
-    if (ctx.getSystemService(KeyguardManager::class.java).isDeviceSecure) {
-        SwitchRow("Require device unlock on return", s.has("lock")) { vm.toggle("lock") }
-    } else {
-        Meta("Set a device screen lock to enable app locking.")
-    }
-    if (!s.has("lock"))SwitchRow("Allow screenshots and recent previews", s.has("screenshots")) { vm.toggle("screenshots") }
-    Prose("Journal text and tags are encrypted on this device. Your settings, bookmarks and progress stay in local storage. Telos has no account or ads. Optional book downloads contact gutenberg.pglaf.org with the selected book ID. No journal text is sent. Launcher widgets are visible outside the app.")
-    Prose("Delete individual entries in Trash. Clearing app storage or uninstalling removes your notebook and its key. Export before changing phones. Markdown files are unencrypted.")
-    Section("About Telos")
-    Prose("The art of living deliberately.\nEdition 0.3 · English")
-    Meta("All thoughts are original paraphrases. Source readings appear beside each interpretation. Independent editorial review is pending.")
-    Gap()
-    Meta("Source Serif 4 and Inter · SIL Open Font License 1.1")
-}
-
-@Composable fun Widgets(go: (String) -> Unit) {
+@Suppress("FunctionNaming") // Compose screen
+@Composable
+fun Widgets(vm: Session, go: (String) -> Unit) {
     val ctx = LocalContext.current
     val wm = AppWidgetManager.getInstance(ctx)
     var ids by remember { mutableStateOf(ctx.widgets().toList()) }
@@ -146,5 +104,62 @@ import kotlinx.coroutines.launch
         Link("Add to home screen") { wm.requestPinAppWidget(ComponentName(ctx, Wisdom::class.java), null, null) }
     } else {
         Meta("Long press your home screen, open Widgets and select Telos.")
+    }
+    ResetButton("Reset all widgets", "Reset all installed widget layouts and schedules?") {
+        vm.runOp { resetPanel(panels.first { it.id == "widgets" }) }
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+internal fun AlertControls(s: State, vm: Session) {
+    val ctx = LocalContext.current
+    var denied by remember { mutableStateOf(false) }
+    var testing by remember { mutableStateOf(false) }
+    fun send() = vm.runOp { context.notifyReminder("test", s.map) }
+    fun grant() {
+        denied = false
+        if (testing) {
+            send()
+        } else {
+            vm.set("muteAlerts", null)
+            vm.set("alertsEnabled")
+        }
+    }
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        if (it) grant() else denied = true
+    }
+    fun enable(test: Boolean) {
+        testing = test
+        when {
+            ctx.alertPermission() -> grant()
+            android.os.Build.VERSION.SDK_INT >= 33 -> request.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            else -> denied = true
+        }
+    }
+    SwitchRow("Enable notifications", s.map.alertsOn()) { if (it) enable(false) else vm.set("muteAlerts") }
+    if (denied) Meta("Notifications are blocked in Android settings.")
+    if (s.map.alertsOn()) {
+        Meta("Android may delay delivery. Reminders during quiet hours are skipped.")
+        ReminderTimes(s, vm)
+        Link("Send test notification") { enable(true) }
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun ReminderTimes(s: State, vm: Session) {
+    alertTypes.forEach { (key, label) ->
+        SwitchRow(label, s.has(key)) {
+            val time = if (key == "eveningAlert") "20:00" else "08:00"
+            vm.set(key, if (it) time else null)
+        }
+        if (s.has(key)) ClockPicker("Time", s.value(key)) { vm.set(key, it) }
+    }
+    Text("Days of the week")
+    val days = s.value("weekdays", weekdays.joinToString("|")).split("|")
+    Choices(weekdays, days.joinToString("|")) { day ->
+        val next = if (day in days) days - day else days + day
+        if (next.isNotEmpty()) vm.set("weekdays", next.joinToString("|"))
     }
 }

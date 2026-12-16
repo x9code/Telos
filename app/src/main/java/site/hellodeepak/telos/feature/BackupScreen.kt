@@ -54,17 +54,18 @@ import kotlinx.coroutines.withContext
             }
         }
     }
+    var selected by remember { mutableStateOf(backupSections) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         picking = false
         if (uri != null) {
             work {
                 val pass = password
                 withContext(Dispatchers.IO) {
-                    val copy = repo.archive()
+                    val copy = repo.archive().subset(selected)
                     val bytes = Backup.encode(copy, pass).toByteArray()
                     require(bytes.size <= 24 * 1024 * 1024)
                     requireNotNull(ctx.contentResolver.openOutputStream(uri)).use { it.write(bytes) }
-                    "Wrote ${copy.entries.size} encrypted entries and your reading data."
+                    "Encrypted backup saved · ${copy.entries.size} entries."
                 }
             }
         }
@@ -93,14 +94,22 @@ import kotlinx.coroutines.withContext
         }
     }
     fun restore(replace: Boolean) = work {
-        val data = requireNotNull(preview)
+        val data = requireNotNull(preview).subset(selected)
+        check(!replace || selected.size == backupSections.size)
         withContext(Dispatchers.IO) { repo.restore(data, replace) }
         preview = null
         vm.runOp { context.updateWidgets() }
         "Restored. Open Journal or Library to review."
     }
     Title("Encrypted backup")
-    Prose("Includes all entries, even Trash, plus bookmarks, collections, highlights and reading progress. Device settings and widgets stay here.")
+    Prose(
+        "Choose what to include when exporting or restoring. Journal includes Trash. Bookmarks include " +
+            "collections and highlights."
+    )
+    Choices(backupSections, selected.joinToString("|")) { part ->
+        val next = if (part in selected) selected - part else selected + part
+        if (next.isNotEmpty() && !busy) selected = next
+    }
     Meta("Use at least 12 characters. A lost passphrase cannot be recovered. Files up to 24 MiB.")
     Gap()
     OutlinedTextField(password, { password = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Passphrase") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), enabled = !busy)
@@ -124,7 +133,7 @@ import kotlinx.coroutines.withContext
         Prose("${data.entries.size} entries · ${data.entries.count { it.id in ids }} matching IDs · ${data.bookmarks.size} bookmarks")
         if (!busy) {
             Primary("Merge and keep local duplicates") { restore(false) }
-            Link("Replace notebook and reading data") { warning = true }
+            if (selected.size == backupSections.size) Link("Replace notebook and reading data") { warning = true }
             if (warning) {
                 Confirm("Permanently replace all local entries, bookmarks and reading progress?", { warning = false }) {
                     warning = false

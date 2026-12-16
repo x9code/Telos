@@ -3,6 +3,9 @@ package site.hellodeepak.telos
 import android.content.Context
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -64,6 +67,34 @@ class StorageTest {
         }
     }
 
+    @Test fun settingsResetPreservesPrivateRecordsAndSnapshot() = runBlocking {
+        val repo = ctx.repo
+        val id = java.util.UUID.randomUUID().toString()
+        val note = Note(id, text = java.util.UUID.randomUUID().toString())
+        val key = "read:$id"
+        val original = repo.dao.read("writingSize")
+        val before = repo.snapshots()
+        try {
+            repo.dao.save(repo.vault.seal(note))
+            repo.dao.put(Record(key, "4"))
+            repo.dao.put(Record("writingSize", "28"))
+            repo.takeSnapshot()
+            val file = (repo.snapshots() - before.toSet()).single()
+            assertFalse(file.readText().contains(note.text))
+            assertTrue(repo.openSnapshot(file).entries.any { it == note })
+            repo.resetPanel(panels.single { it.id == "journal" })
+            assertNull(repo.dao.read("writingSize"))
+            assertEquals("4", repo.dao.read(key))
+            assertTrue(repo.archive().entries.any { it == note })
+        } finally {
+            repo.dao.erase(id)
+            repo.dao.remove(key)
+            if (original != null) repo.dao.put(Record("writingSize", original))
+            (repo.snapshots() - before.toSet()).forEach { it.delete() }
+        }
+        Unit
+    }
+
     @Test fun widgetVariantsMatchToday() = runBlocking {
         val repo = ctx.repo
         val thought = repo.daily()
@@ -87,7 +118,22 @@ class DeviceTest {
     }
     private fun click(label: String) {
         visible(label)
-        rule.onAllNodesWithText(label).onFirst().performScrollTo().performClick()
+        val target = rule.onAllNodesWithText(label).onFirst().performScrollTo()
+        // performScrollTo sees the whole viewport, including the area behind the floating tabs.
+        val tab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
+        val barTop = rule.onAllNodes(tab).fetchSemanticsNodes().maxOfOrNull { it.boundsInRoot.top }
+        if (barTop != null) {
+            val bounds = target.fetchSemanticsNode().boundsInRoot
+            val overlap = bounds.bottom - barTop
+            if (overlap > 0f) {
+                val scroll = hasScrollAction() and hasAnyDescendant(hasText(label))
+                rule.onAllNodes(scroll).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) {
+                    it(0f, overlap + bounds.height / 2)
+                }
+                assertTrue(target.fetchSemanticsNode().boundsInRoot.center.y < barTop)
+            }
+        }
+        target.performClick()
     }
     private fun start() {
         rule.waitUntil(15000) { rule.onAllNodesWithText("Begin").fetchSemanticsNodes().isNotEmpty() || rule.onAllNodesWithText("Today").fetchSemanticsNodes().isNotEmpty() }
@@ -111,6 +157,7 @@ class DeviceTest {
     @Test fun preferenceSpacingAndTabs() {
         start()
         rule.onNodeWithContentDescription("Settings").performClick()
+        click("Your profile")
         visible("Interests")
         click("Knowledge")
         fun bounds(label: String) = rule.onNodeWithText(label).fetchSemanticsNode().boundsInRoot
@@ -121,15 +168,68 @@ class DeviceTest {
             assertEquals(a.width, b.width, 2f)
             assertEquals(b.left - a.right, c.top - a.bottom, 2f)
         }
-        rule.onNodeWithText("Library").performClick()
+        rule.onNode(hasText("Library") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         visible("Search saved items")
-        rule.onNodeWithText("Today").performClick()
+        rule.onNode(hasText("Today") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         visible("Interests")
+    }
+
+    @Test fun settingsSearchChangesAndResetsOnlyNavigation() {
+        start()
+        rule.onNodeWithContentDescription("Settings").performClick()
+        visible("Search settings")
+        rule.onNode(hasSetTextAction()).performTextInput("Refraction")
+        rule.onNode(hasSetTextAction()).performImeAction()
+        click("Navigation & motion")
+        visible("Refraction")
+        click("Low")
+        rule.waitUntil(10000) { rule.onAllNodes(hasText("Low") and isSelected()).fetchSemanticsNodes().isNotEmpty() }
+        click("All navigation & motion settings")
+        click("Reset navigation & motion")
+        rule.onNodeWithText("Confirm").performClick()
+        rule.waitUntil(10000) { rule.onAllNodes(hasText("Low") and isSelected()).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun settingsCategoriesOpenAndReturn() {
+        start()
+        rule.onNodeWithContentDescription("Settings").performClick()
+        val screens = listOf(
+            "Appearance" to "Paper tone",
+            "Today & daily wisdom" to "Today sections",
+            "Reading" to "Page margins",
+            "Learning" to "Manage course progress",
+            "Journal & reflection" to "Default template",
+            "Notifications & reminders" to "Enable notifications",
+            "Books & storage" to "Wi-Fi only downloads",
+            "Privacy & security" to "Privacy dashboard",
+            "Backup & data" to "Local snapshots",
+            "Accessibility" to "High contrast",
+            "About Telos" to "Open-source licenses"
+        )
+        for ((title, option) in screens) {
+            click(title)
+            visible(option)
+            click("‹  Back")
+            visible("Search settings")
+        }
+    }
+
+    @Test fun settingsSurviveRecreation() {
+        start()
+        rule.onNodeWithContentDescription("Settings").performClick()
+        click("Accessibility")
+        click("Larger touch targets")
+        rule.waitUntil(10000) { rule.onAllNodes(hasText("Larger touch targets") and isOn()).fetchSemanticsNodes().isNotEmpty() }
+        rule.activityRule.scenario.recreate()
+        visible("Larger touch targets")
+        rule.onNodeWithText("Larger touch targets").assertIsOn()
+        click("Larger touch targets")
+        rule.waitUntil(10000) { rule.onAllNodes(hasText("Larger touch targets") and isOff()).fetchSemanticsNodes().isNotEmpty() }
     }
 
     @Test fun openBookFromLearn() {
         start()
-        rule.onNodeWithText("Learn").performClick()
+        rule.onNode(hasText("Learn") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         click("Browse all →")
         visible("Title, author, subject or language")
         rule.onNode(hasSetTextAction()).performTextInput("Aurelius")
@@ -155,20 +255,20 @@ class DeviceTest {
 
     @Test fun readingAndSearch() {
         start()
-        rule.onNodeWithText("Explore").performClick()
+        rule.onNode(hasText("Explore") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         visible("Search Telos")
         rule.onNode(hasSetTextAction()).performTextInput("hume")
         click("David Hume")
         click("Will the bus come tomorrow?")
         visible("Reading preferences")
         if (rule.onAllNodesWithText("Next passage →").fetchSemanticsNodes().isEmpty()) click("Previous passage") else click("Next passage →")
-        rule.onNodeWithText("Learn").performClick()
+        rule.onNode(hasText("Learn") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         visible("Continue reading")
     }
 
     @Test fun studyOutlineAndRecall() {
         start()
-        rule.onNodeWithText("Learn").performClick()
+        rule.onNode(hasText("Learn") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         click("From logic to the good life")
         visible("Topic, thinker or phrase")
         rule.onNode(hasSetTextAction()).performTextInput("Nyaya")
@@ -191,7 +291,7 @@ class DeviceTest {
     @Test fun autosaveJournal() {
         val sample = "Emulator entry " + System.nanoTime()
         start()
-        rule.onNodeWithText("Journal").performClick()
+        rule.onNode(hasText("Journal") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
         click("New entry")
         visible("Your thoughts")
         rule.onAllNodes(hasSetTextAction())[1].performTextInput(sample)

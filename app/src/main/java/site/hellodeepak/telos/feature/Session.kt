@@ -52,8 +52,33 @@ data class State(val book: Book, val today: Thought, val rows: List<Record>, val
                     }
                 }
                 combine(repo.dao.watch(), diary, repo.theme, clock) { rows, notes, theme, now ->
-                    State(book, repo.daily(now = now), rows, notes, theme, now)
-                }.collect { state.value = it }
+                    val visible = rows.map { row ->
+                        if (row.id != "defaultTags") {
+                            row
+                        } else {
+                            row.copy(
+                                value = runCatching {
+                                    repo.vault.open(
+                                        Diary(
+                                            row.id,
+                                            row.value,
+                                            row.stamp
+                                        )
+                                    ).tags
+                                }.getOrDefault("")
+                            )
+                        }
+                    }
+                    State(book, repo.daily(now = now), visible, notes, theme, now)
+                }.collect { loaded ->
+                    withContext(Dispatchers.Main) {
+                        state.value = loaded
+                        // Keep the editor on its latest draft until Room has emitted exactly that version.
+                        loaded.notes.forEach { saved ->
+                            if (drafts[saved.id] == saved) drafts.remove(saved.id)
+                        }
+                    }
+                }
             } catch (e: Exception) {
                 if (e !is CancellationException) error.value = "Could not load the local library. Check storage and try again."
             }
@@ -63,26 +88,71 @@ data class State(val book: Book, val today: Thought, val rows: List<Record>, val
         writes.trySend { repo.op() }
     }
     fun set(key: String, value: String? = "yes") = runOp {
-        if (value == null) dao.remove(key) else dao.put(Record(key, value))
-        if (key == "reminder") reminders(context)
+        val tracking = key.historyKey()
+        if (tracking && value != null && historyPaused()) return@runOp
+        when {
+            value == null -> dao.remove(key)
+            key == "defaultTags" -> dao.put(Record(key, vault.seal(Note(key, tags = value)).sealedText))
+            else -> dao.put(Record(key, value))
+        }
+        if (key in panels.first { it.id == "alerts" }.resetKeys) reminders(context)
+        if (key == "retention") pruneTrash()
+        if (key in listOf(
+                "refresh",
+                "passage",
+                "avoid",
+                "dailyPool",
+                "favorites",
+                "schools",
+                "interests",
+                "dusk", "dawn", "schedule", "nightTheme"
+            )
+        ) {
+            context.updateWidgets()
+        }
         if (key.startsWith("read:")) context.updateWidgets()
     }
     fun toggle(key: String) = runOp {
         toggle(key)
         if (key.startsWith("save")) context.updateWidgets()
     }
+    private val pending = mutableMapOf<String, Job>()
+    fun scheduleEdit(n: Note) {
+        val mode = state.value?.pref("autosave") ?: "Immediate"
+        pending.remove(n.id)?.cancel()
+        drafts[n.id] = n
+        if (mode == "Manual") return
+        val seconds = mode.substringBefore(" ").toLongOrNull()
+        if (seconds == null) {
+            edit(n)
+        } else {
+            pending[n.id] = viewModelScope.launch {
+                delay(Duration.ofSeconds(seconds).toMillis())
+                flush(n.id)
+            }
+        }
+    }
+    fun flush(id: String) {
+        if (pending.remove(id) != null) drafts[id]?.let(::edit)
+    }
     fun edit(n: Note) {
+        pending.remove(n.id)?.cancel()
         val latest = n.copy(updated = System.currentTimeMillis())
         drafts[n.id] = latest
         runOp {
             if (withContext(Dispatchers.Main) { drafts[n.id] == latest }) {
                 dao.save(vault.seal(latest))
-                withContext(Dispatchers.Main) { if (drafts[n.id] == latest) drafts.remove(n.id) }
             }
         }
     }
     fun fresh(prompt: String): String {
-        val n = Note(UUID.randomUUID().toString(), prompt = prompt)
+        val prefs = state.value
+        val template = prefs?.book?.templates?.get(prefs.value("template")).orEmpty()
+        val n = Note(
+            UUID.randomUUID().toString(),
+            prompt = prompt.ifEmpty { template },
+            tags = prefs?.value("defaultTags").orEmpty()
+        )
         drafts[n.id] = n
         return n.id
     }
@@ -90,3 +160,5 @@ data class State(val book: Book, val today: Thought, val rows: List<Record>, val
         writes.close()
     }
 }
+
+private suspend fun Repository.historyPaused() = dao.read("noTrack") != null || dao.read("noHistory") != null

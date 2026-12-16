@@ -26,26 +26,37 @@ import kotlinx.coroutines.*
     HorizontalDivider()
 }
 
-@Composable fun Recall(index: StudyIndex, go: (String) -> Unit) {
+@Suppress("FunctionNaming") // Compose screen
+@Composable
+fun Recall(index: StudyIndex, s: State, vm: Session, go: (String) -> Unit) {
     var seed by rememberSaveable { mutableIntStateOf(Random.nextInt()) }
     var position by rememberSaveable { mutableIntStateOf(0) }
     var revealed by rememberSaveable { mutableStateOf(false) }
     var missed by rememberSaveable { mutableStateOf("") }
-    val deck = remember(seed) { index.cards(seed) }
+    val today = s.now.toLocalDate().toEpochDay()
+    val interval = s.pref("spacing").substringBefore(" ").toIntOrNull()
+    val deck = remember(seed, interval, s.pref("quiz")) {
+        s.recallDeck(index, seed, interval, today)
+    }
     val card = deck.getOrNull(position)
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     fun advance() {
+        if (card != null && interval != null && !s.has("noTrack")) {
+            val again = position.toString() in missed.split(",")
+            vm.set("due:" + card.name.normal(), (today + if (again) 1 else interval).toString())
+        }
+        if (position == deck.lastIndex && !s.has("noTrack")) vm.set("lastRecall", today.toString())
         position++
         revealed = false
         scope.launch { scroll.scrollTo(0) }
     }
-    Column(Modifier.verticalScroll(scroll)) {
+    Column(Modifier.verticalScroll(scroll).padding(pagePadding())) {
         Title("Recall cards", 28)
         Gap()
         if (card == null) {
             Title("Round complete", 24)
-            val review = missed.split(",").mapNotNull { it.toIntOrNull() }.map { deck[it] }
+            val review = missed.split(",").mapNotNull { it.toIntOrNull() }.mapNotNull { deck.getOrNull(it) }
             Meta("You recalled ${deck.size - review.size} of ${deck.size} concepts.")
             Gap()
             Primary("Another round") {
@@ -77,4 +88,16 @@ import kotlinx.coroutines.*
         Link("Sources & licences") { go("study:credits") }
         Gap(32)
     }
+}
+
+private fun State.recallDeck(index: StudyIndex, seed: Int, interval: Int?, today: Long): List<Concept> {
+    val cards = index.terms.shuffled(Random(seed)).distinctBy { it.name.normal() }
+    return cards.sortedBy { card ->
+        val due = value("due:" + card.name.normal()).toLongOrNull()
+        when {
+            interval == null || due == null -> 1
+            due <= today -> 0
+            else -> 2
+        }
+    }.take(number("quiz"))
 }

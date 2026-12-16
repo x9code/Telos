@@ -31,7 +31,7 @@ private const val MIN_INDENT_LENGTH = 90
 
 @Composable fun BookReader(id: Int, s: State, vm: Session, go: (String) -> Unit, focus: Boolean, setFocus: (Boolean) -> Unit) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 690.dp).fillMaxSize().padding(horizontal = 22.dp)) {
+        Column(Modifier.widthIn(max = 690.dp).fillMaxSize().padding(horizontal = s.number("margins").dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Link("‹  Back") { go("back") }
                 Spacer(Modifier.weight(1f))
@@ -63,7 +63,7 @@ private const val MIN_INDENT_LENGTH = 90
     val key = "volume:" + e.id
     val scope = rememberCoroutineScope()
     val blocks = data.paragraphs
-    val start = remember(e.id) { data.position(s.value(key)) }
+    val start = remember(e.id) { data.position(if (s.has("restart")) "" else s.value(key)) }
     val list = rememberLazyListState(start.first, start.second)
     val index by remember { derivedStateOf { list.firstVisibleItemIndex } }
     val percent = if (!list.canScrollForward && list.layoutInfo.totalItemsCount > 0)100 else (100L * index / blocks.size).toInt()
@@ -83,7 +83,7 @@ private const val MIN_INDENT_LENGTH = 90
         snapshotFlow { list.isScrollInProgress || notice }.collect { if (!it)save() }
     }
     if (notice) {
-        Column(Modifier.verticalScroll(rememberScrollState())) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(pagePadding())) {
             Title(e.title, 26)
             Primary(if (start.first > 0 || start.second > 0)"Continue reading" else "Start reading") { notice = false }
             Link("Full licence") { panel = if (panel == "Licence")"" else "Licence" }
@@ -92,6 +92,10 @@ private const val MIN_INDENT_LENGTH = 90
         return
     }
     if (!focus) {
+        if (s.has("estimate")) {
+            val mins = remember(data) { blocks.estimatedMinutes() }
+            Meta("About $mins min")
+        }
         Text(e.title, fontFamily = serif, fontSize = 21.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             listOf("Contents", "Find", "Type", "Licence").forEach { label ->
@@ -99,9 +103,11 @@ private const val MIN_INDENT_LENGTH = 90
             }
         }
         when (panel) {
-            "Licence" -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { SelectionContainer { Prose(data.notice + "\n\n" + data.license, 15, 23, sans) } }
+            "Licence" -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(pagePadding())) {
+                SelectionContainer { Prose(data.notice + "\n\n" + data.license, 15, 23, sans) }
+            }
             "Type" -> Column(Modifier.heightIn(max = 215.dp).verticalScroll(rememberScrollState())) { ReadingControls(s, vm) }
-            "Contents" -> LazyColumn(Modifier.weight(1f)) {
+            "Contents" -> LazyColumn(Modifier.weight(1f), contentPadding = pagePadding()) {
                 item { Item("Beginning") { jump(0) } }
                 items(data.headings) { i -> Item(blocks[i], "Passage " + (i + 1)) { jump(i) } }
                 item { Item("End") { jump(blocks.lastIndex) } }
@@ -113,7 +119,7 @@ private const val MIN_INDENT_LENGTH = 90
                     value = if (needle.isBlank())emptyList() else withContext(Dispatchers.Default) { blocks.indices.filter { blocks[it].contains(needle, true) } }
                 }
                 Meta("${results.size} matching passages")
-                LazyColumn(Modifier.weight(1f)) {
+                LazyColumn(Modifier.weight(1f), contentPadding = pagePadding()) {
                     items(results) { i ->
                         val at = blocks[i].indexOf(query.trim(), ignoreCase = true).coerceAtLeast(0)
                         Item(blocks[i].drop((at - 35).coerceAtLeast(0)).take(120), "Passage " + (i + 1)) { jump(i) }
@@ -124,68 +130,84 @@ private const val MIN_INDENT_LENGTH = 90
         if (panel in listOf("Licence", "Contents", "Find"))return
     }
     val size = s.value("size", "19").toInt()
-    val leading = s.value("leading", "12").toInt()
-    val face = if (s.has("sans"))sans else serif
+    val leading = s.lineSize() - size
+    val face = readingFont(s)
     val headings = remember(data) { data.headings.toSet() }
-    LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(vertical = 18.dp)) {
-        itemsIndexed(blocks) { i, text ->
-            SelectionContainer {
-                if (i in headings) {
-                    Text(
-                        text,
-                        Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 20.dp).semantics { heading() },
-                        color = ink,
-                        fontFamily = serif,
-                        fontSize = (size + 4).sp,
-                        lineHeight = (size + 13).sp,
-                        textAlign = TextAlign.Center,
-                        letterSpacing = 0.6.sp
-                    )
-                } else {
-                    val verse = '\n' in text
-                    val marker = remember(text) { BookLayout.label(text) }
-                    val opening = i == 0 || i - 1 in headings
-                    val plain = marker == 0 && text.length >= MIN_INDENT_LENGTH
-                    val indent = if (plain && !opening) size.sp else 0.sp
-                    val paragraph = buildAnnotatedString {
-                        append(text)
-                        if (marker > 0)addStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold), 0, marker)
-                    }
-                    Text(
-                        paragraph,
-                        Modifier.fillMaxWidth().padding(bottom = if (verse)20.dp else 14.dp),
-                        color = ink,
-                        fontFamily = face,
-                        fontSize = size.sp,
-                        lineHeight = (size + leading).sp,
-                        style = LocalTextStyle.current.copy(
-                            textIndent = if (verse)TextIndent(0.sp, size.sp) else TextIndent(indent, 0.sp),
-                            lineBreak = LineBreak.Paragraph,
-                            hyphens = if (verse)Hyphens.None else Hyphens.Auto
+    val barPixels = with(androidx.compose.ui.platform.LocalDensity.current) { 48.dp.roundToPx() }
+    PageTurns(list) { list.layoutInfo.viewportSize.height - barPixels }
+    Box(Modifier.weight(1f).fillMaxWidth()) {
+        val controls = when {
+            s.has("noProgress") -> 0.dp
+            focus -> 4.dp
+            else -> 48.dp
+        }
+        val footer = Modifier.align(Alignment.BottomCenter).padding(bottom = LocalTabBarInset.current).height(controls)
+        val padding = pagePadding(top = 18.dp, bottom = 18.dp + controls)
+        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = padding) {
+            itemsIndexed(blocks) { i, text ->
+                SelectionContainer {
+                    if (i in headings) {
+                        if (!s.has("noHeadings")) {
+                            Text(
+                                text,
+                                Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 20.dp).semantics { heading() },
+                                color = ink,
+                                fontFamily = serif,
+                                fontSize = (size + 4).sp,
+                                lineHeight = (size + 13).sp,
+                                textAlign = TextAlign.Center,
+                                letterSpacing = 0.6.sp
+                            )
+                        }
+                    } else {
+                        val verse = '\n' in text
+                        val marker = remember(text) { BookLayout.label(text) }
+                        val opening = i == 0 || i - 1 in headings
+                        val plain = marker == 0 && text.length >= MIN_INDENT_LENGTH
+                        val indent = plain && !opening
+                        val paragraph = buildAnnotatedString {
+                            append(text)
+                            if (marker > 0) {
+                                addStyle(SpanStyle(color = accent, fontWeight = FontWeight.SemiBold), 0, marker)
+                            }
+                        }
+                        Text(
+                            paragraph,
+                            Modifier.fillMaxWidth().padding(bottom = s.number("paragraph").dp),
+                            color = ink,
+                            fontFamily = face,
+                            fontSize = size.sp,
+                            lineHeight = (size + leading).sp,
+                            style = s.readingStyle(indent, verse)
                         )
-                    )
+                    }
+                }
+            }
+            item {
+                Section("End of text")
+                Link("Read again") { jump(0) }
+                Link("Source and licence") {
+                    notice = true
+                    panel = ""
                 }
             }
         }
-        item {
-            Section("End of text")
-            Link("Read again") { jump(0) }
-            Link("Source and licence") {
-                notice = true
-                panel = ""
-            }
+        if (focus && !s.has("noProgress")) {
+            LinearProgressIndicator(
+                progress = { percent / 100f },
+                modifier = footer.fillMaxWidth()
+            )
         }
-    }
-    if (focus) LinearProgressIndicator(progress = { percent / 100f }, modifier = Modifier.fillMaxWidth())
-    if (!focus) {
-        var scrub by remember { mutableFloatStateOf(-1f) }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Meta(if (scrub < 0)"$percent%" else "${scrub.toInt()}%")
-            Spacer(Modifier.width(16.dp))
-            Slider(if (scrub < 0)percent.toFloat() else scrub, { scrub = it }, valueRange = 0f..100f, onValueChangeFinished = {
-                if (scrub >= 0)jump((scrub * blocks.lastIndex / 100).toInt())
-                scrub = -1f
-            })
+        if (!focus && !s.has("noProgress")) {
+            var scrub by remember { mutableFloatStateOf(-1f) }
+            Row(footer.background(MaterialTheme.colorScheme.surface), verticalAlignment = Alignment.CenterVertically) {
+                Meta(if (scrub < 0)"$percent%" else "${scrub.toInt()}%")
+                Spacer(Modifier.width(16.dp))
+                Slider(if (scrub < 0)percent.toFloat() else scrub, { scrub = it }, valueRange = 0f..100f, onValueChangeFinished = {
+                    if (scrub >= 0)jump((scrub * blocks.lastIndex / 100).toInt())
+                    scrub = -1f
+                })
+            }
         }
     }
 }

@@ -39,12 +39,17 @@ data class Edition(
     }
 }
 class Catalogue(private val ctx: Context) {
-    private val folder get() = File(ctx.filesDir, "editions")
-    private fun file(id: Int) = File(folder, "$id.txt")
+    internal val folder get() = File(ctx.filesDir, "editions")
+    internal val external get() = ctx.getExternalFilesDir(null)?.let { File(it, "editions") }
+    internal val folders get() = listOfNotNull(folder, external)
+    private fun file(id: Int) = folders.map { File(it, "$id.txt") }.firstOrNull { it.exists() } ?: File(
+        folder,
+        "$id.txt"
+    )
     val editions by lazy {
         ctx.assets.open("editions.json").bufferedReader().use { Json.decodeFromString<List<Edition>>(it.readText()) }
     }
-    fun available() = folder.listFiles().orEmpty().filter { it.extension == "txt" }.mapNotNull { it.nameWithoutExtension.toIntOrNull() }.toSet()
+    fun available() = folders.flatMap { it.listFiles().orEmpty().toList() }.filter { it.extension == "txt" }.mapNotNull { it.nameWithoutExtension.toIntOrNull() }.toSet()
     fun remove(id: Int) = file(id).delete()
     fun read(e: Edition): Volume {
         val input = if (e.bundled)ctx.assets.open("books/${e.id}.txt") else file(e.id).inputStream()
@@ -54,10 +59,18 @@ class Catalogue(private val ctx: Context) {
     // Only a deliberate download action can cross the network boundary.
     suspend fun fetch(e: Edition, local: android.net.Uri? = null) = withContext(Dispatchers.IO) {
         require(!e.bundled && e.id > 0)
+        if (local == null && ctx.repo.dao.read("wifi") != null) {
+            val manager = ctx.getSystemService(android.net.ConnectivityManager::class.java)
+            check(
+                manager.getNetworkCapabilities(manager.activeNetwork)
+                    ?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+            ) { "Wi-Fi required" }
+        }
+        val destination = if (ctx.repo.dao.read("externalBooks") != null) external ?: folder else folder
         val url = URL("https://gutenberg.pglaf.org/cache/epub/${e.id}/pg${e.id}.txt")
         val connection = if (local == null)url.openConnection() as HttpsURLConnection else null
-        folder.mkdirs()
-        val temp = File.createTempFile("book", ".part", folder)
+        destination.mkdirs()
+        val temp = File.createTempFile("book", ".part", destination)
         try {
             val stream = if (connection != null) {
                 connection.instanceFollowRedirects = false
@@ -85,7 +98,7 @@ class Catalogue(private val ctx: Context) {
             }
             Volume.validate(temp.readText(), e.id)
             ensureActive()
-            check(temp.renameTo(file(e.id)))
+            check(temp.renameTo(File(destination, "${e.id}.txt")))
         } finally {
             connection?.disconnect()
             temp.delete()

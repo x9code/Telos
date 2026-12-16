@@ -21,6 +21,13 @@ import java.time.*
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 
+internal val goals = listOf(
+    "Understand myself", "Find purpose", "Think more clearly",
+    "Explore philosophy", "Become more emotionally mature", "Develop discipline", "Understand happiness",
+    "Deal with uncertainty", "Build better relationships", "Reflect on life",
+    "Live more intentionally", "Simply curious"
+)
+
 @Composable fun Brand() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(painterResource(R.drawable.sun), null, Modifier.size(40.dp).scale(1.6f), tint = accent)
@@ -51,7 +58,7 @@ import kotlinx.coroutines.launch
                 when (step) {
                     1 -> {
                         Title("What brings you here?")
-                        Multi("intent", listOf("Understand myself", "Find purpose", "Think more clearly", "Explore philosophy", "Become more emotionally mature", "Develop discipline", "Understand happiness", "Deal with uncertainty", "Build better relationships", "Reflect on life", "Live more intentionally", "Simply curious"), s, vm)
+                        Multi("intent", goals, s, vm)
                     }
                     2 -> {
                         Title("How familiar are you with philosophy?")
@@ -87,7 +94,15 @@ import kotlinx.coroutines.launch
         }
     }
 }
-fun preferred(s: State) = s.book.chapters.firstOrNull { it.topic in s.value("interests").split("|") && !s.done(it) } ?: s.book.chapters.firstOrNull { !s.done(it) } ?: s.book.chapters.first()
+fun preferred(s: State): Chapter {
+    val choices = s.book.chapters.filterNot(s::done).ifEmpty { s.book.chapters }
+    if (s.has("generic")) return choices.first()
+    return choices.maxBy { c ->
+        listOf(c.topic to "interests", c.name to "favorites", c.school to "schools").count { (label, key) ->
+            label in s.value(key).split("|")
+        }
+    }
+}
 
 @Composable fun ThoughtBlock(t: Thought, s: State, vm: Session, go: (String) -> Unit, detail: Boolean = false) {
     val c = s.book.chapter(t)
@@ -125,42 +140,97 @@ fun android.content.Context.share(text: String) = startActivity(
 
 @Composable fun Today(s: State, vm: Session, go: (String) -> Unit) {
     val date = s.now.toLocalDate()
-    val t = s.today
-    val c = s.book.chapter(t)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Brand()
         Spacer(Modifier.weight(1f))
         IconButton({ go("Settings") }) { Icon(painterResource(R.drawable.settings), "Settings") }
     }
     Gap(24)
-    Meta(date.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")), accent)
-    val greeting = when (s.now.hour) {
-        in 0..11 -> "Good morning"
-        in 12..16 -> "Good afternoon"
-        else -> "Good evening"
+    if (s.number("goal") > 0) {
+        Meta("Reading today · ${s.value("minutes:$date", "0")} of ${s.number("goal")} min", accent)
+        Gap()
     }
-    Gap(4)
-    Text(greeting + s.value("name").let { if (it.isBlank()) "." else ", $it." }, fontFamily = serif, fontSize = 22.sp)
-    Gap(32)
-    ThoughtBlock(t, s, vm, go)
-    Section("Today’s question")
-    val pool = s.book.pool
-    val q = pool[(pool.indexOf(t) + s.value("offset$date", "0").toInt()) % pool.size]
-    Prose(q.question, 23, 31)
-    Link("Write a reflection →") { go("new:" + q.question) }
-    Row {
-        Link(if (s.has("saveq-" + q.id)) "Saved ✓" else "Save for later") { vm.toggle("saveq-" + q.id) }
-        Link("Another question") { vm.set("offset$date", ((s.value("offset$date", "0").toInt() + 1) % pool.size).toString()) }
+    val hidden = s.value("hidden", "Morning|Challenge").split("|")
+    s.order("sections", topics).filterNot { it in hidden }.forEach { section ->
+        key(section) {
+            TodaySection(section, s, vm, go)
+        }
     }
-    val next = s.resume()
-    Section(if (next != null)"Continue reading" else "A place to begin")
-    LessonRow(next?.c ?: preferred(s), s, go)
-    Section("A small practice")
-    Prose(c.practice)
-    Link(if (s.has("practice$date")) "Practiced ✓" else "Mark as practiced") { vm.toggle("practice$date") }
-    Item("Reflect on the practice") { go("new:" + c.practice) }
-    Item(if (s.has("savepractice-" + c.id))"Saved practice ✓" else "Save practice") { vm.toggle("savepractice-" + c.id) }
-    Section("Discover")
-    c.terms.forEach { Item(it.word, it.meaning) { go("term-" + it.word) } }
-    if (s.now.hour >= 17) Item("Evening reflection") { go("new:" + s.book.templates.getValue("Evening reflection")) }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun TodaySection(section: String, s: State, vm: Session, go: (String) -> Unit) {
+    val date = s.now.toLocalDate()
+    val t = s.today
+    when (section) {
+        "Greeting" -> {
+            Meta(date.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")), accent)
+            val greeting = when (s.now.hour) {
+                in 0..11 -> "Good morning"
+                in 12..16 -> "Good afternoon"
+                else -> "Good evening"
+            }
+            Gap(4)
+            Text(
+                greeting + s.value("name").let { if (it.isBlank()) "." else ", $it." },
+                fontFamily = serif,
+                fontSize = 22.sp
+            )
+            Gap(32)
+        }
+        "Thought" -> {
+            ThoughtBlock(t, s, vm, go)
+        }
+        "Question" -> {
+            Section("Today’s question")
+            val pool = s.book.pool
+            val q = pool[(pool.indexOf(t) + s.value("offset$date", "0").toInt()) % pool.size]
+            Prose(q.question, 23, 31)
+            Link("Write a reflection →") { go("new:" + q.question) }
+            Row {
+                Link(if (s.has("saveq-" + q.id)) "Saved ✓" else "Save for later") { vm.toggle("saveq-" + q.id) }
+                Link("Another question") { vm.set("offset$date", ((s.value("offset$date", "0").toInt() + 1) % pool.size).toString()) }
+            }
+        }
+        "Reading" -> {
+            val next = s.resume()?.takeUnless { s.has("noResume") }
+            Section(if (next != null)"Continue reading" else "A place to begin")
+            LessonRow(next?.c ?: preferred(s), s, go)
+        }
+        else -> DailyActivities(section, s, vm, go)
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun DailyActivities(section: String, s: State, vm: Session, go: (String) -> Unit) {
+    val date = s.now.toLocalDate()
+    val t = s.today
+    val c = s.book.chapter(t)
+    when (section) {
+        "Practice" -> {
+            Section("A small practice")
+            Prose(c.practice)
+            Link(if (s.has("practice$date")) "Practiced ✓" else "Mark as practiced") { vm.toggle("practice$date") }
+            Item("Reflect on the practice") { go("new:" + c.practice) }
+            Item(if (s.has("savepractice-" + c.id))"Saved practice ✓" else "Save practice") { vm.toggle("savepractice-" + c.id) }
+        }
+        "Discover" -> {
+            Section("Discover")
+            c.terms.forEach { Item(it.word, it.meaning) { go("term-" + it.word) } }
+        }
+        "Evening" -> {
+            if (s.now.hour >= 17) {
+                Item("Evening reflection") {
+                    go(
+                        "new:" +
+                            s.book.templates.getValue("Evening reflection")
+                    )
+                }
+            }
+        }
+        "Morning" -> if (s.now.hour < 12) Item("Morning reflection", t.question) { go("new:" + t.question) }
+        "Challenge" -> Item("Daily challenge", c.check) { go("new:" + c.check) }
+    }
 }

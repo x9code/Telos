@@ -167,6 +167,14 @@ fun Context.render(id: Int, s: Style, tile: Tile, app: String, width: Int, heigh
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     )
     return RemoteViews(packageName, R.layout.wisdom).apply {
+        setImageViewResource(
+            R.id.paper,
+            when (s.radius) {
+                "Square" -> R.drawable.widget_square
+                "Round" -> R.drawable.widget_round
+                else -> R.drawable.paper
+            }
+        )
         setInt(R.id.paper, "setColorFilter", colors[0])
         setInt(R.id.paper, "setImageAlpha", s.opacity * 255 / 100)
         setViewPadding(R.id.panel, px(side), px(pad), px(side), px(pad))
@@ -208,13 +216,17 @@ fun Context.render(id: Int, s: Style, tile: Tile, app: String, width: Int, heigh
 suspend fun Context.updateWidgets() {
     val manager = AppWidgetManager.getInstance(this)
     val times = mutableSetOf<LocalTime>()
+    val settings = repo.dao.all().associate { it.id to it.value }
+    val refresh = settings["refresh"] ?: "00:00"
+    val theme = settings.displayTheme(repo.theme.first(), LocalTime.now())
+    var interval: Long? = null
     for (id in widgets()) {
         val s = repo.style(id)
         val options = manager.getAppWidgetOptions(id)
         val tile = repo.tile(s)
         val t = repo.daily(s)
         val source = repo.book.await().chapter(t).work
-        val theme = repo.theme.first()
+        if (s.theme == "Application") times.addAll(settings.themeTimes())
         fun layout(w: Int, h: Int) = render(id, s, tile, theme, w.takeIf { it > 0 } ?: 260, h.takeIf { it > 0 } ?: 120, source, t.id)
         val views = if (Build.VERSION.SDK_INT >= 31) {
             @Suppress("DEPRECATION")
@@ -230,12 +242,24 @@ suspend fun Context.updateWidgets() {
                 layout(options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))
             )
         )
-        times.add(LocalTime.parse(s.time))
+        times.add(LocalTime.parse(if (s.followsApp) refresh else s.time))
+        if (s.interval > 0) interval = minOf(interval ?: Long.MAX_VALUE, TimeUnit.HOURS.toMillis(s.interval.toLong()))
     }
+    scheduleNextWidget(times, interval)
+}
+
+private fun Context.scheduleNextWidget(times: Set<LocalTime>, interval: Long?) {
     val wm = WorkManager.getInstance(this)
     val now = ZonedDateTime.now()
     times.minOfOrNull { DailyQuotationProvider.delay(now, it) }?.let {
-        wm.enqueueUniqueWork("daily", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<DailyWorker>().setInitialDelay(it, TimeUnit.MILLISECONDS).build())
+        wm.enqueueUniqueWork(
+            "daily",
+            ExistingWorkPolicy.REPLACE,
+            OneTimeWorkRequestBuilder<DailyWorker>().setInitialDelay(
+                minOf(it, interval ?: it),
+                TimeUnit.MILLISECONDS
+            ).build()
+        )
     } ?: wm.cancelUniqueWork("daily")
 }
 class DailyWorker(val ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {

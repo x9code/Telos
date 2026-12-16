@@ -35,9 +35,10 @@ import kotlinx.coroutines.launch
 
 @Composable fun Learn(s: State, go: (String) -> Unit) {
     Title("Learn")
+    LearningProgress(s, go)
     StudyShelf(s, go)
     BookShelf(s, go)
-    s.resume()?.let {
+    s.resume()?.takeUnless { s.has("noResume") }?.let {
         Meta("Continue reading", accent)
         LessonRow(it.c, s, go)
         Gap(24)
@@ -45,15 +46,19 @@ import kotlinx.coroutines.launch
     Title("Learning paths", 24)
     s.book.entries.filter { it.type == "Path" }.forEach { e ->
         val all = s.book.chapters.filter { it.path == e.title }
-        Item(e.title, "${all.count(s::done)} of ${all.size} lessons  ·  Beginner") { go(e.id) }
+        Item(e.title, if (s.has("noStats")) "" else "${all.count(s::done)} of ${all.size} lessons  ·  Beginner") {
+            go(e.id)
+        }
     }
     Section("The Thought Lab")
     s.book.entries.filter { it.lab != null }.forEach { Item(it.title, it.body) { go(it.id) } }
 }
 
+private const val MAX_SEARCH_LENGTH = 100
+
 @Composable fun Discover(page: String, s: State, vm: Session, go: (String) -> Unit) {
     val saved = page == "Library"
-    var q by rememberSaveable { mutableStateOf("") }
+    var q by remember { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf(if (saved)"All" else "Philosopher") }
     Title(page)
     Field(if (saved)"Search saved items" else "Search Telos", q) {
@@ -64,6 +69,12 @@ import kotlinx.coroutines.launch
     val book = s.book
     val all = remember(book, q) { book.search(q) }.filter { !saved || s.has("save" + it.id) }
     if (!saved && q.isEmpty()) {
+        if (s.has("recentQueries") && s.has("lastQuery")) {
+            Link("Recent · " + s.value("lastQuery")) {
+                q = s.value("lastQuery")
+                type = "All"
+            }
+        }
         Row {
             Link("Surprise me") { go(book.entries.random().id) }
             Link("Compare views") { go("Compare") }
@@ -89,6 +100,15 @@ import kotlinx.coroutines.launch
             }
         }
     }
+    Results(list, q, type) {
+        if (!saved && q.isNotBlank() && s.has("recentQueries")) vm.set("lastQuery", q.take(MAX_SEARCH_LENGTH))
+        go(it)
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun Results(list: List<Entry>, q: String, type: String, go: (String) -> Unit) {
     var count by rememberSaveable(q, type) { mutableIntStateOf(15) }
     list.take(count).forEach { e ->
         Item(
@@ -99,7 +119,9 @@ import kotlinx.coroutines.launch
                 "School", "Path", "Thought Lab" -> e.type
                 else -> e.type + " · " + e.c.name
             }
-        ) { go(e.id) }
+        ) {
+            go(e.id)
+        }
     }
     if (count < list.size) Link("Show more") { count += 15 }
 }
@@ -175,11 +197,10 @@ import kotlinx.coroutines.launch
                 Link("Consider another view") { show = true }
                 if (show) Prose(e.lab!!.reply)
             } else {
-                Meta("Your response")
-                Prose(note.text)
+                Item("View my private response") { go("edit:" + note.id) }
                 Section("Another view")
                 Prose(e.lab!!.reply)
-                Primary("Reconsider my answer") { go("new:" + e.title + " · What changed?\n" + note.text) }
+                Primary("Reconsider my answer") { go("new:" + e.title + " · What changed?") }
             }
             Link("Study the underlying idea") { go("study:" + e.lab!!.study) }
             return
@@ -224,19 +245,22 @@ import kotlinx.coroutines.launch
 @Composable fun Reader(e: Entry, s: State, vm: Session, go: (String) -> Unit, start: Int? = null) {
     val c = e.c
     val key = "read:" + e.id
-    var part by rememberSaveable(e.id) { mutableIntStateOf((start ?: s.value(key).toIntOrNull() ?: 0).coerceIn(c.blocks.indices)) }
+    var part by rememberSaveable(e.id) {
+        mutableIntStateOf(
+            (
+                start ?: s.value(key).toIntOrNull()
+                    ?.takeUnless { s.has("restart") } ?: 0
+                ).coerceIn(c.blocks.indices)
+        )
+    }
     val finished = s.done(c)
     LaunchedEffect(part) { if (!finished) vm.set(key, part.toString()) }
-    val size = s.value("size", "19").toInt()
     val text = c.blocks[part]
-    Meta(c.name + "   ·   " + if (finished)"Completed" else "Part ${part + 1} of ${c.blocks.size}")
-    Gap()
-    LinearProgressIndicator(progress = { (part + 1f) / c.blocks.size }, modifier = Modifier.fillMaxWidth())
-    Gap(24)
+    LessonProgress(c, s, part)
     val mark = "mark:" + e.id + ":" + remember(text) { anchor(text) }
     val tint = washes[s.value(mark)]
     Box(if (tint == null) Modifier else Modifier.background(Color(tint).copy(alpha = if (ink == Color(0xff232320))0.75f else 0.16f))) {
-        SelectionContainer { Prose(text, size, size + s.value("leading", "12").toInt(), if (s.has("sans"))sans else serif) }
+        SelectionContainer { ReadingParagraph(text, s) }
     }
     if (part == c.blocks.lastIndex) {
         Section("Check your reasoning")
@@ -271,4 +295,20 @@ import kotlinx.coroutines.launch
         Item(term.word, if (show)term.meaning else "Definition") { show = !show }
     }
     Sources(c)
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun LessonProgress(c: Chapter, s: State, part: Int) {
+    if (s.has("estimate")) {
+        val minutes = remember(c) { c.blocks.estimatedMinutes() }
+        Meta("About $minutes min")
+    }
+    if (!s.has("noProgress")) {
+        val prefix = if (s.has("noHeadings")) "" else c.name + "   ·   "
+        Meta(prefix + if (s.done(c)) "Completed" else "Part ${part + 1} of ${c.blocks.size}")
+        Gap()
+        LinearProgressIndicator(progress = { (part + 1f) / c.blocks.size }, modifier = Modifier.fillMaxWidth())
+    }
+    Gap()
 }

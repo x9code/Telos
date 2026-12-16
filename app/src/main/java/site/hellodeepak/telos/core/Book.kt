@@ -90,5 +90,10 @@ object DailyQuotationProvider {
     val bookmark: Boolean = false,
     val reflect: Boolean = false,
     val tap: String = "Meaning",
-    val time: String = "00:00"
+    val time: String = "00:00",
+    val ownTime: Boolean = false,
+    val radius: String = "Soft",
+    val interval: Int = 0
 )
+
+internal val Style.followsApp get() = !ownTime && time == "00:00"
