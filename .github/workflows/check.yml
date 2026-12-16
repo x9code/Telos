@@ -12,12 +12,25 @@ jobs:
       - uses: gradle/actions/wrapper-validation@v4
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew && python3 scripts/validate.py && python3 scripts/contrast.py && python3 scripts/books.py
-      - run: |
-          curl -fsSL https://repo.maven.apache.org/maven2/com/pinterest/ktlint/ktlint-cli/1.7.1/ktlint-cli-1.7.1-all.jar -o "$RUNNER_TEMP/ktlint.jar"
+      - name: Download and verify analysis tools
+        run: |
+          fetch_tool() {
+            local path="$1" dest="$RUNNER_TEMP/$2.jar" digest="$3"
+            for base in https://repo.maven.apache.org/maven2 https://maven-central.storage-download.googleapis.com/maven2; do
+              if curl -fsSL --connect-timeout 10 --max-time 90 "$base/$path" -o "$dest" &&
+                 echo "$digest  $dest" | sha256sum --check; then
+                return 0
+              fi
+            done
+            return 1
+          }
+          fetch_tool com/pinterest/ktlint/ktlint-cli/1.7.1/ktlint-cli-1.7.1-all.jar ktlint 5f3de4ee4014137b05c72ed68eb46fe686aeb11fbdef27faf77f55d51c1b2536
+          fetch_tool io/gitlab/arturbosch/detekt/detekt-cli/1.23.8/detekt-cli-1.23.8-all.jar detekt 3afe89a11120303c73c9bdda3d8fe558dd9070a6937d27819ddc04b275381245
+      - name: Kotlin formatting
+        run: |
           java -jar "$RUNNER_TEMP/ktlint.jar" 'app/src/**/*.kt'
       - name: Detekt debt report
         run: |
-          curl -fsSL https://repo.maven.apache.org/maven2/io/gitlab/arturbosch/detekt/detekt-cli/1.23.8/detekt-cli-1.23.8-all.jar -o "$RUNNER_TEMP/detekt.jar"
           java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java --report html:app/build/reports/detekt.html --baseline detekt-baseline.xml
       - run: ./gradlew lintDebug testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v4
