@@ -8,7 +8,7 @@
 :root.dark{--paper:#23241f;--soft:#2b2c26;--ink:#fff9ed;--muted:#d1cabc;--rust:#f4a27d;--line:#48483f;--button:#a63e1d;--shadow:#0007;color-scheme:dark}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,dl,dd{margin:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font:1rem/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:4px}
 a,button,summary{touch-action:manipulation}
 button{background:transparent;color:inherit;font:inherit;border:0;padding:0;cursor:pointer}
@@ -177,4 +177,42 @@ footer .brand img{width:34px;height:34px}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important}
+}
+/* Match layout changes to the reader's chosen text size as well as the viewport. */
+body{container-type:inline-size}
+@container (max-width:52rem){
+  .bar{min-height:76px}
+  .toggle{display:grid}
+  nav{display:none;position:absolute;top:100%;transform:none;left:0;width:100%;background:var(--paper);padding:12px 6% 22px;box-shadow:0 18px 20px #1f130b12}
+  nav.open{display:grid;gap:0}
+  nav a{padding:14px 0;border-top:1px solid var(--line)}
+}
+@container (max-width:47rem){
+  .intro{display:flex;flex-direction:column;gap:40px;padding:52px 0 44px}
+  .copy{text-align:center;padding:0;max-width:100%}
+  .copy .eyebrow,.actions{justify-content:center}
+  h1{font-size:min(12vw,4.1rem)}
+  h2{font-size:min(10vw,3rem)}
+  .hero-art{transform:none}
+  .landscape{top:auto;height:555px;background-size:1150px 100%;background-position:75% bottom}
+  .features,.faq{grid-template-columns:1fr;gap:38px}
+  .numbers dl{grid-template-columns:1fr 1fr;row-gap:26px}
+  .numbers dl>div:nth-child(3){border:none}
+  .gallery-head{flex-wrap:wrap;gap:20px}
+  .more{display:none}
+}
+@container (max-width:20rem){
+  .github{display:none}
+  .bar{min-height:88px}
+  .small{font-size:.7rem}
+  .numbers dl{grid-template-columns:1fr}
+  .numbers dl>div+div{border:none}
+  .numbers dt,.numbers dd{min-width:8.5rem}
+  .shot span{font-size:1rem}
+  .strip{--count:1}
+  .button{padding:14px 18px}
+  footer .brand{width:100%}
+  .section,.end,dialog{overflow-wrap:anywhere}
+  dialog{font-size:.7rem}
+  .summary{font-size:1rem}
 }
