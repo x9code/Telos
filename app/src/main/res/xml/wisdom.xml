@@ -1,0 +1,5 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+ android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="106dp" android:minResizeHeight="48dp"
+ android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical"
+ android:widgetCategory="home_screen" android:initialLayout="@layout/wisdom" android:previewLayout="@layout/wisdom"
+ android:configure="site.hellodeepak.telos.Configure" android:widgetFeatures="reconfigurable|configuration_optional" android:updatePeriodMillis="0"/>

@@ -1,0 +1,27 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<application android:name=".Telos" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/privacy" android:icon="@mipmap/ic_launcher" android:label="Telos" android:theme="@style/Telos" android:supportsRtl="true">
+<activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<activity android:name=".Configure" android:exported="true" android:theme="@style/Telos" android:excludeFromRecents="true">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+</activity>
+<receiver android:name=".Wisdom" android:label="Telos — Daily Wisdom" android:exported="false">
+<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+<meta-data android:name="android.appwidget.provider" android:resource="@xml/wisdom"/>
+</receiver>
+<receiver android:name=".Refresh" android:exported="false"><intent-filter>
+<action android:name="android.intent.action.BOOT_COMPLETED"/>
+<action android:name="android.intent.action.TIME_SET"/>
+<action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+<action android:name="android.intent.action.DATE_CHANGED"/>
+<action android:name="android.intent.action.LOCALE_CHANGED"/>
+<action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+<action android:name="android.intent.action.CONFIGURATION_CHANGED"/>
+</intent-filter></receiver>
+<provider android:name="androidx.core.content.FileProvider" android:authorities="site.hellodeepak.telos.prints" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/share"/></provider></application>
+</manifest>
+
+

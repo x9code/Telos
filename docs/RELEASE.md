@@ -1,0 +1,4 @@
+# Release preparation
+Run the validation and emulator workflows before dispatching Prepare bundle with the exact versionName. Update versionCode for every store submission. The release environment may provide UPLOAD_KEY_BASE64, STORE_PASS, KEY_PASS and UPLOAD_ALIAS. Never commit or print these values. The workflow verifies a signed bundle if an upload key exists. Otherwise the artifact is unsigned. There is no publishing step.
+
+Before Play submission, complete independent editorial and privacy review, resolve high-impact lint and static analysis findings, test upgrades and backup recovery, verify the then-current target SDK requirements, inspect release performance and prepare accessibility-reviewed store assets and privacy disclosures. Validate widget behavior on OEM launchers. Keep an offline copy of the upload key outside the repository.

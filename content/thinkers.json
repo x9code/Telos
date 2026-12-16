@@ -1,0 +1,327 @@
+[
+  {
+    "name": "Sophie Olúwọlé",
+    "question": "Can oral traditions preserve philosophical arguments as rigorously as written texts?",
+    "lesson": "m00014"
+  },
+  {
+    "name": "Henry Odera Oruka",
+    "question": "When does a community’s inherited wisdom become an individual’s philosophical argument?",
+    "lesson": "m00014"
+  },
+  {
+    "name": "Ọ̀rúnmìlà",
+    "question": "Can a comparison across cultures clarify both thinkers without making them interchangeable?",
+    "lesson": "m00014"
+  },
+  {
+    "name": "Patañjali",
+    "question": "What might disciplined attention reveal about the difference between a thought and its observer?",
+    "lesson": "m00015"
+  },
+  {
+    "name": "Confucius",
+    "question": "Which habits make respect for other people feel natural?",
+    "lesson": "m00016"
+  },
+  {
+    "name": "Mencius",
+    "question": "If compassion is already present in us, why does it need cultivation?",
+    "lesson": "m00016"
+  },
+  {
+    "name": "Xunzi",
+    "question": "How could deliberate practice transform an unruly disposition?",
+    "lesson": "m00016"
+  },
+  {
+    "name": "Laozi",
+    "question": "When does a leader achieve more by intervening less?",
+    "lesson": "m00016"
+  },
+  {
+    "name": "Zhuangzi",
+    "question": "Can one perspective judge every other perspective fairly?",
+    "lesson": "m00016"
+  },
+  {
+    "name": "Mozi",
+    "question": "What would happen if care for strangers mattered as much as care for family?",
+    "lesson": "m00016"
+  },
+  {
+    "name": "Akhenaten",
+    "question": "What changes when nature is explained through a single divine power?",
+    "lesson": "m00021"
+  },
+  {
+    "name": "Thales",
+    "question": "What could the many forms of matter have in common?",
+    "lesson": "m00021"
+  },
+  {
+    "name": "Heraclitus",
+    "question": "How can something keep its identity through constant change?",
+    "lesson": "m00021"
+  },
+  {
+    "name": "Parmenides",
+    "question": "Can we make sense of anything coming into being from nothing?",
+    "lesson": "m00021"
+  },
+  {
+    "name": "Zeno",
+    "question": "If a journey contains infinitely many smaller distances, how can it end?",
+    "lesson": "m00021"
+  },
+  {
+    "name": "Democritus",
+    "question": "Could the differences we perceive arise from different arrangements of tiny parts?",
+    "lesson": "m00032"
+  },
+  {
+    "name": "Socrates",
+    "question": "How much can a question expose about what someone thinks they know?",
+    "lesson": "m00004"
+  },
+  {
+    "name": "Plato",
+    "question": "Does understanding justice give someone the right to rule?",
+    "lesson": "m00065"
+  },
+  {
+    "name": "Aristotle",
+    "question": "How does a person learn to find the right response in a new situation?",
+    "lesson": "m00055"
+  },
+  {
+    "name": "Epicurus",
+    "question": "Which desires leave us more peaceful when we let them go?",
+    "lesson": "m00048"
+  },
+  {
+    "name": "Philo of Alexandria",
+    "question": "Can an allegorical reading bring scripture and philosophy together?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Augustine",
+    "question": "If goodness is fundamental, how can evil exist?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Boethius",
+    "question": "Can a free choice be known in advance?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Anselm",
+    "question": "Can an argument move from a concept to the existence of its object?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Al-Farabi",
+    "question": "What should a ruler understand about human flourishing?",
+    "lesson": "m00065"
+  },
+  {
+    "name": "Ibn Sina",
+    "question": "What would you still know about yourself without any sensory experience?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Al-Ghazali",
+    "question": "What warrants our confidence that one event causes another?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Ibn Rushd",
+    "question": "When should a philosophical demonstration guide the interpretation of a text?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Maimonides",
+    "question": "What can human language say about a divine being?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "Thomas Aquinas",
+    "question": "How far can reason take us in examining religious claims?",
+    "lesson": "m00022"
+  },
+  {
+    "name": "René Descartes",
+    "question": "What could remain certain while you doubt everything about your body?",
+    "lesson": "r6371"
+  },
+  {
+    "name": "Thomas Hobbes",
+    "question": "How much authority would rational people surrender in return for security?",
+    "lesson": "m00067"
+  },
+  {
+    "name": "John Locke",
+    "question": "What limits should bind a government that exists by consent?",
+    "lesson": "m00067"
+  },
+  {
+    "name": "David Hume",
+    "question": "What premise lets an argument move from a description to a duty?",
+    "lesson": "m00045"
+  },
+  {
+    "name": "Immanuel Kant",
+    "question": "What makes the principle of your action fit for everyone?",
+    "lesson": "m00054"
+  },
+  {
+    "name": "Jeremy Bentham",
+    "question": "Can the pleasures and pains of many people be compared on one scale?",
+    "lesson": "r7325"
+  },
+  {
+    "name": "John Stuart Mill",
+    "question": "Should different kinds of pleasure count differently in a moral calculation?",
+    "lesson": "m00053"
+  },
+  {
+    "name": "Edmund Burke",
+    "question": "When is an inherited institution a source of practical knowledge?",
+    "lesson": "m00068"
+  },
+  {
+    "name": "Georg Wilhelm Friedrich Hegel",
+    "question": "How can tensions within an idea drive historical change?",
+    "lesson": "m00071"
+  },
+  {
+    "name": "Karl Marx",
+    "question": "Who controls the conditions under which work acquires value?",
+    "lesson": "m00071"
+  },
+  {
+    "name": "Auguste Comte",
+    "question": "Can society be studied using the methods of natural science?",
+    "lesson": "m00070"
+  },
+  {
+    "name": "W. E. B. Du Bois",
+    "question": "How can empirical investigation expose a prejudice built into social theory?",
+    "lesson": "m00070"
+  },
+  {
+    "name": "Friedrich Nietzsche",
+    "question": "How might the history of a value challenge its authority?",
+    "lesson": "m00074"
+  },
+  {
+    "name": "Edmund Husserl",
+    "question": "What becomes visible when we attend to the structure of experience?",
+    "lesson": "m00072"
+  },
+  {
+    "name": "Martin Heidegger",
+    "question": "How does already living in a world shape what we can understand?",
+    "lesson": "m00072"
+  },
+  {
+    "name": "Paul Ricoeur",
+    "question": "How do the stories we tell change our understanding of who we are?",
+    "lesson": "m00072"
+  },
+  {
+    "name": "Simone de Beauvoir",
+    "question": "How is freedom shaped by the social position of the person choosing?",
+    "lesson": "m00057"
+  },
+  {
+    "name": "Max Horkheimer",
+    "question": "Can reason tell us which ends to choose as well as how to achieve them?",
+    "lesson": "m00073"
+  },
+  {
+    "name": "Walter Benjamin",
+    "question": "How does reproduction change our experience of a work of art?",
+    "lesson": "m00073"
+  },
+  {
+    "name": "Jürgen Habermas",
+    "question": "What conditions would let the best reasons prevail in a public discussion?",
+    "lesson": "m00073"
+  },
+  {
+    "name": "Ferdinand de Saussure",
+    "question": "How much of a word’s meaning comes from its differences from other words?",
+    "lesson": "m00074"
+  },
+  {
+    "name": "Ludwig Wittgenstein",
+    "question": "How far can we understand a word apart from the way people use it?",
+    "lesson": "m00074"
+  },
+  {
+    "name": "Jacques Derrida",
+    "question": "What does a text depend on that its own distinctions exclude?",
+    "lesson": "m00074"
+  },
+  {
+    "name": "Michel Foucault",
+    "question": "How can a classification of people also become a way to govern them?",
+    "lesson": "m00074"
+  },
+  {
+    "name": "Miranda Fricker",
+    "question": "How can a person be wronged specifically as a knower?",
+    "lesson": "m00043"
+  },
+  {
+    "name": "Carol Gilligan",
+    "question": "What kind of moral reasoning might a test built around rules overlook?",
+    "lesson": "m00057"
+  },
+  {
+    "name": "Nel Noddings",
+    "question": "What makes an act of care responsive to a particular person?",
+    "lesson": "m00057"
+  },
+  {
+    "name": "John Rawls",
+    "question": "Which rules would you choose before knowing your position in society?",
+    "lesson": "m00068"
+  },
+  {
+    "name": "Robert Nozick",
+    "question": "Is a life of convincing simulated pleasures enough?",
+    "lesson": "m00048"
+  },
+  {
+    "name": "Edmund Gettier",
+    "question": "Could luck turn a justified belief into a truth that still falls short of knowledge?",
+    "lesson": "m00040"
+  },
+  {
+    "name": "Frank Jackson",
+    "question": "What could a scientist who knows all the physical facts learn from a first experience?",
+    "lesson": "r6375"
+  },
+  {
+    "name": "Thomas Nagel",
+    "question": "Can an objective description capture another creature’s point of view?",
+    "lesson": "r6376"
+  },
+  {
+    "name": "Hilary Putnam",
+    "question": "Could different physical systems realise the same mental state?",
+    "lesson": "r6373"
+  },
+  {
+    "name": "Harry Frankfurt",
+    "question": "Can someone be responsible even if another choice was impossible?",
+    "lesson": "r6378"
+  },
+  {
+    "name": "Peter Singer",
+    "question": "Would you judge two rescue choices differently if only one involved direct physical contact?",
+    "lesson": "r7325"
+  }
+]

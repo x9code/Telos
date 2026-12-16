@@ -1,0 +1,347 @@
+{
+  "m00002": {
+    "prompt": "What would count as a good answer to “What makes a life go well”? Could a survey settle it?",
+    "book": 1497,
+    "related": "m00048"
+  },
+  "m00003": {
+    "prompt": "Choose a rule you trust. Which example most strains it, and would you revise the example or the rule?",
+    "book": 1642,
+    "related": "m00026"
+  },
+  "m00004": {
+    "prompt": "When has publicly admitting ignorance been more courageous than offering advice?",
+    "book": 1656,
+    "related": "m00009"
+  },
+  "m00005": {
+    "prompt": "A city plans to let software assign public housing. Which questions belong to ethics, logic and epistemology?",
+    "book": 2130,
+    "related": "m00061"
+  },
+  "m00007": {
+    "prompt": "Recall a time you mistook a shadow for a person. What did your mind add to the evidence?",
+    "book": 10615,
+    "related": "m00040"
+  },
+  "m00008": {
+    "prompt": "Before reading the next news story, predict what would make you change your mind. What would you normally ignore?",
+    "book": 575,
+    "related": "m00043"
+  },
+  "m00009": {
+    "prompt": "Can you give an account of a rival position that its defender would accept? Which part is hardest to grant?",
+    "book": 34901,
+    "related": "m00008"
+  },
+  "m00010": {
+    "prompt": "Five articles repeat one witness. How many independent reasons for belief do you have, and why?",
+    "book": 9662,
+    "related": "m00043"
+  },
+  "m00011": {
+    "prompt": "Read one paragraph twice. Which sentence is doing the work of a premise, and what conclusion depends on it?",
+    "book": 1643,
+    "related": "m00028"
+  },
+  "m00012": {
+    "prompt": "Write a claim, its strongest objection and a narrower claim that survives. What did you lose?",
+    "book": 1672,
+    "related": "m00011"
+  },
+  "m00014": {
+    "prompt": "If a community entrusts knowledge to particular storytellers, what responsibilities accompany writing it down?",
+    "book": 1636,
+    "related": "m00020"
+  },
+  "m00015": {
+    "prompt": "Compare two accounts of the self from this lesson. What does each imply about the person who receives the consequences of an action?",
+    "book": 2388,
+    "related": "m00033"
+  },
+  "m00016": {
+    "prompt": "When a ritual feels empty, should you change the ritual or cultivate a different attitude? How might two traditions disagree?",
+    "book": 3330,
+    "related": "m00056"
+  },
+  "m00020": {
+    "prompt": "Whose work disappears from a history that admits only individually authored books?",
+    "book": 1636,
+    "related": "m00014"
+  },
+  "m00021": {
+    "prompt": "If a friend asks what courage is, when would a story help more than a definition?",
+    "book": 1643,
+    "related": "m00055"
+  },
+  "m00022": {
+    "prompt": "If a demonstration and an interpretation of a sacred text conflict, which should be reconsidered first?",
+    "book": 621,
+    "related": "m00034"
+  },
+  "m00026": {
+    "prompt": "Invent a counterexample to the claim that every voluntary choice is free. What feature makes the example work?",
+    "book": 59,
+    "related": "m00035"
+  },
+  "m00027": {
+    "prompt": "Negate “Every neighbour helps someone.” How does that differ from saying nobody helps anyone?",
+    "book": 1642,
+    "related": "m00028"
+  },
+  "m00028": {
+    "prompt": "Can you construct a valid argument with a false conclusion? Which premise has to fail?",
+    "book": 1657,
+    "related": "m00029"
+  },
+  "m00029": {
+    "prompt": "You find a wet street under a clear sky. What further observation would separate your best explanations?",
+    "book": 9662,
+    "related": "m00041"
+  },
+  "m00030": {
+    "prompt": "When does a speaker’s financial interest matter to the argument, and when is it a distraction?",
+    "book": 1672,
+    "related": "m00008"
+  },
+  "m00032": {
+    "prompt": "A lump of clay survives the destruction of a statue. Were there two things on the shelf?",
+    "book": 785,
+    "related": "m00033"
+  },
+  "m00033": {
+    "prompt": "If you forgot your promise after an injury, what would still make it yours to keep?",
+    "book": 10616,
+    "related": "r6371"
+  },
+  "m00034": {
+    "prompt": "Even if the universe has a cause, what further arguments would establish that the cause is personal?",
+    "book": 1572,
+    "related": "m00022"
+  },
+  "m00035": {
+    "prompt": "If your preferences were entirely predictable, what else would we need to know before calling your choice free?",
+    "book": 3800,
+    "related": "r6378"
+  },
+  "m00039": {
+    "prompt": "Which fact about your childhood do you know only through testimony? What could undermine it?",
+    "book": 1726,
+    "related": "m00043"
+  },
+  "m00040": {
+    "prompt": "A broken clock happens to show the right time. What separates your true belief from knowledge?",
+    "book": 1726,
+    "related": "m00041"
+  },
+  "m00041": {
+    "prompt": "Trace three reasons behind one belief. Where could the demand for another reason justifiably stop?",
+    "book": 4280,
+    "related": "m00042"
+  },
+  "m00042": {
+    "prompt": "Can you doubt the reliability of memory without relying on memory during the argument?",
+    "book": 59,
+    "related": "m00040"
+  },
+  "m00043": {
+    "prompt": "Who gets asked for evidence in a meeting, and whose word is enough? What would a fair standard look like?",
+    "book": 34901,
+    "related": "m00057"
+  },
+  "m00045": {
+    "prompt": "“Most people queue, so you should too.” Which unstated principle would make this inference persuasive?",
+    "book": 4705,
+    "related": "m00047"
+  },
+  "m00046": {
+    "prompt": "Is a friendship valuable if it never produces any other benefit? What would make it worth preserving?",
+    "book": 1600,
+    "related": "m00048"
+  },
+  "m00047": {
+    "prompt": "When friends disagree about cruelty, what might they be disagreeing about beyond the facts of the case?",
+    "book": 4705,
+    "related": "r7321"
+  },
+  "m00048": {
+    "prompt": "If an achievement made you less happy but deepened a friendship, how would you weigh the change?",
+    "book": 8438,
+    "related": "m00053"
+  },
+  "m00049": {
+    "prompt": "Can a convincing forgery be as beautiful as the original yet less valuable as art? Why?",
+    "book": 1974,
+    "related": "m00046"
+  },
+  "m00052": {
+    "prompt": "A rule is impossible for ordinary people to follow. Is that a defect in the rule or in our habits?",
+    "book": 8438,
+    "related": "m00054"
+  },
+  "m00053": {
+    "prompt": "Should we judge a risky rescue by what happened or by what a careful rescuer could foresee?",
+    "book": 11224,
+    "related": "r7325"
+  },
+  "m00054": {
+    "prompt": "What principle describes a lie told to protect a friend? Could everyone act on it in similar circumstances?",
+    "book": 1657,
+    "related": "r7326"
+  },
+  "m00055": {
+    "prompt": "What is the difference between a generous act and acting as a generous person would?",
+    "book": 8438,
+    "related": "r7323"
+  },
+  "m00056": {
+    "prompt": "Where might trying harder make an activity worse? How would you distinguish skillful restraint from neglect?",
+    "book": 216,
+    "related": "m00016"
+  },
+  "m00057": {
+    "prompt": "Who performs the unpaid work that makes a supposedly impartial decision possible?",
+    "book": 3330,
+    "related": "r7327"
+  },
+  "m00059": {
+    "prompt": "A patient refuses an effective treatment. What would you need to establish before respecting the refusal?",
+    "book": 34901,
+    "related": "m00054"
+  },
+  "m00060": {
+    "prompt": "Would it be wrong to destroy a forest if no human would ever know or suffer? Whose interests count?",
+    "book": 205,
+    "related": "m00046"
+  },
+  "m00061": {
+    "prompt": "An algorithm makes fewer errors overall but more for one group. Who should be able to challenge its use?",
+    "book": 34901,
+    "related": "m00043"
+  },
+  "m00065": {
+    "prompt": "If a ruler delivers peace, what further grounds might citizens have for refusing obedience?",
+    "book": 1232,
+    "related": "m00067"
+  },
+  "m00066": {
+    "prompt": "Which decisions should a majority be unable to make, even after a fair vote?",
+    "book": 1750,
+    "related": "m00068"
+  },
+  "m00067": {
+    "prompt": "Does accepting a public benefit create a duty to obey an unjust law? Would refusing the benefit change that?",
+    "book": 71,
+    "related": "r7324"
+  },
+  "m00068": {
+    "prompt": "When one person owns the only well, what would equal freedom require for everyone else?",
+    "book": 7370,
+    "related": "m00071"
+  },
+  "m00070": {
+    "prompt": "A community makes its own laws. When could obedience to them count as self-rule?",
+    "book": 3207,
+    "related": "m00067"
+  },
+  "m00071": {
+    "prompt": "Two workers earn the same wage but only one directs the work. How might their experiences of alienation differ?",
+    "book": 61,
+    "related": "m00073"
+  },
+  "m00072": {
+    "prompt": "Which supposedly universal value might look different if you traced its history?",
+    "book": 4363,
+    "related": "m00074"
+  },
+  "m00073": {
+    "prompt": "A platform recommends your next song. What would show that it shaped your taste as well as predicted it?",
+    "book": 205,
+    "related": "m00061"
+  },
+  "m00074": {
+    "prompt": "How does describing someone as a “patient”, a “client” or a “case” change who has authority over a decision?",
+    "book": 4363,
+    "related": "m00043"
+  },
+  "r6371": {
+    "prompt": "If mind and matter are distinct, how could deciding to raise a hand produce movement in space?",
+    "book": 59,
+    "related": "m00032"
+  },
+  "r6372": {
+    "prompt": "If two people always act alike in pain, what could justify saying one is only pretending?",
+    "book": 10615,
+    "related": "r6375"
+  },
+  "r6373": {
+    "prompt": "If a device played every causal role your memory plays, in what sense would it remember?",
+    "book": 10616,
+    "related": "r6376"
+  },
+  "r6374": {
+    "prompt": "If the physical cause already explains a movement, what work is left for the mental property to do?",
+    "book": 3800,
+    "related": "r6373"
+  },
+  "r6375": {
+    "prompt": "Could we learn every scientific fact about a smell before smelling it? What kind of learning might remain?",
+    "book": 10615,
+    "related": "r6376"
+  },
+  "r6376": {
+    "prompt": "What evidence for consciousness would convince you in an animal unable to speak? Would it work for a machine?",
+    "book": 59,
+    "related": "r6372"
+  },
+  "r6377": {
+    "prompt": "If two people associate different images with “tree”, what lets them share a concept?",
+    "book": 10616,
+    "related": "m00027"
+  },
+  "r6378": {
+    "prompt": "Imagine you could not have chosen otherwise but nobody intervened. Which part of responsibility survives?",
+    "book": 3800,
+    "related": "m00035"
+  },
+  "r7321": {
+    "prompt": "If a society approves a practice, can a reformer in that society already be right to oppose it?",
+    "book": 34901,
+    "related": "m00047"
+  },
+  "r7322": {
+    "prompt": "If an act is good because it is commanded, in what sense can we praise the commander as good?",
+    "book": 1642,
+    "related": "m00022"
+  },
+  "r7323": {
+    "prompt": "Can someone become honest by repeatedly telling the truth just to avoid punishment?",
+    "book": 8438,
+    "related": "m00055"
+  },
+  "r7324": {
+    "prompt": "Which promises would still be worth keeping if your reputation could never suffer?",
+    "book": 3207,
+    "related": "m00067"
+  },
+  "r7325": {
+    "prompt": "Should a small benefit to many outweigh a severe loss to one? Where would you draw the line?",
+    "book": 11224,
+    "related": "m00053"
+  },
+  "r7326": {
+    "prompt": "Is paying a fair wage enough to treat someone as an end? What other choices matter?",
+    "book": 1657,
+    "related": "m00054"
+  },
+  "r7327": {
+    "prompt": "Can giving special attention to someone who depends on you be a demand of justice?",
+    "book": 3330,
+    "related": "m00057"
+  },
+  "r7328": {
+    "prompt": "If cooperation helped our ancestors survive, what further reason do we need to say we ought to cooperate?",
+    "book": 4705,
+    "related": "m00045"
+  }
+}

@@ -1,0 +1,7 @@
+<resources>
+<color name="clay">#A9462A</color>
+<style name="Telos" parent="android:style/Theme.Material.Light.NoActionBar">
+<item name="android:windowBackground">#FAF9F5</item>
+<item name="android:windowLightStatusBar">true</item>
+<item name="android:colorAccent">@color/clay</item>
+</style></resources>

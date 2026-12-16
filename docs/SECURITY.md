@@ -1,0 +1,6 @@
+# Security model
+The notebook uses Android Keystore AES-256-GCM with a generated IV per write and the row ID as associated data. The app lock gates UI access and does not require fresh hardware authorization on every write. Failure to decrypt leaves the row in storage. Loss of the key may be permanent. Plaintext can exist in memory. Debug builds and compromised devices are outside the confidentiality boundary.
+
+The portable JSON envelope uses version 1, random 16-byte salt, PBKDF2-HMAC-SHA256 at 600000 iterations, AES-GCM and fixed format associated data. Restore validates the envelope, authenticates the payload and previews counts. Merge preserves duplicate local IDs. Replacement requires confirmation and a transaction. Keep the passphrase outside the backup. No recovery service exists. Limit is 24 MiB. Files include Trash, highlights, collections, bookmarks and reading progress. Excludes presentation settings, active widget IDs, permissions and keys.
+
+References include [Keystore](https://developer.android.com/privacy-and-security/keystore), [cryptography](https://developer.android.com/privacy-and-security/cryptography) and [OWASP password derivation guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Independent security review and real device restore testing remain release gates.

@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "language": "en",
+  "license": "Original Telos editorial text. All rights reserved.",
+  "kind": "PARAPHRASE",
+  "review": "Pending independent editorial review",
+  "chapters": [
+    {
+      "id": "epictetus",
+      "name": "Epictetus",
+      "school": "Stoicism",
+      "topic": "Freedom",
+      "path": "Living with uncertainty",
+      "work": "Enchiridion §§1, 5, 8",
+      "url": "https://classics.mit.edu/Epictetus/epicench.html",
+      "bio": "The handbook compiled by Arrian turns philosophical instruction into exercises for ordinary encounters. Epictetus locates freedom in how we use our judgments, even under severe constraints. His distinction is demanding. A reputation can be taken away, but he thinks a person can still examine the impression that this makes life worthless. Critics ask how much freedom of judgment remains under prolonged pressure.",
+      "terms": [
+        {
+          "word": "Agency",
+          "meaning": "The capacity to act for reasons. You exercise it in offering help even if someone declines."
+        },
+        {
+          "word": "Impression",
+          "meaning": "How a situation first strikes you. A silence may seem hostile before you know its cause."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "epictetus-1",
+          "text": "Your choices are yours. Your reputation depends on others.",
+          "question": "Whose approval have I made a condition of success?",
+          "reading": "Approval involves two people. A standard for your conduct can survive a refusal."
+        },
+        {
+          "id": "epictetus-2",
+          "text": "An event and your judgment of it are two different things.",
+          "question": "What story did I add to the last message I received?",
+          "reading": "A first impression can be painful. Examining it leaves room for another explanation."
+        },
+        {
+          "id": "epictetus-3",
+          "text": "Try wanting events as they unfold.",
+          "question": "Which fact am I still bargaining with?",
+          "reading": "Acceptance begins with admitting what happened. Deciding what to do next remains open."
+        }
+      ],
+      "title": "Where does my part end?",
+      "blocks": [
+        "You send a careful apology. A day goes by without a reply. Have you failed? Decide what would count as doing your part before you look at your phone again.",
+        "The handbook opens by dividing things according to whether they depend on us. Making a sincere offer belongs on one side. Being forgiven belongs on the other. The distinction separates responsibility for an action from ownership of its result.",
+        "Try the harder case of a careless apology. You cannot guarantee forgiveness, yet the other person’s reaction might reveal something about your words. Treating every response as irrelevant would make learning impossible.",
+        "Use two questions in sequence. What can I answer for now? What information from outside might change my next choice? A boundary around responsibility still lets evidence in."
+      ],
+      "practice": "Draw two columns for an unresolved conversation. Put each action under the person who can take it.",
+      "check": "Can a reply matter without being yours to determine? Give an example."
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Aurelius",
+      "school": "Stoicism",
+      "topic": "Time",
+      "path": "Living with uncertainty",
+      "work": "Meditations, book IV",
+      "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html",
+      "bio": "In a Roman emperor’s private exercises, the reader meets a person repeatedly correcting his own attention. Marcus moves between the scale of a passing irritation and the scale of a city or a lifetime. The wider view can soften vanity. It can also make a real injury look small to someone with the power to repair it.",
+      "terms": [
+        {
+          "word": "Transience",
+          "meaning": "The passing character of things, including the memory of a public triumph."
+        },
+        {
+          "word": "Cosmopolitanism",
+          "meaning": "The view that moral concern extends beyond local membership, as if strangers too were fellow citizens."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "marcus-1",
+          "text": "A quiet retreat can be as near as your own thoughts.",
+          "question": "Where could I make a pause without going away?",
+          "reading": "A retreat here is a moment of reconsideration available amid duties."
+        },
+        {
+          "id": "marcus-2",
+          "text": "The people who remember us will also pass away.",
+          "question": "Which work would still matter without recognition?",
+          "reading": "The chain of admirers is temporary. This invites a different measure of value."
+        },
+        {
+          "id": "marcus-3",
+          "text": "What follows change is itself changing.",
+          "question": "Which ending have I mistaken for a permanent state?",
+          "reading": "Even the arrangement that replaces a loss is provisional."
+        }
+      ],
+      "title": "The view from a longer life",
+      "blocks": [
+        "Imagine reading yesterday’s most upsetting exchange a decade from now. What would you notice first? This exercise tests whether a change in scale changes what deserves attention.",
+        "Marcus repeatedly places a moment alongside the lives that came before it. The audience whose opinion seems decisive today has its own short span of concern. If admiration supplies all the value of an action, that value is unusually fragile.",
+        "There is a danger in this exercise. A manager might tell a worker that a missed payment will seem small in ten years. Rent is due today. Distance can reduce a powerful person’s sense of obligation just as easily as it reduces vanity.",
+        "Return to the near view. Ask whose immediate needs would survive the disappearance of your embarrassment. The two views together can separate the wish to look good from a reason to make good."
+      ],
+      "practice": "Rewrite a worry as a sentence for a future reader. Underline the obligation that remains.",
+      "check": "Who pays the price if you dismiss this concern as temporary?"
+    },
+    {
+      "id": "epicurus",
+      "name": "Epicurus",
+      "school": "Epicureanism",
+      "topic": "Happiness",
+      "path": "The shape of a good life",
+      "work": "Letter to Menoeceus",
+      "url": "https://classics.mit.edu/Epicurus/menoec.html",
+      "bio": "Epicurus addresses a friend about the kind of reasoning that can quiet fear. Pleasure guides his ethics, yet he spends much of the letter explaining when to decline a pleasure. His account gives friendship and modest needs a different setting from the popular picture of extravagant indulgence. A challenge is whether tranquility can accommodate costly commitments.",
+      "terms": [
+        {
+          "word": "Ataraxia",
+          "meaning": "Freedom from mental disturbance. Relief from a recurring fear is one route toward it."
+        },
+        {
+          "word": "Prudence",
+          "meaning": "Practical judgment about what to choose or avoid, including effects that arrive later."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "epicurus-1",
+          "text": "A pleasure can cost more ease than it brings.",
+          "question": "What am I still paying for after the pleasure has passed?",
+          "reading": "Pleasures have consequences beyond their duration."
+        },
+        {
+          "id": "epicurus-2",
+          "text": "A simple meal can meet the whole need of hunger.",
+          "question": "What extra do I now experience as necessary?",
+          "reading": "The point is the possibility of satisfaction with little, even when more is available."
+        },
+        {
+          "id": "epicurus-3",
+          "text": "There is no wrong age to begin examining happiness.",
+          "question": "Which question have I decided it is too late to ask?",
+          "reading": "The need for a considered life persists across ages."
+        }
+      ],
+      "title": "How much would be enough?",
+      "blocks": [
+        "Imagine a dinner with friends. One version requires a week of overtime to pay for it. Another involves bread, soup and a long walk. Which part of the evening were you hoping to buy?",
+        "Epicurus distinguishes necessary desires from wants we can enjoy without depending on them. Hunger has an identifiable point of relief. A wish to host the most impressive dinner in town moves each time someone else entertains.",
+        "This is a way of comparing whole experiences. Count anticipation, debt and the next morning alongside the meal. An expensive dinner may still be worth choosing if preparing it together carries a tradition that matters to you.",
+        "A critic could ask whether every valued relationship must justify itself through ease. Caring for a friend can disturb sleep for months. Decide whether the pleasure of friendship explains that sacrifice or leaves something out."
+      ],
+      "practice": "Choose one small luxury to vary today. Record what changed in the experience.",
+      "check": "How would you distinguish enjoying a luxury from needing it?"
+    },
+    {
+      "id": "aristotle",
+      "name": "Aristotle",
+      "school": "Virtue ethics",
+      "topic": "Character",
+      "path": "The shape of a good life",
+      "work": "Nicomachean Ethics II, 1–6",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
+      "bio": "Aristotle treats ethics as a practical inquiry. A student who can define courage may still freeze when a friend needs defending. He asks how upbringing, repetition and judgment produce someone who sees what a situation calls for. His comparison with trained crafts raises a political question about who has access to good examples.",
+      "terms": [
+        {
+          "word": "Virtue",
+          "meaning": "A settled excellence of character, such as generosity guided by judgment."
+        },
+        {
+          "word": "The mean",
+          "meaning": "A fitting response between excess and deficiency, relative to the circumstances."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "aristotle-1",
+          "text": "We learn justice by doing just things.",
+          "question": "Which ordinary action is teaching me fairness?",
+          "reading": "Repeated choices shape what comes easily next time."
+        },
+        {
+          "id": "aristotle-2",
+          "text": "Courage can be lost to rashness as well as fear.",
+          "question": "When have I confused taking a risk with being brave?",
+          "reading": "The danger and the reason for facing it both matter."
+        },
+        {
+          "id": "aristotle-3",
+          "text": "The right amount depends on the person.",
+          "question": "Where have I mistaken equal portions for fitting ones?",
+          "reading": "A trained athlete and a novice need different meals."
+        }
+      ],
+      "title": "Can courage be rehearsed?",
+      "blocks": [
+        "A colleague takes credit for another person’s work. You could interrupt, speak privately later or stay silent. Which response would you like to come naturally to you in a year?",
+        "Aristotle points to the way builders learn by building. What you repeatedly do changes what you notice and feel. A person who practices naming contributions may spot an omission long before anyone complains.",
+        "The analogy has a limit. A builder can accidentally produce a sound wall. A single correct intervention might be motivated by spite. For virtue, the reason, the choice and the stability of character matter too.",
+        "Do not take the mean to be a compromise between speaking and silence. If someone is about to lose a job, a loud interruption might be exactly proportionate. Seek the response that fits the stakes and ask what rehearsal could make it possible."
+      ],
+      "practice": "Credit someone by name for a specific contribution today.",
+      "check": "What distinguishes a lucky good deed from a reliable virtue?"
+    },
+    {
+      "id": "socrates",
+      "name": "Socrates",
+      "school": "Socratic inquiry",
+      "topic": "Knowledge",
+      "path": "Thinking clearly",
+      "work": "Plato, Apology 20–23, 29–30, 38",
+      "url": "https://classics.mit.edu/Plato/apology.html",
+      "bio": "We meet Socrates here through Plato’s portrayal of a defendant addressing an Athenian jury. Asked to account for his reputation for wisdom, he describes interviewing people who claim expertise. His questioning unsettles both speakers and listeners. The speech is a literary witness, so the historical speaker’s exact words remain uncertain.",
+      "terms": [
+        {
+          "word": "Examination",
+          "meaning": "Testing whether a belief survives requests for reasons and examples."
+        },
+        {
+          "word": "Intellectual humility",
+          "meaning": "Recognizing limits to what you know while still making judgments."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "socrates-1",
+          "text": "There is wisdom in knowing where your knowledge ends.",
+          "question": "Which answer have I given too confidently?",
+          "reading": "The advantage is a smaller error about the limits of expertise."
+        },
+        {
+          "id": "socrates-2",
+          "text": "Care for character before chasing wealth.",
+          "question": "What quality am I trading for a better salary?",
+          "reading": "A resource can support a good purpose without determining it."
+        },
+        {
+          "id": "socrates-3",
+          "text": "A life needs room for examination.",
+          "question": "Which familiar rule have I never questioned?",
+          "reading": "Public questioning is central to the defense Socrates gives of his way of life."
+        }
+      ],
+      "title": "The expert next door",
+      "blocks": [
+        "Your friend is a brilliant engineer. She tells you which school will make your child happiest. How far should the authority earned in one field travel into another?",
+        "In Plato’s account, Socrates finds craftsmen who really do know how to do things he cannot do. Trouble starts when genuine skill becomes a reason to claim wisdom on the largest questions. This is a mistake about the scope of evidence.",
+        "Ask your friend how she reached her view. She may know the teachers or have compared schools for years. Dismissing her because of her profession would repeat the mistake in reverse. The relevant evidence might be independent of the title.",
+        "A life of questioning can also exhaust a conversation. When a decision has a deadline, identify the uncertainty that could actually change it. Examination is compatible with acting on incomplete information."
+      ],
+      "practice": "Ask a trusted adviser what evidence would change their recommendation.",
+      "check": "Which part of the advice depends on values only your family can choose?"
+    },
+    {
+      "id": "confucius",
+      "name": "Confucius",
+      "school": "Confucianism",
+      "topic": "Relationships",
+      "path": "The shape of a good life",
+      "work": "Analects 2.11–2.17",
+      "url": "https://ctext.org/analects/wei-zheng/ens",
+      "bio": "The Analects records exchanges attributed to Kongzi and his circle. Questions about governing appear beside short observations on how to study, speak and treat others. On this account a community learns partly through visible examples. A living dispute concerns when respect for an inherited model should give way to criticism of it.",
+      "terms": [
+        {
+          "word": "Junzi",
+          "meaning": "An exemplary person whose cultivated conduct offers others a model."
+        },
+        {
+          "word": "Self-cultivation",
+          "meaning": "Sustained work on perception and conduct through study, reflection and practice."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "confucius-1",
+          "text": "Study and reflection need each other.",
+          "question": "Am I collecting advice faster than I can test it?",
+          "reading": "Study supplies material while thinking tests what it means."
+        },
+        {
+          "id": "confucius-2",
+          "text": "Let your conduct get ahead of your promises.",
+          "question": "What could I quietly do before announcing a change?",
+          "reading": "Example gives words a basis in conduct."
+        },
+        {
+          "id": "confucius-3",
+          "text": "Returning to the familiar can reveal something new.",
+          "question": "Which lesson changed after I had to teach it?",
+          "reading": "Revisiting earlier learning can produce insight rather than mere recall."
+        }
+      ],
+      "title": "What can an example teach?",
+      "blocks": [
+        "Two people teach you how to welcome a newcomer. One gives you a list of rules. The other notices someone alone, walks over and makes space for them. What could each teacher miss?",
+        "In the Analects, study without thought and thought without study carry different dangers. The rule gives a learner something to attend to. An example shows timing, tone and attention to the other person’s response.",
+        "Now imagine a newcomer who wants a few minutes alone. Copying the gesture exactly might embarrass them. Reflection helps you see what the example was trying to accomplish and adapt it to this person.",
+        "Examples also carry assumptions about status. Who always has to do the welcoming? A good test of what you learned is whether you can change the gesture, share the labor and still make participation easier."
+      ],
+      "practice": "Observe a small act of hospitality. Try a different version and notice the response.",
+      "check": "What would count as imitating the purpose while changing the act?"
+    },
+    {
+      "id": "hume",
+      "name": "David Hume",
+      "school": "Empiricism",
+      "topic": "Evidence",
+      "path": "Thinking clearly",
+      "work": "An Enquiry Concerning Human Understanding IV–V, X",
+      "url": "https://www.gutenberg.org/files/9662/9662-h/9662-h.htm",
+      "bio": "Hume examines the everyday leap from what has happened to what will happen. His account gives habit a central place in human understanding. Even the skeptical reader expects the next meal to nourish them. The puzzle is whether explaining how expectations arise also explains which expectations deserve trust.",
+      "terms": [
+        {
+          "word": "Induction",
+          "meaning": "Reasoning from observed cases to cases beyond them, such as predicting another sunrise."
+        },
+        {
+          "word": "Testimony",
+          "meaning": "Evidence received from another person’s report. Its weight can vary with reliability."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "hume-1",
+          "text": "Past regularity gives no logical guarantee of its return.",
+          "question": "What am I treating as certain because it has always happened?",
+          "reading": "A change tomorrow can be imagined without contradiction."
+        },
+        {
+          "id": "hume-2",
+          "text": "Habit carries us from experience to expectation.",
+          "question": "Which prediction do I make without noticing?",
+          "reading": "Repeated sequences train anticipation before explicit reasoning begins."
+        },
+        {
+          "id": "hume-3",
+          "text": "Let confidence rise and fall with the evidence.",
+          "question": "Which belief deserves a smaller measure of confidence?",
+          "reading": "Reports must be weighed against what else we have reason to believe."
+        }
+      ],
+      "title": "Will the bus come tomorrow?",
+      "blocks": [
+        "For a month the bus has arrived at eight. You plan tomorrow’s interview around it. Can you prove that the timetable will hold?",
+        "A contradiction arises if a triangle has four sides. Nothing contradictory happens if a bus fails to arrive. An inference about the future needs a bridge from observed cases to an unobserved one. The obvious bridge is the assumption that regular patterns continue.",
+        "Try defending that bridge by pointing out how often it has worked before. The defense itself moves from earlier success to future success. It relies on the very habit of reasoning it was meant to justify.",
+        "Hume gives custom an explanatory role. We could hardly live without expectations. That leaves a practical distinction between confidence and certainty. You might reasonably expect the bus and still leave early because the cost of being wrong is high."
+      ],
+      "practice": "List two ways tomorrow could differ from yesterday. Check one of them.",
+      "check": "Why is a hundred successful journeys still short of a proof?"
+    },
+    {
+      "id": "laozi",
+      "name": "Laozi",
+      "school": "Daoism",
+      "topic": "Simplicity",
+      "path": "The shape of a good life",
+      "work": "Daodejing 8, 11, 48",
+      "url": "https://www.gutenberg.org/files/216/216-h/216-h.htm",
+      "bio": "Laozi is the traditional name associated with the Daodejing. Its authorship and dating are disputed. The text moves from domestic objects to questions about governing. Images of water and empty space invite a reader to notice what forceful intervention can destroy. Readers disagree over how far these images support a political program.",
+      "terms": [
+        {
+          "word": "Wu wei",
+          "meaning": "Action without forcing, as when a teacher allows a student time to discover an answer."
+        },
+        {
+          "word": "Dao",
+          "meaning": "The way or course of things, a term whose significance varies across Chinese traditions."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "laozi-1",
+          "text": "A bowl owes its usefulness to the space inside.",
+          "question": "What am I filling that needs to stay open?",
+          "reading": "The clay shapes a possibility that only the hollow can provide."
+        },
+        {
+          "id": "laozi-2",
+          "text": "Water nourishes without competing.",
+          "question": "Where could I help without taking the lead?",
+          "reading": "Water illustrates the power of occupying a lowly place."
+        },
+        {
+          "id": "laozi-3",
+          "text": "Following the way can involve doing less each day.",
+          "question": "Which intervention has outlived its purpose?",
+          "reading": "Accumulating techniques may get in the way of a fitting response."
+        }
+      ],
+      "title": "What does an empty room do?",
+      "blocks": [
+        "Sketch a room you would like to live in. After drawing the furniture, trace the path your feet would take from the door to the window. Did you design the path as carefully as the furniture?",
+        "Chapter eleven of the Daodejing points to the hollow in a vessel. The missing material is easy to overlook because we usually credit a maker with whatever has been added. A useful opening depends on both a limit and an absence.",
+        "Consider a meeting. A pause after a question may allow a hesitant speaker to join. Filling every gap with an explanation can remove the very opportunity the meeting was organized to create.",
+        "A pause alone cannot distribute authority. If a senior person interrupts every answer, someone may need to intervene. Ask which restraint actually opens space and which merely lets an existing pattern continue."
+      ],
+      "practice": "Leave a little silence after asking a question. Notice who takes the next turn.",
+      "check": "What gives a useful opening its shape?"
+    },
+    {
+      "id": "mill",
+      "name": "John Stuart Mill",
+      "school": "Utilitarianism",
+      "topic": "Justice",
+      "path": "Thinking clearly",
+      "work": "Utilitarianism II and On Liberty II–III",
+      "url": "https://www.gutenberg.org/files/11224/11224-h/11224-h.htm",
+      "bio": "Mill defends an ethics concerned with the happiness of everyone affected. In his writing on liberty he also defends dissent and experiments in living. Reading the two works together raises a difficulty. How can a minority be secure when silencing it would please the majority? Mill invites us to count the long consequences of conformity.",
+      "terms": [
+        {
+          "word": "Utility",
+          "meaning": "The contribution of an action or practice to well-being, including consequences for others."
+        },
+        {
+          "word": "Fallibility",
+          "meaning": "The possibility that even a widely accepted judgment is mistaken."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "mill-1",
+          "text": "Each person’s happiness belongs in the reckoning.",
+          "question": "Who is absent from my account of the benefits?",
+          "reading": "The agent’s interests have no automatic priority over a stranger’s."
+        },
+        {
+          "id": "mill-2",
+          "text": "A silenced opinion might contain the part we missed.",
+          "question": "What objection would improve my strongest belief?",
+          "reading": "Disagreement can expose a partial truth within a popular view."
+        },
+        {
+          "id": "mill-3",
+          "text": "People need room to try different ways of living.",
+          "question": "Where do I expect others to copy my idea of a good life?",
+          "reading": "Variation teaches a community what no single plan could reveal."
+        }
+      ],
+      "title": "The cost of a quiet meeting",
+      "blocks": [
+        "The committee can end early if the chair skips one persistent objection. Nine people want to go home. The tenth says a change will make the library unusable for night workers. What should count in this decision?",
+        "A count of raised hands measures preferences in the room. Mill’s concern for everyone affected widens the inquiry. Compare the burden of an extra discussion with the loss of access over many evenings. Duration, intensity and the number of people matter.",
+        "His defense of disagreement adds a further consideration. If objections are routinely unwelcome, people may stop bringing evidence. A future committee will then mistake its own lack of information for agreement.",
+        "Even a careful calculation can leave a worry about rights. Should basic access depend on how much inconvenience the majority feels? Give a reason for your preferred rule that someone routinely outvoted could examine."
+      ],
+      "practice": "Write a decision from the perspective of someone absent from the meeting.",
+      "check": "What evidence could the committee lose by rushing the vote?"
+    },
+    {
+      "id": "hobbes",
+      "name": "Thomas Hobbes",
+      "school": "Social contract theory",
+      "topic": "Trust",
+      "path": "Living with uncertainty",
+      "work": "Leviathan XIII–XV, XVII",
+      "url": "https://www.gutenberg.org/files/3207/3207-h/3207-h.htm",
+      "bio": "Hobbes asks why people who want peace might nevertheless prepare for conflict. In Leviathan he imagines life without a common authority able to enforce agreements. The argument begins with vulnerability and distrust. Critics can accept the need for assurance while challenging the concentration of power he proposes as a remedy.",
+      "terms": [
+        {
+          "word": "State of nature",
+          "meaning": "A model of interaction without a common enforcing authority. It need not describe a particular historical moment."
+        },
+        {
+          "word": "Covenant",
+          "meaning": "An agreement that depends on future performance, making assurance especially important."
+        }
+      ],
+      "thoughts": [
+        {
+          "id": "hobbes-1",
+          "text": "Even the strong have reason to fear the weak.",
+          "question": "Where does my sense of security depend on someone else?",
+          "reading": "Vulnerability can be shared despite large differences in strength."
+        },
+        {
+          "id": "hobbes-2",
+          "text": "Distrust can set people against one another.",
+          "question": "What defensive move might look threatening to a neighbor?",
+          "reading": "A precaution on one side may create fear on the other."
+        },
+        {
+          "id": "hobbes-3",
+          "text": "Promises need something that makes keeping them secure.",
+          "question": "What would make it safer for me to go first?",
+          "reading": "Reliable enforcement can change the risks of cooperation."
+        }
+      ],
+      "title": "Why good neighbors need assurance",
+      "blocks": [
+        "Two neighbors share a garden. Each can water on alternate days. Both prefer a healthy garden, yet neither wants to be the only one carrying water all summer. Why might the plants still die?",
+        "Hobbes describes a problem that survives goodwill. If one person expects the other to abandon an agreement, doing the work becomes risky. A defensive refusal can confirm the fear that prompted it. Each person can understand the other’s caution and still be stuck.",
+        "A shared calendar makes missed turns visible. A deposit makes abandoning the arrangement costly. A trusted neighbor could settle disputes. Each changes a different part of the situation, from information to incentives to judgment.",
+        "A powerful enforcer might solve the first problem and introduce another. Who protects the neighbors from an unfair decision? Compare the smallest workable assurance with the strongest one and name the cost of each."
+      ],
+      "practice": "Find a stalled agreement. Offer one small, verifiable first step.",
+      "check": "Could both neighbors prefer cooperation and still rationally hesitate? Explain."
+    }
+  ],
+  "templates": {
+    "Morning intention": "What deserves my first clear hour?",
+    "Evening reflection": "Where did my actions meet my values today?",
+    "Gratitude": "Whose work made an ordinary comfort possible?",
+    "Stoic examination": "What happened, and what judgment followed?",
+    "Decision journal": "Which outcome do I expect, and what would change my mind?",
+    "Understanding anger": "Which boundary did I feel someone crossed?",
+    "Challenging assumptions": "What would a generous critic say I have overlooked?",
+    "What is within my control?": "Which next step is mine to choose?",
+    "Letter to my future self": "What detail of this season might I forget?",
+    "Weekly reflection": "What did I make time for this week?",
+    "Monthly reflection": "Which pattern became visible over a month?",
+    "Values clarification": "When two commitments competed, which did I honor?",
+    "Fear reflection": "What possibility am I treating as a certainty?",
+    "Relationship reflection": "Which question could I ask instead of guessing?",
+    "Free writing": ""
+  },
+  "labs": [
+    {
+      "title": "The ship of Theseus",
+      "caseText": "Each plank of a ship is replaced over time. Someone assembles the old planks into a second ship. Which ship inherits the name, and why?",
+      "reply": "Continuity of use favors the repaired vessel. Continuity of material favors the reconstruction. If names track a community’s practice, ownership and memory could even demand different answers. Would replacing all the planks overnight change your view?",
+      "study": "m00033"
+    },
+    {
+      "title": "The perfect simulation",
+      "caseText": "A machine offers a lifetime of experiences indistinguishable from your best possible life. Once connected, you will forget the choice. Would you enter?",
+      "reply": "If felt experience exhausts what matters, the offer is compelling. If actually loving someone matters, a simulated relationship may leave out a person you care about. Would you disconnect if you discovered you were already inside?",
+      "study": "m00048"
+    },
+    {
+      "title": "The stopped lighthouse",
+      "caseText": "A lighthouse has failed. A passing boat flashes a light at the precise moment you expect the lighthouse to flash. You correctly conclude that a reef lies ahead. Did you know it was there?",
+      "reply": "Your belief was true and your method usually works. Yet a boat ten minutes earlier would have left you without the same reason. Would the answer change if you had checked a chart yesterday?",
+      "study": "m00040"
+    },
+    {
+      "title": "The quiet expert",
+      "caseText": "Only the most junior engineer spots a fault. The team ignores her until the director repeats her explanation word for word. Has the team fixed everything once the fault is repaired?",
+      "reply": "The equipment works, yet the next warning may never be voiced. Credibility affects who can contribute to shared knowledge. How would you tell a reasonable reliance on experience from a prejudice about rank?",
+      "study": "m00043"
+    },
+    {
+      "title": "The sealed exit",
+      "caseText": "You spend an afternoon reading by choice. Unknown to you, a lock would have stopped you leaving. Did you freely stay?",
+      "reply": "Your reasons explain the afternoon even if no alternative was available. But freedom might also require an open door. Would your answer change if you discovered the lock and then decided to keep reading?",
+      "study": "m00035"
+    },
+    {
+      "title": "A first taste",
+      "caseText": "A scientist knows every measurable fact about the taste of a mango but has never tasted one. What does the first bite teach her?",
+      "reply": "She might acquire a fact, the ability to recognise a sensation, or a new acquaintance with something already understood. Which of those could she pass on to another scientist in words?",
+      "study": "r6375"
+    },
+    {
+      "title": "The borrowed memory",
+      "caseText": "A device predicts what you would remember and supplies it whenever needed. The original memories disappear. Do you still remember your childhood?",
+      "reply": "Playing the right role favours counting the device as memory. A requirement of the right causal history might rule it out. Would storing an actual recording instead of a prediction change your verdict?",
+      "study": "r6373"
+    },
+    {
+      "title": "The earlier self",
+      "caseText": "Years ago a patient asked to refuse a treatment if memory failed. Now, unable to remember the instruction, the patient asks for it. Which request deserves priority?",
+      "reply": "An earlier plan can express lifelong commitments. A present wish can express interests the earlier self misjudged. What information about understanding and distress would you seek before deciding?",
+      "study": "m00059"
+    },
+    {
+      "title": "The last gardener",
+      "caseText": "The last human can keep a rare plant alive for one more generation with a small effort. No one will see it. Does the gardener have a reason to act?",
+      "reply": "The plant might matter for its own sake. Another view locates value in the character of the gardener. Would either reason survive if the work were done by an unattended machine?",
+      "study": "m00060"
+    },
+    {
+      "title": "The perfect average",
+      "caseText": "A hiring system doubles overall accuracy while making errors twice as often for a small community. Is it fair to deploy it?",
+      "reply": "An improvement in totals can hide a transfer of risk. Refusing the system also has a cost to people it would help. Who should decide which errors matter, and what appeal could correct them?",
+      "study": "m00061"
+    },
+    {
+      "title": "The long queue",
+      "caseText": "One clinician can relieve a hundred mild headaches or one person’s severe pain. At what number, if any, should the headaches take priority?",
+      "reply": "Adding benefits treats each person as counting equally. A priority for the worst off questions whether tiny gains can ever outweigh urgent need. Would your answer change if the same person suffered every headache?",
+      "study": "r7325"
+    },
+    {
+      "title": "The invisible promise",
+      "caseText": "You promise to finish a friend’s translation. After their death, nobody else knows of the promise and a better translation appears. Are you still bound?",
+      "reply": "A promise can give someone authority over what you do next. Its purpose may also matter. Did you promise a particular act or the preservation of an idea?",
+      "study": "r7326"
+    },
+    {
+      "title": "The generous actor",
+      "caseText": "An actor gives anonymously to practise playing a generous character. Over time the habit survives the role. When did the actor become generous?",
+      "reply": "A gift can help before its giver has a settled virtue. The question is how motives, habits and judgement come together. Would a sacrifice made without an audience settle the issue?",
+      "study": "r7323"
+    },
+    {
+      "title": "The family rota",
+      "caseText": "Four siblings split visits to a parent equally. One travels six hours each way while another lives next door. What counts as a fair share?",
+      "reply": "Counting visits honours equal presence. Counting effort honours equal sacrifice. Both may overlook the parent’s preferences. Who should take part in drawing up the rota?",
+      "study": "m00057"
+    },
+    {
+      "title": "The unrequested bridge",
+      "caseText": "A village builds a bridge without consulting you and sends a bill after you cross it. Does using it create an obligation to pay?",
+      "reply": "Free riding can be unfair, but forced benefits can manufacture debts. Would a safe alternative route make crossing the bridge an act of consent?",
+      "study": "m00067"
+    },
+    {
+      "title": "Two locked gates",
+      "caseText": "One park excludes visitors by law. Another admits everyone but charges a fee almost nobody can afford. Are visitors equally free in the two towns?",
+      "reply": "A legal permission and a practical opportunity answer different questions. Which difference matters if access to the park is the only way to reach a school?",
+      "study": "m00068"
+    },
+    {
+      "title": "The unsigned canvas",
+      "caseText": "A painting moves you deeply. You then learn it is a meticulous copy made yesterday. Did its beauty change?",
+      "reply": "The colours have stayed the same, but the achievement you admired may have changed. Would you pay the same to see it if the copyist openly acknowledged the original?",
+      "study": "m00049"
+    },
+    {
+      "title": "An empty bow",
+      "caseText": "A child bows politely to an elder out of habit and feels no respect. Should the family encourage the gesture?",
+      "reply": "A practice can train attention before an attitude forms. It can also teach a child to perform sincerity. What would distinguish education in respect from training in obedience?",
+      "study": "m00016"
+    },
+    {
+      "title": "The last recording",
+      "caseText": "A community permits a story to be told only in winter. A museum can keep the last recording safe only by making it public year round. What should be preserved?",
+      "reply": "Preserving the words may damage the practice that gives them meaning. Losing them could foreclose future choices. Whose permission would make a difference?",
+      "study": "m00014"
+    },
+    {
+      "title": "The crowded path",
+      "caseText": "Everyone cuts across a public garden and a path appears. Does the path itself give the next walker a reason to follow it?",
+      "reply": "A track supplies evidence about where others walked. To make that a reason for action you might add a principle about limiting damage or respecting custom. What if a sign asks walkers to let the grass recover?",
+      "study": "m00045"
+    }
+  ]
+}

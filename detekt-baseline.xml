@@ -1,0 +1,704 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:Reading.kt$list.isEmpty() &amp;&amp; !(saved &amp;&amp; q.isEmpty() &amp;&amp; s.rows.any { it.id.startsWith("save") })</ID>
+    <ID>ComplexCondition:Reminder.kt$Reminder$ctx.repo.dao.read("reminder") != null &amp;&amp; nm.areNotificationsEnabled() &amp;&amp; (android.os.Build.VERSION.SDK_INT &lt; 33 || ctx.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED)</ID>
+    <ID>CyclomaticComplexMethod:Backup.kt$suspend fun Repository.restore(data: Archive, replace: Boolean)</ID>
+    <ID>CyclomaticComplexMethod:BackupScreen.kt$@Composable fun BackupScreen(s: State, vm: Session)</ID>
+    <ID>CyclomaticComplexMethod:BookReader.kt$@Composable fun ColumnScope.Pages(data: Volume, e: Edition, s: State, vm: Session, focus: Boolean)</ID>
+    <ID>CyclomaticComplexMethod:Books.kt$@Composable fun Books(s: State, go: (String) -&gt; Unit, savedOnly: Boolean)</ID>
+    <ID>CyclomaticComplexMethod:Books.kt$@Composable fun EditionPage(e: Edition, catalogue: Catalogue, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Collections.kt$@Composable fun LibraryExtras(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Configure.kt$@Composable fun WidgetEditor(id: Int, b: Book, theme: String, back: () -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Journal.kt$@Composable fun Editor(id: String, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Journal.kt$@Composable fun Journal(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt$@Composable fun Shell(s: State, vm: Session, target: String?)</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>CyclomaticComplexMethod:Motion.kt$@Composable fun PreferenceGrid(items: List&lt;String&gt;, current: String, still: Boolean, choose: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Reading.kt$@Composable fun Detail(e: Entry, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Reading.kt$@Composable fun Discover(page: String, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Reading.kt$@Composable fun Reader(e: Entry, s: State, vm: Session, go: (String) -&gt; Unit, start: Int? = null)</ID>
+    <ID>CyclomaticComplexMethod:Study.kt$@Composable fun StudyBrowse(index: StudyIndex, mode: String, initial: String, s: State, go: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:Wisdom.kt$fun Context.render(id: Int, s: Style, tile: Tile, app: String, width: Int, height: Int, source: String, thought: String): RemoteViews</ID>
+    <ID>CyclomaticComplexMethod:Wisdom.kt$suspend fun Repository.tile(s: Style): Tile</ID>
+    <ID>FunctionNaming:BackupScreen.kt$@Composable fun BackupScreen(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:BookReader.kt$@Composable fun BookReader(id: Int, s: State, vm: Session, go: (String) -&gt; Unit, focus: Boolean, setFocus: (Boolean) -&gt; Unit)</ID>
+    <ID>FunctionNaming:BookReader.kt$@Composable fun ColumnScope.Pages(data: Volume, e: Edition, s: State, vm: Session, focus: Boolean)</ID>
+    <ID>FunctionNaming:Books.kt$@Composable fun BookShelf(s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Books.kt$@Composable fun Books(s: State, go: (String) -&gt; Unit, savedOnly: Boolean)</ID>
+    <ID>FunctionNaming:Books.kt$@Composable fun EditionPage(e: Edition, catalogue: Catalogue, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Books.kt$@Composable fun WithCatalogue(content: @Composable (Catalogue, List&lt;Edition&gt;) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Collections.kt$@Composable fun Collect(s: State, vm: Session, e: Entry)</ID>
+    <ID>FunctionNaming:Collections.kt$@Composable fun LibraryExtras(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Configure.kt$@Composable fun WidgetEditor(id: Int, b: Book, theme: String, back: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun ClockPicker(label: String, time: String, change: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Field(label: String, value: String, lines: Int = 1, change: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Gap(n: Int = 16)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Item(label: String, detail: String = "", action: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Link(label: String, action: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Meta(text: String, color: Color = quiet)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Paper(mode: String, body: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Primary(label: String, action: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Prose(text: String, n: Int = 19, line: Int = n + 11, family: FontFamily = serif)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Section(text: String)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun SwitchRow(text: String, on: Boolean, change: (Boolean) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Design.kt$@Composable fun Title(text: String, n: Int = 32)</ID>
+    <ID>FunctionNaming:Design.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun Choices(items: List&lt;String&gt;, current: String, choose: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Home.kt$@Composable fun Brand()</ID>
+    <ID>FunctionNaming:Home.kt$@Composable fun Onboarding(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Home.kt$@Composable fun ThoughtBlock(t: Thought, s: State, vm: Session, go: (String) -&gt; Unit, detail: Boolean = false)</ID>
+    <ID>FunctionNaming:Home.kt$@Composable fun Today(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Journal.kt$@Composable fun Confirm(title: String, cancel: () -&gt; Unit, yes: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Journal.kt$@Composable fun Editor(id: String, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Journal.kt$@Composable fun Export(notes: List&lt;Note&gt;)</ID>
+    <ID>FunctionNaming:Journal.kt$@Composable fun Journal(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:MainActivity.kt$@Composable fun Shell(s: State, vm: Session, target: String?)</ID>
+    <ID>FunctionNaming:Motion.kt$@Composable fun Arrival(key: Any, still: Boolean, content: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:Motion.kt$@Composable fun Island(current: String, still: Boolean, select: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Motion.kt$@Composable fun PreferenceGrid(items: List&lt;String&gt;, current: String, still: Boolean, choose: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Print.kt$@Composable fun PrintPage(e: Entry)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun Compare(s: State)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun Detail(e: Entry, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun Discover(page: String, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun Learn(s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun LessonRow(c: Chapter, s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun Reader(e: Entry, s: State, vm: Session, go: (String) -&gt; Unit, start: Int? = null)</ID>
+    <ID>FunctionNaming:Reading.kt$@Composable fun Sources(c: Chapter)</ID>
+    <ID>FunctionNaming:Recall.kt$@Composable fun ConceptRow(c: Concept, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Recall.kt$@Composable fun Recall(index: StudyIndex, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun Commitment(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun Experience(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun Interests(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun Multi(key: String, items: List&lt;String&gt;, s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun ReadingControls(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun ReminderControl(s: State, vm: Session)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun Settings(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Settings.kt$@Composable fun Widgets(go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun CourseList(index: StudyIndex, course: Int, s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun People(index: StudyIndex, initial: String, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun ReadingLink(u: StudyText, s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun Sources(index: StudyIndex)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun StudyBrowse(index: StudyIndex, mode: String, initial: String, s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun StudyPage(page: String, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun StudySearch(q: String, saved: Boolean, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@Composable fun WithStudy(content: @Composable (StudyIndex) -&gt; Unit)</ID>
+    <ID>FunctionNaming:Study.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun StudyShelf(s: State, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:StudyReader.kt$@Composable private fun StudyBody(u: StudyText, index: StudyIndex, go: (String) -&gt; Unit, state: LazyListState, anchor: Int?, size: Int, progress: Int, done: Boolean, begin: () -&gt; Unit, changeDone: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:StudyReader.kt$@Composable private fun StudyLinks(u: StudyText, index: StudyIndex, inquiry: Inquiry, course: Course, go: (String) -&gt; Unit)</ID>
+    <ID>FunctionNaming:StudyReader.kt$@Composable private fun StudyPassage(b: Passage, highlight: Boolean, size: Int)</ID>
+    <ID>FunctionNaming:StudyReader.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>InstanceOfCheckForException:Session.kt$Session$e !is CancellationException</ID>
+    <ID>InvalidPackageDeclaration:Backup.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:BackupScreen.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Book.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:BookReader.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Books.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Collections.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Configure.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Design.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Home.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Journal.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Motion.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Print.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Reading.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Recall.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Reminder.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Session.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Settings.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Store.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Study.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:StudyIndex.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:StudyReader.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Volumes.kt$package site.hellodeepak.telos</ID>
+    <ID>InvalidPackageDeclaration:Wisdom.kt$package site.hellodeepak.telos</ID>
+    <ID>LongMethod:BackupScreen.kt$@Composable fun BackupScreen(s: State, vm: Session)</ID>
+    <ID>LongMethod:BookReader.kt$@Composable fun ColumnScope.Pages(data: Volume, e: Edition, s: State, vm: Session, focus: Boolean)</ID>
+    <ID>LongMethod:Books.kt$@Composable fun Books(s: State, go: (String) -&gt; Unit, savedOnly: Boolean)</ID>
+    <ID>LongMethod:Configure.kt$@Composable fun WidgetEditor(id: Int, b: Book, theme: String, back: () -&gt; Unit)</ID>
+    <ID>LongMethod:MainActivity.kt$@Composable fun Shell(s: State, vm: Session, target: String?)</ID>
+    <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>LongMethod:Print.kt$@Composable fun PrintPage(e: Entry)</ID>
+    <ID>LongMethod:Reading.kt$@Composable fun Detail(e: Entry, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>LongMethod:Wisdom.kt$fun Context.render(id: Int, s: Style, tile: Tile, app: String, width: Int, height: Int, source: String, thought: String): RemoteViews</ID>
+    <ID>LongParameterList:BookReader.kt$(id: Int, s: State, vm: Session, go: (String) -&gt; Unit, focus: Boolean, setFocus: (Boolean) -&gt; Unit)</ID>
+    <ID>LongParameterList:Print.kt$(t: Thought, c: Chapter, paper: String, height: Int, center: Boolean, classic: Boolean)</ID>
+    <ID>LongParameterList:Study.kt$(concepts: List&lt;Concept&gt;?, q: String, hits: List&lt;Hit&gt;, saved: Boolean, index: StudyIndex, s: State, go: (String) -&gt; Unit)</ID>
+    <ID>LongParameterList:StudyReader.kt$(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>LongParameterList:StudyReader.kt$(u: StudyText, index: StudyIndex, go: (String) -&gt; Unit, state: LazyListState, anchor: Int?, size: Int, progress: Int, done: Boolean, begin: () -&gt; Unit, changeDone: () -&gt; Unit)</ID>
+    <ID>LongParameterList:Wisdom.kt$(id: Int, s: Style, tile: Tile, app: String, width: Int, height: Int, source: String, thought: String)</ID>
+    <ID>MagicNumber:Backup.kt$4</ID>
+    <ID>MagicNumber:Backup.kt$5</ID>
+    <ID>MagicNumber:Backup.kt$Archive$10000</ID>
+    <ID>MagicNumber:Backup.kt$Archive$64</ID>
+    <ID>MagicNumber:Backup.kt$Backup$12</ID>
+    <ID>MagicNumber:Backup.kt$Backup$128</ID>
+    <ID>MagicNumber:Backup.kt$Backup$16</ID>
+    <ID>MagicNumber:Backup.kt$Backup$256</ID>
+    <ID>MagicNumber:Backup.kt$Backup$600000</ID>
+    <ID>MagicNumber:BackupScreen.kt$1024</ID>
+    <ID>MagicNumber:BackupScreen.kt$12</ID>
+    <ID>MagicNumber:BackupScreen.kt$24</ID>
+    <ID>MagicNumber:BackupScreen.kt$8192</ID>
+    <ID>MagicNumber:Book.kt$Book$3</ID>
+    <ID>MagicNumber:Book.kt$DailyQuotationProvider$1000</ID>
+    <ID>MagicNumber:BookReader.kt$100</ID>
+    <ID>MagicNumber:BookReader.kt$100L</ID>
+    <ID>MagicNumber:BookReader.kt$120</ID>
+    <ID>MagicNumber:BookReader.kt$15</ID>
+    <ID>MagicNumber:BookReader.kt$23</ID>
+    <ID>MagicNumber:BookReader.kt$26</ID>
+    <ID>MagicNumber:BookReader.kt$3</ID>
+    <ID>MagicNumber:BookReader.kt$35</ID>
+    <ID>MagicNumber:BookReader.kt$500000</ID>
+    <ID>MagicNumber:Books.kt$0xff384d44</ID>
+    <ID>MagicNumber:Books.kt$0xff4e5365</ID>
+    <ID>MagicNumber:Books.kt$0xff6a523e</ID>
+    <ID>MagicNumber:Books.kt$0xff8a4635</ID>
+    <ID>MagicNumber:Books.kt$0xffe3c7a3</ID>
+    <ID>MagicNumber:Books.kt$0xfff6eee4</ID>
+    <ID>MagicNumber:Books.kt$0xfffff9ed</ID>
+    <ID>MagicNumber:Books.kt$10</ID>
+    <ID>MagicNumber:Books.kt$12</ID>
+    <ID>MagicNumber:Books.kt$24</ID>
+    <ID>MagicNumber:Books.kt$8</ID>
+    <ID>MagicNumber:Collections.kt$0xffdae9f2</ID>
+    <ID>MagicNumber:Collections.kt$0xffdde5d8</ID>
+    <ID>MagicNumber:Collections.kt$0xffe6e0ec</ID>
+    <ID>MagicNumber:Collections.kt$0xffeddbdf</ID>
+    <ID>MagicNumber:Collections.kt$0xffefe1bd</ID>
+    <ID>MagicNumber:Collections.kt$60</ID>
+    <ID>MagicNumber:Configure.kt$0xff89857c</ID>
+    <ID>MagicNumber:Configure.kt$100</ID>
+    <ID>MagicNumber:Configure.kt$132</ID>
+    <ID>MagicNumber:Configure.kt$150</ID>
+    <ID>MagicNumber:Configure.kt$285</ID>
+    <ID>MagicNumber:Configure.kt$32</ID>
+    <ID>MagicNumber:Configure.kt$64</ID>
+    <ID>MagicNumber:Design.kt$0xff232320</ID>
+    <ID>MagicNumber:Design.kt$0xff262624</ID>
+    <ID>MagicNumber:Design.kt$0xff393937</ID>
+    <ID>MagicNumber:Design.kt$0xff484845</ID>
+    <ID>MagicNumber:Design.kt$0xff62625b</ID>
+    <ID>MagicNumber:Design.kt$0xffa9462a</ID>
+    <ID>MagicNumber:Design.kt$0xffc2c0b6</ID>
+    <ID>MagicNumber:Design.kt$0xffe5e3da</ID>
+    <ID>MagicNumber:Design.kt$0xfff0eee6</ID>
+    <ID>MagicNumber:Design.kt$0xfff0efea</ID>
+    <ID>MagicNumber:Design.kt$0xfff59b7a</ID>
+    <ID>MagicNumber:Design.kt$0xfffaf9f5</ID>
+    <ID>MagicNumber:Design.kt$11</ID>
+    <ID>MagicNumber:Design.kt$12</ID>
+    <ID>MagicNumber:Design.kt$20</ID>
+    <ID>MagicNumber:Design.kt$23</ID>
+    <ID>MagicNumber:Design.kt$24</ID>
+    <ID>MagicNumber:Home.kt$1.45f</ID>
+    <ID>MagicNumber:Home.kt$1.6f</ID>
+    <ID>MagicNumber:Home.kt$11</ID>
+    <ID>MagicNumber:Home.kt$12</ID>
+    <ID>MagicNumber:Home.kt$16</ID>
+    <ID>MagicNumber:Home.kt$17</ID>
+    <ID>MagicNumber:Home.kt$18</ID>
+    <ID>MagicNumber:Home.kt$23</ID>
+    <ID>MagicNumber:Home.kt$24</ID>
+    <ID>MagicNumber:Home.kt$25</ID>
+    <ID>MagicNumber:Home.kt$26</ID>
+    <ID>MagicNumber:Home.kt$3</ID>
+    <ID>MagicNumber:Home.kt$31</ID>
+    <ID>MagicNumber:Home.kt$32</ID>
+    <ID>MagicNumber:Home.kt$34</ID>
+    <ID>MagicNumber:Home.kt$4</ID>
+    <ID>MagicNumber:Home.kt$48</ID>
+    <ID>MagicNumber:Home.kt$5</ID>
+    <ID>MagicNumber:Home.kt$6</ID>
+    <ID>MagicNumber:Journal.kt$16</ID>
+    <ID>MagicNumber:Journal.kt$21</ID>
+    <ID>MagicNumber:Journal.kt$65</ID>
+    <ID>MagicNumber:Journal.kt$68</ID>
+    <ID>MagicNumber:Journal.kt$8</ID>
+    <ID>MagicNumber:MainActivity.kt$10</ID>
+    <ID>MagicNumber:MainActivity.kt$12</ID>
+    <ID>MagicNumber:MainActivity.kt$14</ID>
+    <ID>MagicNumber:MainActivity.kt$150</ID>
+    <ID>MagicNumber:MainActivity.kt$250</ID>
+    <ID>MagicNumber:MainActivity.kt$290</ID>
+    <ID>MagicNumber:MainActivity.kt$32</ID>
+    <ID>MagicNumber:MainActivity.kt$4</ID>
+    <ID>MagicNumber:MainActivity.kt$5</ID>
+    <ID>MagicNumber:MainActivity.kt$6</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$0xff232320</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$1200</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$30000</ID>
+    <ID>MagicNumber:Motion.kt$.28f</ID>
+    <ID>MagicNumber:Motion.kt$.2f</ID>
+    <ID>MagicNumber:Motion.kt$.4f</ID>
+    <ID>MagicNumber:Motion.kt$.72f</ID>
+    <ID>MagicNumber:Motion.kt$.75f</ID>
+    <ID>MagicNumber:Motion.kt$.94f</ID>
+    <ID>MagicNumber:Motion.kt$0xff373735</ID>
+    <ID>MagicNumber:Motion.kt$0xff503a32</ID>
+    <ID>MagicNumber:Motion.kt$0xffe7e3db</ID>
+    <ID>MagicNumber:Motion.kt$0xfff7e5da</ID>
+    <ID>MagicNumber:Motion.kt$0xfffffefa</ID>
+    <ID>MagicNumber:Motion.kt$1.08f</ID>
+    <ID>MagicNumber:Motion.kt$1.2f</ID>
+    <ID>MagicNumber:Motion.kt$1.3f</ID>
+    <ID>MagicNumber:Motion.kt$11f</ID>
+    <ID>MagicNumber:Motion.kt$180</ID>
+    <ID>MagicNumber:Motion.kt$20</ID>
+    <ID>MagicNumber:Motion.kt$200</ID>
+    <ID>MagicNumber:Motion.kt$280</ID>
+    <ID>MagicNumber:Motion.kt$3</ID>
+    <ID>MagicNumber:Motion.kt$320</ID>
+    <ID>MagicNumber:Motion.kt$4f</ID>
+    <ID>MagicNumber:Print.kt$1.14f</ID>
+    <ID>MagicNumber:Print.kt$100</ID>
+    <ID>MagicNumber:Print.kt$1080</ID>
+    <ID>MagicNumber:Print.kt$108f</ID>
+    <ID>MagicNumber:Print.kt$1350</ID>
+    <ID>MagicNumber:Print.kt$1920</ID>
+    <ID>MagicNumber:Print.kt$280</ID>
+    <ID>MagicNumber:Print.kt$30</ID>
+    <ID>MagicNumber:Print.kt$31</ID>
+    <ID>MagicNumber:Print.kt$64</ID>
+    <ID>MagicNumber:Print.kt$64f</ID>
+    <ID>MagicNumber:Print.kt$82</ID>
+    <ID>MagicNumber:Print.kt$864</ID>
+    <ID>MagicNumber:Reading.kt$0xff232320</ID>
+    <ID>MagicNumber:Reading.kt$12</ID>
+    <ID>MagicNumber:Reading.kt$15</ID>
+    <ID>MagicNumber:Reading.kt$24</ID>
+    <ID>MagicNumber:Reading.kt$3</ID>
+    <ID>MagicNumber:Reading.kt$8</ID>
+    <ID>MagicNumber:Recall.kt$17</ID>
+    <ID>MagicNumber:Recall.kt$22</ID>
+    <ID>MagicNumber:Recall.kt$24</ID>
+    <ID>MagicNumber:Recall.kt$28</ID>
+    <ID>MagicNumber:Recall.kt$30</ID>
+    <ID>MagicNumber:Recall.kt$32</ID>
+    <ID>MagicNumber:Reminder.kt$Reminder$33</ID>
+    <ID>MagicNumber:Settings.kt$14</ID>
+    <ID>MagicNumber:Settings.kt$33</ID>
+    <ID>MagicNumber:Store.kt$Vault$12</ID>
+    <ID>MagicNumber:Store.kt$Vault$128</ID>
+    <ID>MagicNumber:Store.kt$Vault$256</ID>
+    <ID>MagicNumber:Study.kt$10</ID>
+    <ID>MagicNumber:Study.kt$11</ID>
+    <ID>MagicNumber:Study.kt$12</ID>
+    <ID>MagicNumber:Study.kt$130</ID>
+    <ID>MagicNumber:Study.kt$160</ID>
+    <ID>MagicNumber:Study.kt$17</ID>
+    <ID>MagicNumber:Study.kt$180</ID>
+    <ID>MagicNumber:Study.kt$24</ID>
+    <ID>MagicNumber:Study.kt$28</ID>
+    <ID>MagicNumber:Study.kt$6</ID>
+    <ID>MagicNumber:Study.kt$8</ID>
+    <ID>MagicNumber:StudyIndex.kt$StudyIndex$10</ID>
+    <ID>MagicNumber:StudyIndex.kt$StudyIndex$165</ID>
+    <ID>MagicNumber:StudyIndex.kt$StudyIndex$80</ID>
+    <ID>MagicNumber:StudyIndex.kt$StudyText$210</ID>
+    <ID>MagicNumber:StudyReader.kt$10</ID>
+    <ID>MagicNumber:StudyReader.kt$100</ID>
+    <ID>MagicNumber:StudyReader.kt$16</ID>
+    <ID>MagicNumber:StudyReader.kt$17</ID>
+    <ID>MagicNumber:StudyReader.kt$18</ID>
+    <ID>MagicNumber:StudyReader.kt$19</ID>
+    <ID>MagicNumber:StudyReader.kt$21</ID>
+    <ID>MagicNumber:StudyReader.kt$22</ID>
+    <ID>MagicNumber:StudyReader.kt$23</ID>
+    <ID>MagicNumber:StudyReader.kt$24</ID>
+    <ID>MagicNumber:StudyReader.kt$28</ID>
+    <ID>MagicNumber:StudyReader.kt$550</ID>
+    <ID>MagicNumber:Volumes.kt$Catalogue$1024</ID>
+    <ID>MagicNumber:Volumes.kt$Catalogue$15000</ID>
+    <ID>MagicNumber:Volumes.kt$Catalogue$200</ID>
+    <ID>MagicNumber:Volumes.kt$Catalogue$30000</ID>
+    <ID>MagicNumber:Volumes.kt$Catalogue$32768</ID>
+    <ID>MagicNumber:Volumes.kt$Catalogue$8</ID>
+    <ID>MagicNumber:Volumes.kt$Edition$2017</ID>
+    <ID>MagicNumber:Volumes.kt$Edition$2388</ID>
+    <ID>MagicNumber:Volumes.kt$Edition$2680</ID>
+    <ID>MagicNumber:Volumes.kt$Volume.Companion$3</ID>
+    <ID>MagicNumber:Volumes.kt$Volume.Companion$4</ID>
+    <ID>MagicNumber:Volumes.kt$Volume.Companion$4000</ID>
+    <ID>MagicNumber:Volumes.kt$Volume.Companion$5000</ID>
+    <ID>MagicNumber:Volumes.kt$Volume.Companion$56</ID>
+    <ID>MagicNumber:Volumes.kt$Volume.Companion$96</ID>
+    <ID>MagicNumber:Wisdom.kt$1.6f</ID>
+    <ID>MagicNumber:Wisdom.kt$100</ID>
+    <ID>MagicNumber:Wisdom.kt$11</ID>
+    <ID>MagicNumber:Wisdom.kt$12</ID>
+    <ID>MagicNumber:Wisdom.kt$120</ID>
+    <ID>MagicNumber:Wisdom.kt$14</ID>
+    <ID>MagicNumber:Wisdom.kt$16</ID>
+    <ID>MagicNumber:Wisdom.kt$18</ID>
+    <ID>MagicNumber:Wisdom.kt$190</ID>
+    <ID>MagicNumber:Wisdom.kt$210</ID>
+    <ID>MagicNumber:Wisdom.kt$22</ID>
+    <ID>MagicNumber:Wisdom.kt$235</ID>
+    <ID>MagicNumber:Wisdom.kt$24</ID>
+    <ID>MagicNumber:Wisdom.kt$25</ID>
+    <ID>MagicNumber:Wisdom.kt$255</ID>
+    <ID>MagicNumber:Wisdom.kt$260</ID>
+    <ID>MagicNumber:Wisdom.kt$285</ID>
+    <ID>MagicNumber:Wisdom.kt$30</ID>
+    <ID>MagicNumber:Wisdom.kt$31</ID>
+    <ID>MagicNumber:Wisdom.kt$34</ID>
+    <ID>MagicNumber:Wisdom.kt$4</ID>
+    <ID>MagicNumber:Wisdom.kt$48</ID>
+    <ID>MagicNumber:Wisdom.kt$490</ID>
+    <ID>MagicNumber:Wisdom.kt$6</ID>
+    <ID>MagicNumber:Wisdom.kt$90</ID>
+    <ID>MaxLineLength:Backup.kt$Archive$@Serializable data</ID>
+    <ID>MaxLineLength:Backup.kt$Archive$require(annotations.keys.all { it.matches(Regex("study:[mr][0-9]+")) || it.matches(Regex("volume:[0-9]+")) || it.startsWith("group:") || it.matches(Regex("mark:lesson-[a-z0-9-]+:[0-9a-f]{64}")) })</ID>
+    <ID>MaxLineLength:Backup.kt$Backup$return Json.encodeToString(Envelope(VERSION, enc.encodeToString(salt), enc.encodeToString(cipher.iv), enc.encodeToString(bytes)))</ID>
+    <ID>MaxLineLength:Backup.kt$rows.filter { it.id.startsWith("study:") || it.id.startsWith("volume:") || it.id.startsWith("group:") || it.id.startsWith("mark:") || it.id.startsWith("save") || it.id.startsWith("read:") }.forEach { dao.remove(it.id) }</ID>
+    <ID>MaxLineLength:Backup.kt$rows.filter { it.id.startsWith("study:") || it.id.startsWith("volume:") || it.id.startsWith("group:") || it.id.startsWith("mark:") }.associate { it.id to it.value }</ID>
+    <ID>MaxLineLength:BackupScreen.kt$OutlinedTextField(password, { password = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Passphrase") }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), enabled = !busy)</ID>
+    <ID>MaxLineLength:BackupScreen.kt$Prose("${data.entries.size} entries · ${data.entries.count { it.id in ids }} matching IDs · ${data.bookmarks.size} bookmarks")</ID>
+    <ID>MaxLineLength:BackupScreen.kt$Prose("Includes all entries, even Trash, plus bookmarks, collections, highlights and reading progress. Device settings and widgets stay here.")</ID>
+    <ID>MaxLineLength:Book.kt$Book$@Serializable data</ID>
+    <ID>MaxLineLength:Book.kt$Book$labs.forEach { add(Entry("lab-" + it.title, "Thought Lab", it.title, it.caseText, chapters.first(), lab = it)) }</ID>
+    <ID>MaxLineLength:Book.kt$Chapter</ID>
+    <ID>MaxLineLength:Book.kt$DailyQuotationProvider$fun pick(pool: List&lt;Thought&gt;, day: LocalDate, stored: String?)</ID>
+    <ID>MaxLineLength:Book.kt$Entry</ID>
+    <ID>MaxLineLength:BookReader.kt$"Licence" -&gt; Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { SelectionContainer { Prose(data.notice + "\n\n" + data.license, 15, 23, sans) } }</ID>
+    <ID>MaxLineLength:BookReader.kt$"Type" -&gt; Column(Modifier.heightIn(max = 215.dp).verticalScroll(rememberScrollState())) { ReadingControls(s, vm) }</ID>
+    <ID>MaxLineLength:BookReader.kt$@Composable</ID>
+    <ID>MaxLineLength:BookReader.kt$Primary(if (start.first() &gt; 0 || (start.getOrNull(1) ?: 0) &gt; 0)"Continue reading" else "Start reading") { notice = false }</ID>
+    <ID>MaxLineLength:BookReader.kt$Row</ID>
+    <ID>MaxLineLength:BookReader.kt$Slider</ID>
+    <ID>MaxLineLength:BookReader.kt$failed -&gt; Item("Open book details", "Check the download or use the source edition.") { go("edition:$id") }</ID>
+    <ID>MaxLineLength:BookReader.kt$val list = rememberLazyListState(start.first().coerceIn(blocks.indices), (start.getOrNull(1) ?: 0).coerceIn(0, 500000))</ID>
+    <ID>MaxLineLength:BookReader.kt$val percent = if (!list.canScrollForward &amp;&amp; list.layoutInfo.totalItemsCount &gt; 0)100 else (100L * index / blocks.size).toInt()</ID>
+    <ID>MaxLineLength:BookReader.kt$value = if (needle.isBlank())emptyList() else withContext(Dispatchers.Default) { blocks.indices.filter { blocks[it].contains(needle, true) } }</ID>
+    <ID>MaxLineLength:Books.kt$Meta("Download the text from gutenberg.pglaf.org. The host receives your IP address and this edition number. Check local copyright rules before downloading.")</ID>
+    <ID>MaxLineLength:Books.kt$Meta("Editions and translations can have different copyright terms by country. The source notice and licence are included with the text.")</ID>
+    <ID>MaxLineLength:Books.kt$Row</ID>
+    <ID>MaxLineLength:Books.kt$Text(e.title.substringBefore(" · "), fontFamily = serif, fontSize = 18.sp, lineHeight = 22.sp, color = Color(0xfffff9ed))</ID>
+    <ID>MaxLineLength:Books.kt$if (last != null) Item("Resume · " + last.title, last.by) { go(if (last.bundled)"volume:" + last.id else "edition:" + last.id) }</ID>
+    <ID>MaxLineLength:Books.kt$if (withContext(Dispatchers.IO) { catalogue.remove(e.id) }) ready = false else message = "Could not remove the download."</ID>
+    <ID>MaxLineLength:Books.kt$is java.net.UnknownHostException -&gt; "Book host unreachable. Check your connection or import a text file."</ID>
+    <ID>MaxLineLength:Books.kt$is javax.net.ssl.SSLException -&gt; "Could not verify the secure connection. Use the source link or import a text file."</ID>
+    <ID>MaxLineLength:Books.kt$runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(e.source))) }.onFailure { message = "No browser available." }</ID>
+    <ID>MaxLineLength:Books.kt$val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -&gt; if (uri != null)getText(uri) }</ID>
+    <ID>MaxLineLength:Collections.kt$fun anchor(text: String)</ID>
+    <ID>MaxLineLength:Collections.kt$val notes = s.notes.filter { n -&gt; n.folder == "Journal" &amp;&amp; s.book.chapters.any { n.prompt.startsWith(it.title + "\n") } }</ID>
+    <ID>MaxLineLength:Collections.kt$val washes = mapOf("Sage" to 0xffdde5d8, "Sand" to 0xffefe1bd, "Lavender" to 0xffe6e0ec, "Sky" to 0xffdae9f2, "Rose" to 0xffeddbdf)</ID>
+    <ID>MaxLineLength:Configure.kt$Box</ID>
+    <ID>MaxLineLength:Configure.kt$Choices(palettes.keys.toList() + listOf("Transparent", "Application", "System"), s.theme) { change(s.copy(theme = it, opacity = if (it == "Transparent") 30 else 100)) }</ID>
+    <ID>MaxLineLength:Configure.kt$else -&gt; listOf("Daily", "Saved", "Questions", "Practice", "Evening", "Time reflection", "Concept", "Continue reading", "Quick journal")</ID>
+    <ID>MaxLineLength:Configure.kt$host.addView(ctx.render(-1, s, data, theme, w, height, b.chapter(t).work, t.id).apply(ctx, host))</ID>
+    <ID>MaxLineLength:Configure.kt$modifier = Modifier.fillMaxSize().clearAndSetSemantics { contentDescription = data.text + " " + data.by }</ID>
+    <ID>MaxLineLength:Configure.kt$repo.dao.put(Record("widget$other", Json.encodeToString(s.copy(filter = old.filter, tap = old.tap, time = old.time))))</ID>
+    <ID>MaxLineLength:Design.kt$Button(action, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = ink, contentColor = MaterialTheme.colorScheme.surface)) { Text(label, fontFamily = sans, fontSize = 16.sp) }</ID>
+    <ID>MaxLineLength:Design.kt$MaterialTheme</ID>
+    <ID>MaxLineLength:Design.kt$OutlinedTextField(value, change, Modifier.fillMaxWidth().padding(vertical = 6.dp), label = { Text(label, fontFamily = sans) }, shape = RoundedCornerShape(12.dp), singleLine = lines == 1, keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = if (lines == 1) androidx.compose.ui.text.input.ImeAction.Done else androidx.compose.ui.text.input.ImeAction.Default), minLines = lines, textStyle = if (lines &gt; 1) TextStyle(fontFamily = serif, fontSize = 18.sp, lineHeight = 29.sp) else LocalTextStyle.current)</ID>
+    <ID>MaxLineLength:Design.kt$Row</ID>
+    <ID>MaxLineLength:Design.kt$Text(text, Modifier.semantics { heading() }, color = ink, fontFamily = serif, fontSize = n.sp, lineHeight = (n + 8).sp)</ID>
+    <ID>MaxLineLength:Design.kt$TextButton</ID>
+    <ID>MaxLineLength:Design.kt$android.app.TimePickerDialog(ctx, { _, h, m -&gt; change(LocalTime.of(h, m).toString()) }, t.hour, t.minute, true).show()</ID>
+    <ID>MaxLineLength:Design.kt$items.forEach { label -&gt; FilterChip(label in current.split("|"), { choose(label) }, { Text(label, fontFamily = sans) }, Modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(12.dp)) }</ID>
+    <ID>MaxLineLength:Design.kt$val colors = (if (dark) darkColorScheme() else lightColorScheme()).copy(primary = clay, onPrimary = bg, surface = bg, background = bg, onSurface = fg, onBackground = fg, onSurfaceVariant = muted, surfaceVariant = soft, secondaryContainer = soft, onSecondaryContainer = fg, surfaceContainer = soft, surfaceContainerHigh = soft, outlineVariant = if (dark) Color(0xff484845) else Color(0xffe5e3da))</ID>
+    <ID>MaxLineLength:Home.kt$Icon(painterResource(R.drawable.sun), null, Modifier.size(86.dp).offset(x = (-16).dp).scale(1.45f), tint = accent)</ID>
+    <ID>MaxLineLength:Home.kt$IconButton({ ctx.share(t.text + "\n" + c.name + " · paraphrase · " + c.work) }) { Icon(painterResource(R.drawable.share), "Share thought", tint = quiet) }</ID>
+    <ID>MaxLineLength:Home.kt$Item(if (s.has("savepractice-" + c.id))"Saved practice ✓" else "Save practice") { vm.toggle("savepractice-" + c.id) }</ID>
+    <ID>MaxLineLength:Home.kt$Link("Another question") { vm.set("offset$date", ((s.value("offset$date", "0").toInt() + 1) % pool.size).toString()) }</ID>
+    <ID>MaxLineLength:Home.kt$Multi("intent", listOf("Understand myself", "Find purpose", "Think more clearly", "Explore philosophy", "Become more emotionally mature", "Develop discipline", "Understand happiness", "Deal with uncertainty", "Build better relationships", "Reflect on life", "Live more intentionally", "Simply curious"), s, vm)</ID>
+    <ID>MaxLineLength:Home.kt$Text("✓", Modifier.semantics { contentDescription = "Remove bookmark" }, color = accent, fontSize = 22.sp)</ID>
+    <ID>MaxLineLength:Home.kt$fun preferred(s: State)</ID>
+    <ID>MaxLineLength:Journal.kt$AlertDialog(onDismissRequest = cancel, title = { Text(title, fontFamily = serif) }, confirmButton = { Link("Confirm", yes) }, dismissButton = { Link("Cancel", cancel) })</ID>
+    <ID>MaxLineLength:Journal.kt$Confirm</ID>
+    <ID>MaxLineLength:Journal.kt$Item(note.title.ifBlank { note.text.take(68).ifBlank { note.prompt.take(68) } }, (if (note.pinned)"Pinned · " else "") + note.created.date() + " " + note.tags) { go("edit:" + note.id) }</ID>
+    <ID>MaxLineLength:Journal.kt$listOf("A prediction" to "What evidence would make the opposite outcome likely?", "A judgment" to "Would you judge a friend by the same standard?", "An obligation" to "Who would be harmed if you said no?")</ID>
+    <ID>MaxLineLength:Journal.kt$listOf("What I value", "What I believe", "What I am uncertain about", "What gives my life meaning", "How I want to treat others", "How I respond to difficulties", "What success means to me", "What I want to remember", "Principles I want to live by", "Beliefs I have changed")</ID>
+    <ID>MaxLineLength:Journal.kt$notes.forEach { out.write("# " + it.title + " · " + it.created.date() + "\n\n" + it.prompt + "\n\n" + it.text + "\n\n" + it.tags + "\n\n") }</ID>
+    <ID>MaxLineLength:Journal.kt$val notes = s.notes.filter { it.folder == folder &amp;&amp; listOf(it.title, it.text, it.prompt, it.tags, it.created.date()).any { v -&gt; v.contains(query, true) } }.sortedByDescending { it.pinned }</ID>
+    <ID>MaxLineLength:MainActivity.kt$Column</ID>
+    <ID>MaxLineLength:MainActivity.kt$LaunchedEffect(page) { if (!page.startsWith("lesson-") &amp;&amp; !page.startsWith("edit:") &amp;&amp; !page.startsWith("volume:")) focus = false }</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$AlertDialog</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$getSystemService(android.app.KeyguardManager::class.java).createConfirmDeviceCredentialIntent("Telos", "Open your private notebook")?.let(auth::launch)</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$val auth = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { unlocked = it.resultCode == RESULT_OK }</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$val target = intent.data?.takeIf { it.scheme == "telos" &amp;&amp; it.host == "open" }?.lastPathSegment?.takeIf { it.length &lt; 1200 &amp;&amp; (it.startsWith("new:") || it == "Today" || it.matches(Regex("[a-zA-Z0-9 -]+"))) }</ID>
+    <ID>MaxLineLength:MainActivity.kt$NavHost</ID>
+    <ID>MaxLineLength:MainActivity.kt$all.find { it.id.toString() == page.substringAfter(":") }?.let { EditionPage(it, catalogue, s, vm, go) } ?: Meta("Unavailable edition")</ID>
+    <ID>MaxLineLength:MainActivity.kt$else -&gt; s.book.entry(page)?.let { Detail(it, s, vm, go) } ?: Meta("This reading is unavailable in this edition.")</ID>
+    <ID>MaxLineLength:MainActivity.kt$if (nav.previousBackStackEntry != null) nav.popBackStack() else nav.navigate(Page(tab)) { popUpTo(nav.graph.id) }</ID>
+    <ID>MaxLineLength:MainActivity.kt$if (page.startsWith("lesson-") || page.startsWith("edit:")) Link("Focus") { focus = true }</ID>
+    <ID>MaxLineLength:MainActivity.kt$page.startsWith("passage:")</ID>
+    <ID>MaxLineLength:MainActivity.kt$page.startsWith("print:") -&gt; s.book.entry(page.drop(6))?.takeIf { it.type == "Thought" }?.let { PrintPage(it) } ?: Meta("Unavailable thought")</ID>
+    <ID>MaxLineLength:MainActivity.kt$page.startsWith("widget:") -&gt; WidgetEditor(page.substringAfter(":").toIntOrNull() ?: 0, s.book, s.theme) { go("back") }</ID>
+    <ID>MaxLineLength:MainActivity.kt$val tabs = linkedMapOf("Today" to R.drawable.today, "Explore" to R.drawable.explore, "Learn" to R.drawable.learn, "Journal" to R.drawable.journal, "Library" to R.drawable.library)</ID>
+    <ID>MaxLineLength:Motion.kt$.</ID>
+    <ID>MaxLineLength:Motion.kt$Box</ID>
+    <ID>MaxLineLength:Motion.kt$Box(Modifier.offset { IntOffset((cell.toPx() * position).toInt(), 0) }.width(cell).height(height).background(tint, CircleShape))</ID>
+    <ID>MaxLineLength:Motion.kt$Column</ID>
+    <ID>MaxLineLength:Motion.kt$Modifier.weight(1f).fillMaxHeight().heightIn(min = if (long &amp;&amp; columns == 2)68.dp else 50.dp)</ID>
+    <ID>MaxLineLength:Motion.kt$Row</ID>
+    <ID>MaxLineLength:Motion.kt$Text(name, fontFamily = sans, fontSize = minOf(11f, cell.value / (fontScale * 4f)).sp, lineHeight = 14.sp, color = color, textAlign = TextAlign.Center, maxLines = 2)</ID>
+    <ID>MaxLineLength:Motion.kt$Text(option, fontFamily = sans, fontSize = 14.sp, lineHeight = 20.sp, color = if (active)accent else ink, textAlign = TextAlign.Center)</ID>
+    <ID>MaxLineLength:Motion.kt$val border by animateColorAsState(if (active)accent else quiet.copy(alpha = .38f), tween(if (still)0 else 180), label = "Choice outline")</ID>
+    <ID>MaxLineLength:Motion.kt$val color by animateColorAsState(if (active)accent else quiet, tween(if (still)0 else 200), label = "Tab ink")</ID>
+    <ID>MaxLineLength:Motion.kt$val fill by animateColorAsState(if (active)accent.copy(alpha = .11f) else Color.Transparent, tween(if (still)0 else 180), label = "Choice background")</ID>
+    <ID>MaxLineLength:Motion.kt$val position by animateFloatAsState(tabs.keys.indexOf(current).toFloat(), tween(motion, easing = glide), label = "Destination")</ID>
+    <ID>MaxLineLength:Motion.kt$val size by animateFloatAsState(if (active)1.08f else .94f, tween(motion, easing = glide), label = "Tab icon")</ID>
+    <ID>MaxLineLength:Print.kt$Image(bitmap.asImageBitmap(), e.title + " · " + e.c.name + " · paraphrase", Modifier.fillMaxWidth().heightIn(max = 340.dp))</ID>
+    <ID>MaxLineLength:Print.kt$fun</ID>
+    <ID>MaxLineLength:Print.kt$layout("“" + t.text + "”", size, if (classic)R.font.sourceserif4 else R.font.inter, palette[1]).takeIf { it.height + credit.height + 280 &lt; height }</ID>
+    <ID>MaxLineLength:Print.kt$requireNotNull(ctx.contentResolver.openOutputStream(uri)).use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }</ID>
+    <ID>MaxLineLength:Print.kt$value = withContext(Dispatchers.Default) { ctx.printThought(requireNotNull(e.thought), e.c, paper, height, center, classic) }</ID>
+    <ID>MaxLineLength:Reading.kt$Box</ID>
+    <ID>MaxLineLength:Reading.kt$Meta("${s.book.chapters.count(s::done) + s.rows.count { it.id.startsWith("study:") &amp;&amp; it.value == "done" }} lessons completed · ${s.notes.count { it.folder == "Journal" }} entries · ${s.rows.count { it.id.startsWith("save") }} saved")</ID>
+    <ID>MaxLineLength:Reading.kt$Prose(if (saved &amp;&amp; q.isEmpty())"Save a passage or a thinker to return to it here." else "No other matches here. Try the course library above or a shorter word.")</ID>
+    <ID>MaxLineLength:Reading.kt$SelectionContainer { Prose(text, size, size + s.value("leading", "12").toInt(), if (s.has("sans"))sans else serif) }</ID>
+    <ID>MaxLineLength:Reading.kt$path.getOrNull(path.indexOf(c) + 1)?.let { Item("Next · " + it.title) { go("lesson-" + it.id) } } ?: Item("Return to path") { go(s.book.entries.first { it.title == c.path }.id) }</ID>
+    <ID>MaxLineLength:Reading.kt$var part by rememberSaveable(e.id) { mutableIntStateOf((start ?: s.value(key).toIntOrNull() ?: 0).coerceIn(c.blocks.indices)) }</ID>
+    <ID>MaxLineLength:Reminder.kt$Reminder$(android.os.Build.VERSION.SDK_INT &lt; 33 || ctx.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED)</ID>
+    <ID>MaxLineLength:Reminder.kt$Reminder$nm.createNotificationChannel(NotificationChannel("thought", "Daily reflection", NotificationManager.IMPORTANCE_DEFAULT))</ID>
+    <ID>MaxLineLength:Reminder.kt$Reminder$val open = PendingIntent.getActivity(ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)</ID>
+    <ID>MaxLineLength:Reminder.kt$wm.enqueueUniqueWork("remind", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder&lt;Reminder&gt;().setInitialDelay(delay, TimeUnit.MILLISECONDS).build())</ID>
+    <ID>MaxLineLength:Session.kt$Session$if (e !is CancellationException) error.value = "Could not load the local library. Check storage and try again."</ID>
+    <ID>MaxLineLength:Session.kt$State$data</ID>
+    <ID>MaxLineLength:Settings.kt$@Composable fun Commitment(s: State, vm: Session)</ID>
+    <ID>MaxLineLength:Settings.kt$@Composable fun Experience(s: State, vm: Session)</ID>
+    <ID>MaxLineLength:Settings.kt$Meta("All thoughts are original paraphrases. Source readings appear beside each interpretation. Independent editorial review is pending.")</ID>
+    <ID>MaxLineLength:Settings.kt$Prose("Delete individual entries in Trash. Clearing app storage or uninstalling removes your notebook and its key. Export before changing phones. Markdown files are unencrypted.")</ID>
+    <ID>MaxLineLength:Settings.kt$Prose("Journal text and tags are encrypted on this device. Your settings, bookmarks and progress stay in local storage. Telos has no account or ads. Optional book downloads contact gutenberg.pglaf.org with the selected book ID. No journal text is sent. Launcher widgets are visible outside the app.")</ID>
+    <ID>MaxLineLength:Settings.kt$if (!s.has("lock"))SwitchRow("Allow screenshots and recent previews", s.has("screenshots")) { vm.toggle("screenshots") }</ID>
+    <ID>MaxLineLength:Store.kt$Note</ID>
+    <ID>MaxLineLength:Store.kt$Repository$else -&gt; filter in listOf(c.name, c.school, c.topic, "Daily", "Questions", "Practice", "Concept", "Quick journal", "Evening", "Time reflection", "Continue reading")</ID>
+    <ID>MaxLineLength:Store.kt$Repository$val book = scope.async { context.assets.open("book.json").bufferedReader().use { Json.decodeFromString&lt;Book&gt;(it.readText()) } }</ID>
+    <ID>MaxLineLength:Store.kt$Vault$.</ID>
+    <ID>MaxLineLength:Store.kt$Vault$KeyGenParameterSpec.Builder("telos.notes", KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)</ID>
+    <ID>MaxLineLength:Study.kt$Column</ID>
+    <ID>MaxLineLength:Study.kt$Item</ID>
+    <ID>MaxLineLength:Study.kt$Meta("Questions labelled “Telos reflection” and companion reading choices are original editorial additions. Each textbook presents its authors’ interpretations.")</ID>
+    <ID>MaxLineLength:Study.kt$Prose("Adapted for Telos from three open textbooks. Text has been reformatted and abridged for offline reading. Illustrations, embedded resources and some activities are omitted. Tables appear as rows. Some diagrams are described in words. For missing illustrations and cross-references, consult the source.")</ID>
+    <ID>MaxLineLength:Study.kt$if (!terms || word.isBlank()) index.terms else index.terms.filter { word in it.name.normal() || word in it.definition.normal() }.sortedByDescending { word in it.name.normal() }</ID>
+    <ID>MaxLineLength:Study.kt$if (hits.isNotEmpty()) Item("Search courses · " + hits.size, hits.first().unit.title) { go("study:find:" + q.take(180)) }</ID>
+    <ID>MaxLineLength:Study.kt$index.units[last.id.substringAfter(":")]?.let { Item("Continue · " + it.title, "Course reading") { go(it.key) } }</ID>
+    <ID>MaxLineLength:Study.kt$private</ID>
+    <ID>MaxLineLength:StudyIndex.kt$StudyIndex$index &gt;= 0 -&gt; Hit(u, index + 1, u.blocks[index].body.take(165).let { if (it.length == 165) "$it…" else it }, 1)</ID>
+    <ID>MaxLineLength:StudyIndex.kt$StudyIndex$private val titles = data.units.map { (it.title + " " + it.author + " " + data.courses[it.course].title + " " + questions.getValue(it.id).prompt).normal() }</ID>
+    <ID>MaxLineLength:StudyIndex.kt$StudyIndex$remaining.all { word -&gt; paragraphs[i].any { word in it } } -&gt; Hit(u, paragraphs[i].indexOfFirst { remaining.first() in it } + 1, u.author, 2)</ID>
+    <ID>MaxLineLength:StudyIndex.kt$StudyIndex$val terms = data.units.flatMap { u -&gt; u.terms.map { Concept(it.key, it.value, u) } }.sortedBy { it.name.lowercase() }</ID>
+    <ID>MaxLineLength:StudyIndex.kt$StudyText$@Serializable data</ID>
+    <ID>MaxLineLength:StudyIndex.kt$return StudyIndex(Json.decodeFromString(read("study.json")), Json.decodeFromString(read("questions.json")), Json.decodeFromString(read("thinkers.json")))</ID>
+    <ID>MaxLineLength:StudyReader.kt$@Composable private</ID>
+    <ID>MaxLineLength:StudyReader.kt$Column</ID>
+    <ID>MaxLineLength:Volumes.kt$Catalogue$fun available()</ID>
+    <ID>MaxLineLength:Volumes.kt$Edition$name.count { it == ',' } == 1 &amp;&amp; name.contains(", ") &amp;&amp; name.substringAfter(", ").isNotBlank() -&gt; name.substringAfter(", ") + " " + name.substringBefore(",")</ID>
+    <ID>MaxLineLength:Volumes.kt$Edition$val language by lazy { lang.split(";").joinToString { Locale.forLanguageTag(it.trim()).getDisplayLanguage(Locale.ENGLISH) } }</ID>
+    <ID>MaxLineLength:Volumes.kt$Volume.Companion$p.length in 3..96 &amp;&amp; (heading.matches(p) || (p.none(Char::isLowerCase) &amp;&amp; p.count(Char::isUpperCase) &gt;= 4))</ID>
+    <ID>MaxLineLength:Volumes.kt$Volume.Companion$private val heading = Regex("(?i)^(book|chapter|section|part|preface|introduction|conclusion|appendix|prologue|epilogue|contents|foreword)\\b.*")</ID>
+    <ID>MaxLineLength:Volumes.kt$Volume.Companion$val paragraph = if (verse) lines.joinToString("\n") { it.trimEnd() } else lines.joinToString(" ") { it.trim() }</ID>
+    <ID>MaxLineLength:Wisdom.kt$"Time reflection" -&gt; temporal[DailyQuotationProvider.day(ZonedDateTime.now(), LocalTime.parse(s.time)).dayOfYear % temporal.size].question</ID>
+    <ID>MaxLineLength:Wisdom.kt$Tile</ID>
+    <ID>MaxLineLength:Wisdom.kt$fun</ID>
+    <ID>MaxLineLength:Wisdom.kt$fun layout(w: Int, h: Int)</ID>
+    <ID>MaxLineLength:Wisdom.kt$layout(options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH), options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT))</ID>
+    <ID>MaxLineLength:Wisdom.kt$layout(options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))</ID>
+    <ID>MaxLineLength:Wisdom.kt$sizes?.distinct()?.take(16)?.takeIf { it.isNotEmpty() }?.let { list -&gt; RemoteViews(list.associateWith { layout(it.width.toInt(), it.height.toInt()) }) }</ID>
+    <ID>MaxLineLength:Wisdom.kt$val colors = s.colors(app, resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES)</ID>
+    <ID>MaxLineLength:Wisdom.kt$val footer = if (type == "Continue reading" &amp;&amp; lesson != null) "Part " + ((lesson.value.toIntOrNull() ?: 0) + 1) else "Telos · " + type</ID>
+    <ID>MaxLineLength:Wisdom.kt$val layout = StaticLayout.Builder.obtain(styled, 0, styled.length, paint, px(width - 2 * side).coerceAtLeast(1)).setIncludePad(false).build()</ID>
+    <ID>MaxLineLength:Wisdom.kt$val lesson = if (type == "Continue reading") dao.all().filter { it.id.startsWith("read:") &amp;&amp; it.value != "done" }.maxByOrNull { it.stamp } else null</ID>
+    <ID>MaxLineLength:Wisdom.kt$val meta = if (large &amp;&amp; (s.date || s.brand)) listOfNotNull(if (s.date) LocalDate.now().format(DateTimeFormatter.ofPattern("MMM d")) else null, if (s.brand) "Telos" else null).joinToString(" · ") else ""</ID>
+    <ID>MaxLineLength:Wisdom.kt$wm.enqueueUniqueWork("daily", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder&lt;DailyWorker&gt;().setInitialDelay(it, TimeUnit.MILLISECONDS).build())</ID>
+    <ID>NestedBlockDepth:Collections.kt$@Composable fun LibraryExtras(s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>ReturnCount:Reading.kt$@Composable fun Detail(e: Entry, s: State, vm: Session, go: (String) -&gt; Unit)</ID>
+    <ID>SwallowedException:BackupScreen.kt$e: Exception</ID>
+    <ID>SwallowedException:Session.kt$Session$e: Exception</ID>
+    <ID>SwallowedException:Wisdom.kt$DailyWorker$e: Exception</ID>
+    <ID>SwallowedException:Wisdom.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupScreen.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Books.kt$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:Session.kt$Session$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Wisdom.kt$DailyWorker$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Wisdom.kt$e: Exception</ID>
+    <ID>TooManyFunctions:Design.kt$site.hellodeepak.telos.Design.kt</ID>
+    <ID>UnusedParameter:Journal.kt$vm: Session</ID>
+    <ID>WildcardImport:Backup.kt$import javax.crypto.*</ID>
+    <ID>WildcardImport:Backup.kt$import javax.crypto.spec.*</ID>
+    <ID>WildcardImport:Backup.kt$import kotlinx.serialization.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:BackupScreen.kt$import java.time.*</ID>
+    <ID>WildcardImport:Book.kt$import java.time.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.foundation.lazy.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:BookReader.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:BookReader.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.foundation.lazy.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Books.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Books.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:Collections.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Collections.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:Configure.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Configure.kt$import java.time.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:Design.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Design.kt$import java.time.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:Home.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Home.kt$import java.time.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:Journal.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Journal.kt$import java.time.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.activity.compose.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.animation.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.navigation.compose.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import java.time.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.animation.core.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.foundation.selection.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.ui.graphics.*</ID>
+    <ID>WildcardImport:Motion.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Print.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Print.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Print.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:Reading.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Reading.kt$import java.time.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.foundation.lazy.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Recall.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Recall.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:Reminder.kt$import android.app.*</ID>
+    <ID>WildcardImport:Reminder.kt$import android.content.*</ID>
+    <ID>WildcardImport:Reminder.kt$import androidx.work.*</ID>
+    <ID>WildcardImport:Reminder.kt$import java.time.*</ID>
+    <ID>WildcardImport:Session.kt$import androidx.lifecycle.*</ID>
+    <ID>WildcardImport:Session.kt$import java.time.*</ID>
+    <ID>WildcardImport:Session.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:Session.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:Settings.kt$import android.app.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.ui.semantics.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.ui.text.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.ui.text.font.*</ID>
+    <ID>WildcardImport:Settings.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Settings.kt$import java.time.*</ID>
+    <ID>WildcardImport:Store.kt$import android.security.keystore.*</ID>
+    <ID>WildcardImport:Store.kt$import androidx.datastore.preferences.core.*</ID>
+    <ID>WildcardImport:Store.kt$import androidx.room.*</ID>
+    <ID>WildcardImport:Store.kt$import java.time.*</ID>
+    <ID>WildcardImport:Store.kt$import javax.crypto.*</ID>
+    <ID>WildcardImport:Store.kt$import javax.inject.*</ID>
+    <ID>WildcardImport:Store.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:Store.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.foundation.lazy.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:Study.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:Study.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.foundation.lazy.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.ui.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.ui.draw.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import androidx.compose.ui.unit.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import kotlinx.coroutines.*</ID>
+    <ID>WildcardImport:StudyReader.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.app.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.appwidget.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.content.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.graphics.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.os.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.text.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.text.style.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import android.view.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import androidx.work.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import java.time.*</ID>
+    <ID>WildcardImport:Wisdom.kt$import kotlinx.coroutines.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

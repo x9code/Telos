@@ -1,0 +1,15 @@
+# Books • 0.2
+The offline index comes from the [Project Gutenberg machine-readable catalogue](https://www.gutenberg.org/ebooks/offline_catalogs.html). The imported snapshot ends at record 79956. The selection includes text records whose subjects or bookshelves contain the stem philosoph, plus Library of Congress B, BC, BD, BJ or BH and the curated reading list. This is broad subject classification. It includes essays, translations, historical sources, literary works and multiple editions. It does not cover all free books worldwide or guarantee scholarly relevance for every indexed work.
+
+The 43 bundled files are original UTF-8 editions from the [PGLAF mirror](https://gutenberg.pglaf.org/). Telos preserves their full text, credits, terms and licence. The reader reflows lines and infers headings. Poetry, footnotes and tables may be less faithful than the source HTML. Use the edition page for other formats. Some catalogue titles have shorter display names for search. The original title is included with the ebook.
+
+Each book remains subject to the [source licence](https://www.gutenberg.org/policy/license.html). Check country-specific rights, including the translation, before use or distribution. Verify licensing for each release territory and review any commercial plans separately. Telos is independent of Project Gutenberg.
+
+Additional texts are fetched only on request from the mirror using HTTPS. The app requires UTF-8 plain text with matching book ID, start, end and licence markers, up to 8 MiB. No redirects, executable content or HTML rendering. Download writes use a temporary file and rename on success. Other editions, temporary host failures or missing formats may require the external canonical source link. Remove downloaded files from the edition page. Neither downloading nor removing a copy changes user notes.
+
+Saved IDs and reading positions are in local Room records and included in encrypted transfers. Downloads must be obtained again on another device. Positions are paragraph and pixel offsets, so changing editions or font metrics can shift the exact line. The progress slider is an estimate by paragraph count.
+
+## Maintenance
+Run python scripts/books.py for offline validation. To regenerate, obtain the CSV linked from the offline catalogue documentation and the 43 original files for the IDs in ORDER. Name each text with its numeric ID followed by .txt. Run python scripts/books.py path/to/pg_catalog.csv path/to/texts. Inspect the diff, check title overrides and metadata, verify licences and run the JVM parser tests. Preserve byte content using the .gitattributes entry. Do not crawl the main website.
+
+On the edition page, Import this edition from Files accepts the matching UTF-8 plain text through Android’s document picker. The same validation and atomic write apply to downloads and imports. No permission to enumerate personal files is required. A failed import or download leaves the catalogue intact. The search index is generated offline by scripts/books.py to avoid expensive normalization on first search.

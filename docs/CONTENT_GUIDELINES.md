@@ -1,0 +1,2 @@
+# Editorial standard
+Use original language. Keep the distinction between paraphrase, original reflection and direct quotation visible in every format. Edition 1 accepts paraphrases only. Give a primary work and locator, name the translation when quoting, and record rights evidence before introducing direct quotations. Flag disputed attribution. Explain a practical example, address a counterargument and leave the question genuinely open. Check terms in context. Avoid medical claims or prescriptions. No padding to meet counts.
