@@ -53,13 +53,17 @@ This is one question you might find on **Today**. Read the idea behind it, check
   <a href="docs/screens/0.4.1/goal.png"><img src="docs/screens/0.4.1/goal.png" width="31%" alt="Daily thought selection, repeat avoidance and a ten-minute reading goal"></a>
 </p>
 
+**Look up words offline in 0.4.3.** Long-press a word in a passage and choose **Dictionary**. The definition appears under the word, with other meanings below. Telos searches the philosophy glossaries and 147,306 English dictionary entries on your device.
+
+**Keep the page clear.** Tap the percentage beside a book’s title to jump to another position. With **Hide while scrolling** enabled, the tab bar stays hidden until you scroll back up. The Daily Wisdom widget adjusts its layout to the space available on your home screen.
+
 **Search Settings from Today.** Find a control by name across 15 categories. Change your profile, interests, daily intention or startup tab without repeating onboarding. Reset one category without losing your notebook or reading progress.
 
 **Make the floating tabs your own.** Drag between tabs, change their order, or hide the bar while scrolling. Try clear glass, frosted glass, solid or minimal in the live preview. Adjust the selection bubble, reflections, motion and haptics. The active tab follows your accent in dark mode, too.
 
 **Choose a rhythm.** Set the daily refresh time, favor shorter or longer passages, and avoid recent thoughts. Choose weekdays, quiet hours and private previews for six kinds of reminders. Give each Daily Wisdom widget its own appearance, refresh schedule and tap action.
 
-[Try the settings tour](https://x9code.github.io/Telos/#personalize) · [See all 16 screenshots](https://x9code.github.io/Telos/#screenshots) · [Read the 0.4.1 release notes](https://github.com/x9code/Telos/releases/tag/v0.4.1)
+[Try the settings tour](https://x9code.github.io/Telos/#personalize) · [See all 16 screenshots](https://x9code.github.io/Telos/#screenshots) · [Read the latest release notes](https://github.com/x9code/Telos/releases/latest)
 
 ## Inside the library
 

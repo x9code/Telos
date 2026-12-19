@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,7 +40,13 @@ val ink @Composable get() = MaterialTheme.colorScheme.onSurface
 val quiet @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 val accent @Composable get() = MaterialTheme.colorScheme.primary
 
-@Composable fun Paper(mode: String, body: @Composable () -> Unit) {
+@Suppress("FunctionNaming")
+@Composable
+fun Paper(mode: String, body: @Composable () -> Unit) = Paper(mode, Modifier.fillMaxSize(), body)
+
+@Suppress("FunctionNaming")
+@Composable
+internal fun Paper(mode: String, modifier: Modifier, body: @Composable () -> Unit) {
     val prefs = LocalPrefs.current
     val dark = mode == "OLED" || mode == "Charcoal" || mode == "System" && isSystemInDarkTheme()
     val bg = paperColor(mode, dark, prefs?.pref("tone"))
@@ -61,7 +68,7 @@ val accent @Composable get() = MaterialTheme.colorScheme.primary
     val soft = if (dark) Color(0xff393937) else Color(0xfff0eee6)
     val colors = (if (dark) darkColorScheme() else lightColorScheme()).copy(primary = clay, onPrimary = bg, surface = bg, background = bg, onSurface = fg, onBackground = fg, onSurfaceVariant = muted, surfaceVariant = soft, secondaryContainer = soft, onSecondaryContainer = fg, surfaceContainer = soft, surfaceContainerHigh = soft, outlineVariant = if (dark) Color(0xff484845) else Color(0xffe5e3da))
     MaterialTheme(colorScheme = colors, typography = Typography(bodyLarge = TextStyle(fontFamily = sans, fontSize = 16.sp, lineHeight = 24.sp))) {
-        Surface(Modifier.fillMaxSize(), color = bg) {
+        Surface(modifier, color = bg) {
             ProvideTextStyle(
                 LocalTextStyle.current.copy(
                     fontWeight = if (prefs
@@ -81,28 +88,28 @@ val accent @Composable get() = MaterialTheme.colorScheme.primary
 @Composable fun Gap(n: Int = 16) = Spacer(Modifier.height(n.dp * densityFactor(LocalPrefs.current)))
 
 @Composable fun Title(text: String, n: Int = 32) {
-    Text(text, Modifier.semantics { heading() }, color = ink, fontFamily = serif, fontSize = n.sp, lineHeight = (n + 8).sp)
+    SelectionContainer {
+        Text(text, Modifier.semantics { heading() }, color = ink, fontFamily = serif, fontSize = n.sp, lineHeight = (n + 8).sp)
+    }
     Gap(12)
 }
 
 @Composable fun Prose(text: String, n: Int = 19, line: Int = n + 11, family: FontFamily = serif) {
     val prefs = LocalPrefs.current
     if (LocalReading.current && prefs != null) {
-        ReadingParagraph(text, prefs)
+        SelectionContainer { ReadingParagraph(text, prefs) }
     } else {
-        Text(text, color = ink, fontFamily = family, fontSize = n.sp, lineHeight = line.sp)
+        SelectionContainer { Text(text, color = ink, fontFamily = family, fontSize = n.sp, lineHeight = line.sp) }
         Gap(12)
     }
 }
 
 @Composable fun Meta(text: String, color: Color = quiet) {
-    Text(text, fontFamily = sans, color = color, fontSize = 13.sp, lineHeight = 20.sp)
+    SelectionContainer { Text(text, fontFamily = sans, color = color, fontSize = 13.sp, lineHeight = 20.sp) }
 }
 
 @Composable fun Section(text: String) {
-    Gap(20)
-    HorizontalDivider()
-    Gap(24)
+    Gap(32)
     Title(text, 23)
 }
 
@@ -127,7 +134,7 @@ val accent @Composable get() = MaterialTheme.colorScheme.primary
 @Composable fun Item(label: String, detail: String = "", action: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = action).heightIn(min = targetHeight(56)).padding(vertical = 12.dp * densityFactor(LocalPrefs.current)), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(label, fontFamily = serif, fontSize = 20.sp, lineHeight = 27.sp)
+            SelectionContainer { Text(label, fontFamily = serif, fontSize = 20.sp, lineHeight = 27.sp) }
             if (detail.isNotBlank()) Meta(detail)
         }
         Text("›", color = quiet, fontSize = 23.sp)

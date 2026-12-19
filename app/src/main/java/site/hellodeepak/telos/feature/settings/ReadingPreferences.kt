@@ -56,7 +56,7 @@ internal fun String.privateRoute() = this == "Journal" || this == "Archive" || s
     }
     if (reading && activity != null) ReaderWindow(activity, s, vm)
     CompositionLocalProvider(LocalReading provides reading) {
-        if (theme == "App") content() else Paper(theme, content)
+        if (theme == "App") content() else Paper(theme, body = content)
     }
 }
 

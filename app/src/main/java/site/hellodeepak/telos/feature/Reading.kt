@@ -223,7 +223,7 @@ private fun Results(list: List<Entry>, q: String, type: String, go: (String) -> 
             Meta("In context", accent)
             Prose(c.bio)
         }
-        else -> SelectionContainer { Prose(e.body) }
+        else -> Prose(e.body)
     }
     val prompt = e.thought?.question ?: if (e.type == "Practice") e.title else c.check
     Item("Reflect", prompt) { go("new:" + prompt) }
@@ -238,8 +238,8 @@ private fun Results(list: List<Entry>, q: String, type: String, go: (String) -> 
 @Composable fun Sources(c: Chapter) {
     Section("Source reading")
     Meta(c.work)
-    SelectionContainer { Meta(c.url) }
-    if (c.id == "mill") SelectionContainer { Meta("https://www.gutenberg.org/files/34901/34901-h/34901-h.htm") }
+    Meta(c.url)
+    if (c.id == "mill") Meta("https://www.gutenberg.org/files/34901/34901-h/34901-h.htm")
 }
 
 @Composable fun Reader(e: Entry, s: State, vm: Session, go: (String) -> Unit, start: Int? = null) {

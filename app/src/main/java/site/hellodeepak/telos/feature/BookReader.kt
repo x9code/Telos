@@ -14,6 +14,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.*
 
+private const val FULL_PERCENT = 100f
 private const val MIN_INDENT_LENGTH = 90
 
 @Composable fun BookReader(id: Int, s: State, vm: Session, go: (String) -> Unit, focus: Boolean, setFocus: (Boolean) -> Unit) {
@@ -65,8 +67,15 @@ private const val MIN_INDENT_LENGTH = 90
     val blocks = data.paragraphs
     val start = remember(e.id) { data.position(if (s.has("restart")) "" else s.value(key)) }
     val list = rememberLazyListState(start.first, start.second)
-    val index by remember { derivedStateOf { list.firstVisibleItemIndex } }
-    val percent = if (!list.canScrollForward && list.layoutInfo.totalItemsCount > 0)100 else (100L * index / blocks.size).toInt()
+    val percent by remember(list, blocks.size) {
+        derivedStateOf {
+            if (!list.canScrollForward && list.layoutInfo.totalItemsCount > 0) {
+                100
+            } else {
+                (100L * list.firstVisibleItemIndex / blocks.size).toInt()
+            }
+        }
+    }
     var panel by rememberSaveable { mutableStateOf("") }
     var query by rememberSaveable { mutableStateOf("") }
     var notice by rememberSaveable { mutableStateOf(true) }
@@ -87,7 +96,7 @@ private const val MIN_INDENT_LENGTH = 90
             Title(e.title, 26)
             Primary(if (start.first > 0 || start.second > 0)"Continue reading" else "Start reading") { notice = false }
             Link("Full licence") { panel = if (panel == "Licence")"" else "Licence" }
-            SelectionContainer { Prose(if (panel == "Licence")data.license else data.notice, 15, 23, sans) }
+            Prose(if (panel == "Licence")data.license else data.notice, 15, 23, sans)
         }
         return
     }
@@ -96,7 +105,14 @@ private const val MIN_INDENT_LENGTH = 90
             val mins = remember(data) { blocks.estimatedMinutes() }
             Meta("About $mins min")
         }
-        Text(e.title, fontFamily = serif, fontSize = 21.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            SelectionContainer(Modifier.weight(1f)) {
+                Text(e.title, fontFamily = serif, fontSize = 21.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            if (!s.has("noProgress")) {
+                BookPosition(percent) { jump((it * blocks.lastIndex / FULL_PERCENT).toInt()) }
+            }
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             listOf("Contents", "Find", "Type", "Licence").forEach { label ->
                 Link(label) { panel = if (panel == label)"" else label }
@@ -104,7 +120,7 @@ private const val MIN_INDENT_LENGTH = 90
         }
         when (panel) {
             "Licence" -> Column(Modifier.weight(1f).pageScroll().padding(pagePadding())) {
-                SelectionContainer { Prose(data.notice + "\n\n" + data.license, 15, 23, sans) }
+                Prose(data.notice + "\n\n" + data.license, 15, 23, sans)
             }
             "Type" -> Column(Modifier.heightIn(max = 215.dp).pageScroll()) { ReadingControls(s, vm) }
             "Contents" -> PageList(Modifier.weight(1f), contentPadding = pagePadding()) {
@@ -133,16 +149,9 @@ private const val MIN_INDENT_LENGTH = 90
     val leading = s.lineSize() - size
     val face = readingFont(s)
     val headings = remember(data) { data.headings.toSet() }
-    val barPixels = with(androidx.compose.ui.platform.LocalDensity.current) { 48.dp.roundToPx() }
-    PageTurns(list) { list.layoutInfo.viewportSize.height - barPixels }
+    PageTurns(list) { list.layoutInfo.viewportSize.height }
     Box(Modifier.weight(1f).fillMaxWidth()) {
-        val controls = when {
-            s.has("noProgress") -> 0.dp
-            focus -> 4.dp
-            else -> 48.dp
-        }
-        val footer = Modifier.align(Alignment.BottomCenter).padding(bottom = LocalTabBarInset.current).height(controls)
-        val padding = pagePadding(top = 18.dp, bottom = 18.dp + controls)
+        val padding = pagePadding(top = 18.dp, bottom = 18.dp)
         PageList(Modifier.fillMaxSize(), state = list, contentPadding = padding) {
             itemsIndexed(blocks) { i, text ->
                 SelectionContainer {
@@ -192,22 +201,35 @@ private const val MIN_INDENT_LENGTH = 90
                 }
             }
         }
-        if (focus && !s.has("noProgress")) {
-            LinearProgressIndicator(
-                progress = { percent / 100f },
-                modifier = footer.fillMaxWidth()
-            )
-        }
-        if (!focus && !s.has("noProgress")) {
-            var scrub by remember { mutableFloatStateOf(-1f) }
-            Row(footer.background(MaterialTheme.colorScheme.surface), verticalAlignment = Alignment.CenterVertically) {
-                Meta(if (scrub < 0)"$percent%" else "${scrub.toInt()}%")
-                Spacer(Modifier.width(16.dp))
-                Slider(if (scrub < 0)percent.toFloat() else scrub, { scrub = it }, valueRange = 0f..100f, onValueChangeFinished = {
-                    if (scrub >= 0)jump((scrub * blocks.lastIndex / 100).toInt())
-                    scrub = -1f
-                })
-            }
-        }
     }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun BookPosition(percent: Int, jump: (Float) -> Unit) {
+    var target by remember { mutableStateOf<Float?>(null) }
+    TextButton(
+        onClick = { target = percent.toFloat() },
+        modifier = Modifier.semantics { contentDescription = "Jump to reading position" }
+    ) { Text("$percent%", fontFamily = sans) }
+    val value = target ?: return
+    AlertDialog(
+        onDismissRequest = { target = null },
+        title = { Text("Jump to ${value.toInt()}%", fontFamily = serif) },
+        text = {
+            Slider(
+                value,
+                { target = it },
+                valueRange = 0f..FULL_PERCENT,
+                modifier = Modifier.semantics { contentDescription = "Book position" }
+            )
+        },
+        confirmButton = {
+            Link("Go") {
+                target = null
+                jump(value)
+            }
+        },
+        dismissButton = { Link("Cancel") { target = null } }
+    )
 }

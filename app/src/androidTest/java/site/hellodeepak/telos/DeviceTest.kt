@@ -95,18 +95,41 @@ class StorageTest {
         Unit
     }
 
+    @Test fun offlineDefinitions() = runBlocking {
+        val repo = ctx.repo
+        val dictionary = repo.dictionary
+        val courage = dictionary.lookup("“Courage,”", repo)
+        assertTrue(courage.meanings.any { it.contains("fear") })
+        assertEquals("child", dictionary.lookup("children", repo).word)
+        val term = repo.book.await().chapters.first().terms.first()
+        assertEquals(term.meaning, dictionary.lookup(term.word, repo).meanings.first())
+        assertTrue(dictionary.lookup("qqzxyzzy", repo).meanings.isEmpty())
+        assertTrue(dictionary.license().contains("WordNet 3.0 Copyright"))
+    }
+
     @Test fun widgetVariantsMatchToday() = runBlocking {
         val repo = ctx.repo
         val thought = repo.daily()
-        val styles = listOf(Style(), Style(theme = "Charcoal", font = "Italic"), Style(theme = "Transparent", opacity = 40))
+        val styles = listOf(Style(), Style(theme = "Charcoal", font = "Italic"), Style(theme = "Transparent", opacity = 40), Style(theme = "Sage", date = true, source = true, bookmark = true, reflect = true))
         for (s in styles) {
-            val tile = repo.tile(s)
+            val tile = repo.tile(s, thought)
             assertEquals(thought.id, tile.target)
-            for ((w, h) in listOf(130 to 130, 280 to 62, 280 to 130, 310 to 300)) {
+            for ((w, h) in listOf(106 to 48, 130 to 130, 210 to 130, 280 to 62, 280 to 130, 280 to 210, 310 to 300, 360 to 130, 360 to 210, 360 to 300)) {
                 val view = ctx.render(-1, s, tile, "Ivory", w, h, "Source", thought.id).apply(ctx, FrameLayout(ctx))
                 val text = view.findViewById<TextView>(R.id.quote)
                 assertEquals(thought.text, text.text.toString())
                 assertTrue(text.maxLines > 0)
+                val density = ctx.resources.displayMetrics.density
+                fun exact(dp: Int) = android.view.View.MeasureSpec.makeMeasureSpec((dp * density).toInt(), android.view.View.MeasureSpec.EXACTLY)
+                view.measure(exact(w), exact(h))
+                view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+                assertTrue(text.height > 0 && text.bottom <= view.height)
+                val actions = view.findViewById<android.view.View>(R.id.actions)
+                if (s.bookmark && h >= 300) {
+                    assertEquals(android.view.View.VISIBLE, actions.visibility)
+                    assertTrue(actions.bottom <= view.height)
+                    assertTrue(view.findViewById<android.view.View>(R.id.save).hasOnClickListeners())
+                }
             }
         }
     }
@@ -240,6 +263,11 @@ class DeviceTest {
         visible("Full licence")
         if (rule.onAllNodesWithText("Start reading").fetchSemanticsNodes().isEmpty())click("Continue reading") else click("Start reading")
         visible("Find")
+        rule.onNodeWithContentDescription("Book position").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Jump to reading position").performClick()
+        rule.onNodeWithContentDescription("Book position").assertIsDisplayed()
+        rule.onNodeWithText("Cancel").performClick()
+        rule.onNodeWithContentDescription("Book position").assertDoesNotExist()
         rule.onNodeWithText("Find").performClick()
         visible("Find in this book")
         rule.onNode(hasSetTextAction()).performTextInput("first book")

@@ -7,6 +7,7 @@ import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,14 +16,17 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.graphics.toColorInt
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import java.time.*
@@ -59,6 +63,9 @@ class Configure : ComponentActivity() {
     }
 }
 
+@Suppress("MagicNumber") // Neutral wallpaper swatches for checking widget opacity.
+private val previewColors = listOf(Color(0xffbdae9b), Color(0xff88877e), Color(0xff636c63))
+
 @Composable fun WidgetEditor(id: Int, b: Book, theme: String, back: () -> Unit) {
     val ctx = LocalContext.current
     val repo = ctx.repo
@@ -74,13 +81,21 @@ class Configure : ComponentActivity() {
     fun change(next: Style) {
         encoded = Json.encodeToString(next)
     }
-    var format by rememberSaveable { mutableStateOf("Medium") }
-    val tile by produceState<Tile?>(null, s) { value = repo.tile(s) }
-    val thought by produceState<Thought?>(null, s.filter, s.time) { value = repo.daily(s) }
+    val extras = listOf(s.reflect, s.bookmark, s.brand, s.date, s.source).any { it }
+    var format by rememberSaveable(id) { mutableStateOf(if (extras) "Large" else "Medium") }
+    val preview by produceState<Pair<Thought, Tile>?>(null, s) {
+        val thought = repo.daily(s)
+        value = thought to repo.tile(s, thought)
+    }
+    val tile = preview?.second
     Title("Daily Wisdom")
     Meta(if (id == 0) "Preview · Add Telos from your launcher’s widget picker." else "Home screen · Widget $id")
     Gap()
-    Box(Modifier.fillMaxWidth().background(Color(0xff89857c), RoundedCornerShape(20.dp)).padding(12.dp), contentAlignment = Alignment.Center) {
+    val backdrop = Brush.linearGradient(previewColors)
+    Box(
+        Modifier.fillMaxWidth().background(backdrop, RoundedCornerShape(26.dp)).animateContentSize().padding(14.dp),
+        contentAlignment = Alignment.Center
+    ) {
         val height = when (format) {
             "Strip" -> 64
             "Compact" -> 150
@@ -88,8 +103,10 @@ class Configure : ComponentActivity() {
             else -> 132
         }
         BoxWithConstraints(Modifier.width(if (format == "Compact") 150.dp else 360.dp).height(height.dp)) {
-            val w = maxWidth.value.toInt()
-            val t = thought
+            val hostDensity = LocalResources.current.displayMetrics.density
+            val w = (constraints.maxWidth / hostDensity).toInt()
+            val h = (constraints.maxHeight / hostDensity).toInt()
+            val t = preview?.first
             val data = tile
             if (t != null && data != null) {
                 AndroidView(
@@ -101,14 +118,17 @@ class Configure : ComponentActivity() {
                     modifier = Modifier.fillMaxSize().clearAndSetSemantics { contentDescription = data.text + " " + data.by },
                     update = { host ->
                         host.removeAllViews()
-                        host.addView(ctx.render(-1, s, data, theme, w, height, b.chapter(t).work, t.id).apply(ctx, host))
+                        host.addView(ctx.render(-1, s, data, theme, w, h, b.chapter(t).work, t.id).apply(ctx, host))
                     }
                 )
             }
         }
     }
     Choices(listOf("Strip", "Compact", "Medium", "Large"), format) { format = it }
-    if (s.opacity < 100) Meta("Check contrast on your wallpaper. The preview uses a neutral background.")
+    if (s.opacity < 100) Meta("Check the contrast on your own wallpaper.")
+    if (format != "Large" && tile?.canSave == true && extras) {
+        Link("Preview extras at large size") { format = "Large" }
+    }
     if (id > 0) {
         Primary("Save changes") {
             scope.launch {
@@ -121,7 +141,7 @@ class Configure : ComponentActivity() {
     }
     if (message.isNotEmpty()) Meta(message)
     Section("Paper")
-    Choices(palettes.keys.toList() + listOf("Transparent", "Application", "System"), s.theme) { change(s.copy(theme = it, opacity = if (it == "Transparent") 30 else 100)) }
+    PaperChoices(s.theme) { change(s.copy(theme = it, opacity = if (it == "Transparent") 30 else 100)) }
     if (s.theme == "Transparent") SwitchRow("Light text", s.light) { change(s.copy(light = it)) }
     Meta("Opacity · ${s.opacity}%")
     Slider(s.opacity.toFloat(), { change(s.copy(opacity = it.toInt())) }, valueRange = 0f..100f)
@@ -148,7 +168,7 @@ class Configure : ComponentActivity() {
         Section("Attribution & actions")
         SwitchRow("Quotation marks", s.marks) { change(s.copy(marks = it)) }
         SwitchRow("Author", s.author) { change(s.copy(author = it)) }
-        Meta("Additional items appear when space allows.")
+        Meta("Resize the widget to reveal details. Save and Reflect need a large widget.")
         SwitchRow("Source", s.source) { change(s.copy(source = it)) }
         SwitchRow("Date", s.date) { change(s.copy(date = it)) }
         SwitchRow("Telos wordmark", s.brand) { change(s.copy(brand = it)) }
@@ -204,4 +224,33 @@ class Configure : ComponentActivity() {
         }
     }
     Gap(32)
+}
+
+@Suppress("FunctionNaming", "MagicNumber")
+@Composable
+private fun PaperChoices(selected: String, choose: (String) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        (palettes.keys + listOf("Transparent", "Application", "System")).forEach { name ->
+            val paper = palettes[name]?.first()
+            FilterChip(
+                selected = selected == name,
+                onClick = { choose(name) },
+                label = { Text(name, fontFamily = sans) },
+                leadingIcon = if (paper == null) {
+                    null
+                } else {
+                    {
+                        val shape = androidx.compose.foundation.shape.CircleShape
+                        Box(
+                            Modifier.size(18.dp)
+                                .background(Color(("#" + paper).toColorInt()), shape)
+                                .border(1.dp, quiet.copy(alpha = .35f), shape)
+                        )
+                    }
+                },
+                shape = appShape(),
+                modifier = Modifier.heightIn(min = targetHeight(48))
+            )
+        }
+    }
 }

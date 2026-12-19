@@ -55,11 +55,27 @@ import kotlinx.coroutines.*
                 Row(Modifier.width(134.dp).heightIn(min = 183.dp).background(Color(tones[i % tones.size]), RoundedCornerShape(3.dp, 9.dp, 9.dp, 3.dp)).clickable { go("edition:" + e.id) }.height(IntrinsicSize.Max)) {
                     Spacer(Modifier.width(7.dp).fillMaxHeight().background(Color.Black.copy(alpha = .14f)))
                     Column(Modifier.padding(12.dp)) {
-                        Text(e.title.substringBefore(" · "), fontFamily = serif, fontSize = 18.sp, lineHeight = 22.sp, color = Color(0xfffff9ed))
+                        SelectionContainer {
+                            Text(
+                                e.title.substringBefore(" · "),
+                                fontFamily = serif,
+                                fontSize = 18.sp,
+                                lineHeight = 22.sp,
+                                color = Color(0xfffff9ed)
+                            )
+                        }
                         Gap(10)
                         HorizontalDivider(color = Color.White.copy(alpha = .38f))
                         Gap(8)
-                        Text(e.by, fontFamily = sans, fontSize = 12.sp, lineHeight = 17.sp, color = Color(0xfff6eee4))
+                        SelectionContainer {
+                            Text(
+                                e.by,
+                                fontFamily = sans,
+                                fontSize = 12.sp,
+                                lineHeight = 17.sp,
+                                color = Color(0xfff6eee4)
+                            )
+                        }
                         Spacer(Modifier.weight(1f))
                         Icon(painterResource(R.drawable.sun), null, Modifier.size(27.dp), tint = Color(0xffe3c7a3))
                     }

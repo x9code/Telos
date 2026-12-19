@@ -109,10 +109,10 @@ fun StudyShelf(s: State, go: (String) -> Unit) {
         items(index.data.credits) { c ->
             Section(c.title)
             Prose(c.by, 17)
-            SelectionContainer { Meta(c.source) }
+            Meta(c.source)
             Gap()
             Meta("Creative Commons Attribution 4.0 International")
-            SelectionContainer { Meta("https://creativecommons.org/licenses/by/4.0/") }
+            Meta("https://creativecommons.org/licenses/by/4.0/")
             Gap(28)
         }
     }

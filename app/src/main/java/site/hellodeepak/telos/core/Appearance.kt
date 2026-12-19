@@ -23,7 +23,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
-import kotlinx.coroutines.delay
 
 internal fun tintFor(name: String?, dark: Boolean) = when (name) {
     "Sage" -> if (dark) Color(0xffa6d7bb) else Color(0xff30634f)
@@ -72,7 +71,7 @@ internal fun densityFactor(s: State?) = when (s?.pref("density")) {
     val text = (s?.number("globalSize") ?: 100) / 100f
     val adjusted = Density(density.density * scale, density.fontScale * text)
     CompositionLocalProvider(LocalPrefs provides s, LocalDensity provides adjusted) {
-        Paper(s?.appearance() ?: "System", body)
+        Paper(s?.appearance() ?: "System", body = body)
     }
 }
 
@@ -88,6 +87,23 @@ internal fun densityFactor(s: State?) = when (s?.pref("density")) {
     Meta("Theme")
 }
 
+internal class BarTravel(private val threshold: Float) {
+    private var distance = 0f
+
+    fun reset() {
+        distance = 0f
+    }
+
+    fun move(consumed: Float, available: Float, hidden: Boolean): Boolean {
+        // At the start of a short page the rest of a pull is unconsumed.
+        val forward = if (hidden) consumed + available.coerceAtLeast(0f) else -consumed
+        distance = if (forward < 0f) 0f else distance + forward
+        if (distance < threshold) return hidden
+        reset()
+        return !hidden
+    }
+}
+
 internal class IslandVisibility(
     val scroll: NestedScrollConnection,
     val offset: androidx.compose.runtime.State<Float>,
@@ -101,22 +117,21 @@ internal class IslandVisibility(
         androidx.compose.animation.core.tween(if (LocalPrefs.current?.motionOff() == true) 0 else 220),
         label = "Hide tabs"
     )
-    LaunchedEffect(hidden.value) {
-        if (hidden.value) {
-            delay(2400)
-            hidden.value = false
-        }
-    }
-    return remember(tab, enabled) {
+    val threshold = with(LocalDensity.current) { 12.dp.toPx() }
+    return remember(tab, enabled, threshold) {
+        val travel = BarTravel(threshold)
         val scroll = object : NestedScrollConnection {
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (enabled && source == NestedScrollSource.UserInput && kotlin.math.abs(consumed.y) > 2f) {
-                    hidden.value = consumed.y < 0f
+                if (enabled && source == NestedScrollSource.UserInput) {
+                    hidden.value = travel.move(consumed.y, available.y, hidden.value)
                 }
                 return Offset.Zero
             }
         }
-        IslandVisibility(scroll, offset) { hidden.value = false }
+        IslandVisibility(scroll, offset) {
+            travel.reset()
+            hidden.value = false
+        }
     }
 }
 

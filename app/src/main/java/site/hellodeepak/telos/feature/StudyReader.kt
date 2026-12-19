@@ -125,15 +125,13 @@ fun StudyReader(u: StudyText, anchor: Int?, index: StudyIndex, s: State, vm: Ses
             if (LocalPrefs.current?.has("noHeadings") != true) Title(b.body, 23)
         } else {
             val prefs = LocalPrefs.current
-            SelectionContainer {
-                if (prefs != null) {
-                    ReadingParagraph(b.body, prefs, size)
-                } else {
-                    when (b.kind) {
-                        "row" -> Prose(b.body, 16)
-                        "quote" -> Column(Modifier.padding(start = 18.dp)) { Prose(b.body, size) }
-                        else -> Prose(b.body, size)
-                    }
+            if (prefs != null) {
+                SelectionContainer { ReadingParagraph(b.body, prefs, size) }
+            } else {
+                when (b.kind) {
+                    "row" -> Prose(b.body, 16)
+                    "quote" -> Column(Modifier.padding(start = 18.dp)) { Prose(b.body, size) }
+                    else -> Prose(b.body, size)
                 }
             }
         }

@@ -1,8 +1,50 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
-<ImageView android:id="@+id/paper" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/paper" android:scaleType="fitXY" android:importantForAccessibility="no"/>
-<LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
-<TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1" android:textColor="#62625B" android:textSize="12sp" android:fontFamily="sans-serif" android:text="" android:visibility="gone"/>
-<TextView android:id="@+id/quote" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:ellipsize="end" android:maxLines="5" android:textColor="#232320" android:textSize="20sp" android:fontFamily="serif" android:text="A bowl owes its usefulness to the space inside." />
-<TextView android:id="@+id/author" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1" android:textColor="#62625B" android:textSize="12sp" android:fontFamily="sans-serif" android:text="Laozi · paraphrase" />
-<LinearLayout android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="48dp" android:visibility="gone"><TextView android:id="@+id/save" android:layout_height="48dp" android:layout_width="0dp" android:layout_weight="1" android:gravity="center"/><TextView android:id="@+id/write" android:layout_height="48dp" android:layout_width="0dp" android:layout_weight="1" android:gravity="center"/></LinearLayout>
-</LinearLayout></FrameLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/paper"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/paper" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/panel"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+        <LinearLayout android:id="@+id/widget_header"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+            <ImageView android:id="@+id/sunrise"
+                android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/today"
+                android:layout_marginEnd="8dp" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/date"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
+                android:fontFamily="sans-serif-medium" android:letterSpacing="0.09" />
+        </LinearLayout>
+        <TextView android:id="@+id/quote"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:ellipsize="end" android:maxLines="3"
+            android:textColor="#232320" android:textSize="20sp" android:fontFamily="serif"
+            android:text="A bowl owes its usefulness to the space inside." />
+        <LinearLayout android:id="@+id/byline"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="8dp">
+            <ImageView android:id="@+id/mini_sunrise"
+                android:layout_width="16dp" android:layout_height="16dp" android:layout_marginEnd="6dp"
+                android:src="@drawable/today" android:tint="#A9462A" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/author"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
+                android:textColor="#62625B" android:textSize="13sp" android:fontFamily="sans-serif"
+                android:text="Laozi · paraphrase" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/actions"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="6dp" android:orientation="horizontal" android:visibility="gone">
+            <TextView android:id="@+id/save"
+                android:layout_height="48dp" android:layout_width="0dp" android:layout_weight="1"
+                android:gravity="center" android:fontFamily="sans-serif-medium" android:maxLines="1"
+                android:ellipsize="end" android:background="@drawable/widget_action" />
+            <TextView android:id="@+id/write"
+                android:layout_height="48dp" android:layout_width="0dp" android:layout_weight="1"
+                android:gravity="center" android:layout_marginStart="6dp" android:maxLines="1"
+                android:ellipsize="end" android:fontFamily="sans-serif-medium" android:background="@drawable/widget_action" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

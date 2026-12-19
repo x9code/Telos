@@ -110,6 +110,7 @@ class Vault {
     val dao get() = db.shelf()
     val vault = Vault()
     val catalogue = Catalogue(context)
+    internal val dictionary by lazy { Dictionary(context.assets) }
     val study by lazy { context.loadStudy() }
     val book = scope.async { context.assets.open("book.json").bufferedReader().use { Json.decodeFromString<Book>(it.readText()) } }
     val theme = context.preferences.data.map { it[stringPreferencesKey("theme")] ?: "System" }

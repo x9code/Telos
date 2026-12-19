@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -109,10 +110,30 @@ fun preferred(s: State): Chapter {
     val ctx = LocalContext.current
     val saved = s.has("save" + t.id)
     Column(Modifier.clickable(enabled = !detail) { go(t.id) }.padding(vertical = 8.dp)) {
-        Text("“" + t.text + "”", fontFamily = serif, fontSize = 31.sp, lineHeight = 41.sp, letterSpacing = (-0.45).sp)
-        Gap(18)
-        Meta(c.name + "  ·  paraphrase", ink)
-        Meta(c.work)
+        Row {
+            Text(
+                "“",
+                Modifier.clearAndSetSemantics {},
+                color = accent,
+                fontFamily = serif,
+                fontSize = 31.sp,
+                lineHeight = 41.sp
+            )
+            Column {
+                SelectionContainer {
+                    Text(
+                        t.text + "”",
+                        fontFamily = serif,
+                        fontSize = 31.sp,
+                        lineHeight = 41.sp,
+                        letterSpacing = (-0.45).sp
+                    )
+                }
+                Gap(18)
+                Meta(c.name + "  ·  paraphrase", ink)
+                Meta(c.work)
+            }
+        }
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         IconButton({ vm.toggle("save" + t.id) }) {
