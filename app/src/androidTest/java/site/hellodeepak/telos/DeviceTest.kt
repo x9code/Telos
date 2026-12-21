@@ -110,12 +110,19 @@ class StorageTest {
     @Test fun widgetVariantsMatchToday() = runBlocking {
         val repo = ctx.repo
         val thought = repo.daily()
-        val styles = listOf(Style(), Style(theme = "Charcoal", font = "Italic"), Style(theme = "Transparent", opacity = 40), Style(theme = "Sage", date = true, source = true, bookmark = true, reflect = true))
+        val styles = listOf(
+            Style(),
+            Style(theme = "Charcoal", font = "Italic"),
+            Style(theme = "Transparent", opacity = 40),
+            Style(theme = "Sage", date = true, source = true, bookmark = true, reflect = true),
+            Style().selectPaper(GLASS_PAPER).copy(glassIntensity = 100)
+        )
         for (s in styles) {
             val tile = repo.tile(s, thought)
             assertEquals(thought.id, tile.target)
             for ((w, h) in listOf(106 to 48, 130 to 130, 210 to 130, 280 to 62, 280 to 130, 280 to 210, 310 to 300, 360 to 130, 360 to 210, 360 to 300)) {
-                val view = ctx.render(-1, s, tile, "Ivory", w, h, "Source", thought.id).apply(ctx, FrameLayout(ctx))
+                val frame = WidgetFrame(-1, s, tile, "Ivory", "Source", thought.id)
+                val view = ctx.render(frame, w, h).apply(ctx, FrameLayout(ctx))
                 val text = view.findViewById<TextView>(R.id.quote)
                 assertEquals(thought.text, text.text.toString())
                 assertTrue(text.maxLines > 0)
@@ -170,7 +177,25 @@ class DeviceTest {
         click("Home screen widgets")
         click("Preview sizes & themes")
         click("Compact")
+        click("Show current time")
+        click("Show seconds")
+        click("Liquid Glass")
+        click("Automatic text contrast")
+        visible("Light text")
+        click("Automatic text contrast")
+        rule.onNodeWithText("Light text").assertDoesNotExist()
+        val intensity = rule.onNodeWithContentDescription("Glass intensity")
+        intensity.performSemanticsAction(SemanticsActions.SetProgress) { it(85f) }
+        visible("Liquid Glass · Intensity 85%")
+        click("Soft Glass")
+        visible("Soft Glass · Intensity 85%")
+        rule.onNodeWithText("Tinted").assertDoesNotExist()
+        rule.activityRule.scenario.recreate()
+        visible("Soft Glass · Intensity 85%")
+        click("Liquid Glass")
+        visible("Liquid Glass · Intensity 85%")
         click("Sage")
+        intensity.assertDoesNotExist()
         click("‹  Back")
         visible("Preview sizes & themes")
         click("‹  Back")

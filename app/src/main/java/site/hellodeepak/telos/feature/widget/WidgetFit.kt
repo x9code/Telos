@@ -18,9 +18,10 @@ internal class WidgetFit(
 ) {
     fun px(dp: Int) = (dp * metrics.density).toInt()
     private fun sp(size: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size.toFloat(), metrics)
-    private val strip = height < 90
-    private val compact = width < 210
-    private val large = height >= 185 && !compact
+    private val format = WidgetSize(width, height).format
+    private val strip = format == "Strip"
+    private val compact = format == "Compact"
+    private val large = format == "Large"
     private val basePadding = when {
         strip -> 4
         compact -> 12
@@ -28,7 +29,12 @@ internal class WidgetFit(
         else -> 15
     }
     val pad = (basePadding + style.padding).coerceIn(2, maxOf(2, height / 7))
-    val side = maxOf(if (strip) 14 else pad, (width - 490) / 2)
+    private val rim = if (style.isGlass) {
+        if (compact || strip) 3 else 6
+    } else {
+        0
+    }
+    val side = maxOf((if (strip) 14 else pad) + rim, (width - 490) / 2)
     val label = when {
         strip -> 11
         large -> 14
@@ -39,8 +45,15 @@ internal class WidgetFit(
         compact -> 6
         else -> 10
     }
-    private val content = px(height - 2 * pad)
     private val oneLine = sp(14) * 1.45f
+    private val inner = px(height - 2 * pad)
+    val clockGap = if (large) 12 else 6
+    val clockSp = if (strip || compact) 12 else 15
+    private val clockRow = maxOf(px(20).toFloat(), sp(clockSp) * 1.4f) + px(clockGap)
+    val inlineClock = style.showTime && (strip || inner < clockRow + oneLine)
+    val topClock = style.showTime && !inlineClock
+    private val clockWidth = sp(clockSp) * (if (style.showSeconds) 6.7f else 5.2f) + px(8)
+    private val content = inner - if (topClock) clockRow else 0f
     private val bylineHeight = maxOf(px(16).toFloat(), sp(label) * 1.35f) + px(gap)
     val byline = content >= bylineHeight + oneLine
     val actions = large && height >= 235 && tile.canSave && (style.reflect || style.bookmark) &&
@@ -52,10 +65,16 @@ internal class WidgetFit(
         else -> 0f
     }
     private val headerHeight = maxOf(px(20).toFloat(), sp(11) * 1.4f) + px(12)
-    val header = large && remaining >= headerHeight + 3 * oneLine
-    val source = large && tile.canSave && style.source && remaining >= headerHeight + 4 * oneLine
-    private val available = remaining - (if (header) headerHeight else 0f) - (if (source) sp(label) * 1.35f else 0f)
-    private val textWidth = px(width - 2 * side).coerceAtLeast(1)
+    private val innerWidth = px(width - 2 * side)
+    val header = if (topClock) {
+        innerWidth >= clockWidth + px(28) + sp(11) * 8
+    } else {
+        !inlineClock && large && remaining >= headerHeight + 3 * oneLine
+    }
+    private val room = remaining - if (header && !topClock) headerHeight else 0f
+    val source = large && tile.canSave && style.source && room >= 4 * oneLine
+    private val available = room - if (source) sp(label) * 1.35f else 0f
+    private val textWidth = (innerWidth - if (inlineClock) clockWidth.toInt() else 0).coerceAtLeast(1)
     private val desired = when {
         strip -> 16
         compact -> 18

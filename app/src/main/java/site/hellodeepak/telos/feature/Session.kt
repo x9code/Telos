@@ -105,7 +105,7 @@ data class State(val book: Book, val today: Thought, val rows: List<Record>, val
                 "favorites",
                 "schools",
                 "interests",
-                "dusk", "dawn", "schedule", "nightTheme"
+                "dusk", "dawn", "schedule", "nightTheme", "opaque", "contrast"
             )
         ) {
             context.updateWidgets()

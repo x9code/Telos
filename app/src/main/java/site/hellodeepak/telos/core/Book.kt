@@ -93,7 +93,12 @@ object DailyQuotationProvider {
     val time: String = "00:00",
     val ownTime: Boolean = false,
     val radius: String = "Soft",
-    val interval: Int = 0
+    val interval: Int = 0,
+    val glassIntensity: Int = 70,
+    val autoContrast: Boolean = true,
+    val glassTint: Boolean = false,
+    val showTime: Boolean = false,
+    val showSeconds: Boolean = false
 )
 
 internal val Style.followsApp get() = !ownTime && time == "00:00"

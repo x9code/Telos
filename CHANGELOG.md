@@ -14,3 +14,10 @@ Adds the offline study edition, searchable thinker questions, glossary, recall c
 - When auto-hide is enabled, a short reverse scroll brings the tab bar back.
 - Today aligns wrapped quotes with their attribution and removes duplicate separators.
 - Daily Wisdom adapts the header, attribution and actions to the widget size. The editor includes theme swatches and a live preview.
+
+# 0.5.0 • Daily Wisdom on glass
+
+- Choose Liquid Glass with a clear or tinted finish, or Soft Glass for a softer background. Set intensity and opacity independently.
+- Automatic contrast adjusts text to the wallpaper on supported launchers. Manual text contrast and reduced transparency remain available.
+- The editor opens at the installed widget’s size. Each widget keeps its own settings.
+- Add a clock that follows the system’s 12- or 24-hour format. Optional seconds tick in the accent color, including on launchers that dropped seconds from styled clocks.
