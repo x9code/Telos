@@ -163,3 +163,7 @@ The version 0.2.0 debug APK installed in place on the attached API 36 phone and 
 - gradlew.bat --offline assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug lintRelease assembleRelease passed. All 34 unit tests passed. Android lint reported no errors, 34 debug warnings and 29 release warnings.
 - adb shell am instrument on the disposable API 34 emulator passed the full 29-test suite and 10 focused checks at 200% text size. Restored the emulator font scale. See the preceding widget entries for manual launcher checks.
 - Signed the authorized public build. Verified its Android package and version, matched the previous public APK against the GitHub digest, and compared signing certificates with both 0.4.3 and 0.4.9 using apksigner verify.
+
+### Small-display correction before publication
+- Both initial GitHub Actions device jobs failed WidgetGlassTest.edgeFitsAndLeavesWallpaperVisible. Reproduced with adb shell wm size 320x640 and wm density 160 on the disposable API 34 emulator. For a 350 × 132 widget with 16 variants the top rim and center both measured alpha 11. The budget had reduced the stroke below useful pixel coverage.
+- Set a 0.55 bitmap pixel floor for the single highlight and kept the memory limit and test assertions intact. Added diagnostic dimensions and alpha values. The failing test passed on the same emulator after the fix, along with 34 unit tests, content, book and contrast checks, ktlint and Detekt. Supersede the original unpublished candidate and check the new branch and tag runs before publishing.

@@ -119,7 +119,8 @@ class WidgetGlassTest {
             assertEquals(0, alpha(0, 0))
             val center = alpha(bitmap.width / 2, bitmap.height / 2)
             assertTrue(center < 60)
-            assertTrue((0 until bitmap.height / 4).maxOf { alpha(bitmap.width / 2, it) } > center)
+            val edge = (0 until bitmap.height / 4).maxOf { alpha(bitmap.width / 2, it) }
+            assertTrue("Glass $w x $h has edge alpha $edge and center alpha $center", edge > center)
             assertEquals(0, Color.alpha(lens.mask.getPixel(0, 0)))
             assertEquals(255, Color.alpha(lens.mask.getPixel(bitmap.width / 2, bitmap.height / 2)))
         }

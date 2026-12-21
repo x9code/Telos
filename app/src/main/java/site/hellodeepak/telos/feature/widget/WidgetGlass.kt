@@ -113,7 +113,10 @@ private fun Canvas.drawLens(w: Float, h: Float, style: Style, shape: Path, color
     val gleam = ColorUtils.blendARGB(secondary, -1, .78f)
     paint.color = -1
     paint.style = Paint.Style.STROKE
-    paint.strokeWidth = if (soft) .65f else .9f
+    // With many size variants, the host bitmap budget can shrink the rim below
+    // the rasterizer's coverage threshold. Keep a single subpixel highlight.
+    val pixelsPerDp = minOf(width / w, height / h)
+    paint.strokeWidth = maxOf(if (soft) .65f else .9f, .55f / pixelsPerDp)
     paint.shader = LinearGradient(
         w * .06f,
         0f,
