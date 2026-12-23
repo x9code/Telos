@@ -259,3 +259,16 @@ dialog span{text-align:center}
   .gallery-head .arrows{width:100%;justify-content:flex-start}
   dialog div{gap:8px}
 }
+.widgets{border-top:1px solid var(--line)}
+.widgets .tour-intro{max-width:46em}
+.widget-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin:44px 0}
+.widget-photo{display:grid;place-items:center;background:var(--soft);border-radius:24px;padding:8% 0;cursor:zoom-in}
+.widget-photo img{display:block;width:68%;height:auto;border-radius:9% / 4%;box-shadow:0 12px 28px -10px var(--shadow)}
+.widgets h3{margin:24px 0 10px}
+.widget-grid p,.widgets details p{color:var(--muted);line-height:1.7}
+.widgets details p{max-width:65em}
+@media(max-width:760px){
+  .widget-grid{grid-template-columns:1fr;gap:34px}
+  .widget-photo{padding:22px 0}
+  .widget-photo img{width:min(70%,210px)}
+}

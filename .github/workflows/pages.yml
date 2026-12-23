@@ -32,7 +32,7 @@ jobs:
       - name: Include app screenshots and font licences
         run: |
           mkdir site/screens
-          cp -R docs/screens/0.4.1 site/screens/
+          cp -R docs/screens/0.5.3 site/screens/
           cp docs/*OFL.txt site/
       - uses: actions/upload-pages-artifact@v4
         with:

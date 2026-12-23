@@ -200,3 +200,8 @@ The version 0.2.0 debug APK installed in place on the attached API 36 phone and 
 
 ## Public release preparation · 0.5.3 (17)
 - With authorization to publish, updated the README and changelog. Retained the signed compact build verified on the phone and the stable Telos.apk asset name. Rechecked the public signing certificate and version with apksigner and aapt. python scripts/books.py passed alongside the validation and emulator results above. Verify both main and tag workflows before marking the release latest.
+
+## Website and README · 0.5.3
+- Both Android checks passed on main and v0.5.3. Verified the public release by downloading Telos.apk anonymously and matching its SHA-256 digest with the updater feed and the installed build.
+- Captured 22 screens on disposable Android emulators using adb shell screencap. The debug update panel shows a signing warning, so the App updates capture uses the verified public APK. Restarted the release emulator after it exited and enabled screenshots outside private screens for the capture. No phone captures.
+- Updated the Pages asset path, screenshot viewer, widget guide and README. Tested the staged Pages tree with Playwright in headless Chrome from 320 to 1440 px, including menu navigation, dark mode, image decoding, widget enlargement and keyboard controls. Check the public deployment after pushing.

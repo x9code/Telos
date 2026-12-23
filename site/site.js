@@ -74,7 +74,7 @@ for (const step of steps) {
     if (stacked) step.scrollIntoView({block: 'start'});
   };
 }
-document.querySelectorAll('.tour-phone, .shot').forEach(link => {
+document.querySelectorAll('.tour-phone, .widget-photo, .shot').forEach(link => {
   link.onclick = event => {
     const index = shots.findIndex(shot => shot.href === link.href);
     if (index < 0 || !viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;

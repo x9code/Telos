@@ -24,11 +24,11 @@
 ## A day with Telos
 
 <p align="center">
-  <a href="docs/screens/0.4.1/today.png"><img src="docs/screens/0.4.1/today.png" width="31%" alt="An idea about courage from Aristotle and a question for the evening"></a>
+  <a href="docs/screens/0.5.3/today.png"><img src="docs/screens/0.5.3/today.png" width="31%" alt="Epictetus on accepting events and a question about bargaining with facts"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/explore.png"><img src="docs/screens/0.4.1/explore.png" width="31%" alt="Search filters and philosopher profiles in Charcoal with the terracotta tab selected"></a>
+  <a href="docs/screens/0.5.3/explore.png"><img src="docs/screens/0.5.3/explore.png" width="31%" alt="Search filters and philosopher profiles in Charcoal with the terracotta tab selected"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/learn.png"><img src="docs/screens/0.4.1/learn.png" width="31%" alt="The course shelf, offline books and learning paths in Learn"></a>
+  <a href="docs/screens/0.5.3/learn.png"><img src="docs/screens/0.5.3/learn.png" width="31%" alt="The course shelf, offline books and learning paths in Learn"></a>
 </p>
 
 > When have I confused taking a risk with being brave?
@@ -46,11 +46,11 @@ This is one question you might find on **Today**. Read the idea behind it, check
 ## New in the 0.4 series
 
 <p align="center">
-  <a href="docs/screens/0.4.1/settings.png"><img src="docs/screens/0.4.1/settings.png" width="31%" alt="Searchable settings with a profile and categories for display and daily life"></a>
+  <a href="docs/screens/0.5.3/settings.png"><img src="docs/screens/0.5.3/settings.png" width="31%" alt="Searchable settings with a profile and categories for display and daily life"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/navigation.png"><img src="docs/screens/0.4.1/navigation.png" width="31%" alt="Navigation and motion controls with an interactive Clear Liquid Glass preview"></a>
+  <a href="docs/screens/0.5.3/navigation.png"><img src="docs/screens/0.5.3/navigation.png" width="31%" alt="Navigation and motion controls with an interactive Clear Liquid Glass preview"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/goal.png"><img src="docs/screens/0.4.1/goal.png" width="31%" alt="Daily thought selection, repeat avoidance and a ten-minute reading goal"></a>
+  <a href="docs/screens/0.5.3/goal.png"><img src="docs/screens/0.5.3/goal.png" width="31%" alt="Daily thought filters, passage length and reading goals"></a>
 </p>
 
 **Look up words offline.** Long-press a word in a passage and choose **Dictionary**. The definition appears under the word, with other meanings below. Telos searches the philosophy glossaries and 147,306 English dictionary entries on your device.
@@ -61,22 +61,48 @@ This is one question you might find on **Today**. Read the idea behind it, check
 
 **Make the floating tabs your own.** Drag between tabs, change their order, or hide the bar while scrolling. Try clear glass, frosted glass, solid or minimal in the live preview. Adjust the selection bubble, reflections, motion and haptics. The active tab follows your accent in dark mode, too.
 
-**New in 0.5.3 · A better fit for Daily Wisdom.** Open **Settings → Home screen widgets → Edit widget** to preview changes at the size you use and save directly to that widget. On short strips, the clock sits beside the author when space allows. On compact squares, it sits above the quote.
-
-**Daily Wisdom on glass.** In **Settings → Home screen widgets**, choose **Liquid Glass** for a clear or tinted edge, or **Soft Glass** for a quieter background. Adjust intensity and opacity separately. Automatic contrast adapts the text to your wallpaper, and the editor opens at the size of your installed widget. Turn on **Show current time** to add a clock, then **Show seconds** for two ticking accent digits.
-
 **Choose a rhythm.** Set the daily refresh time, favor shorter or longer passages, and avoid recent thoughts. Choose weekdays, quiet hours and private previews for six kinds of reminders. Give each Daily Wisdom widget its own appearance, refresh schedule and tap action.
 
-[Try the settings tour](https://x9code.github.io/Telos/#personalize) · [See all 16 screenshots](https://x9code.github.io/Telos/#screenshots) · [Read the latest release notes](https://github.com/x9code/Telos/releases/latest)
+[Try the settings tour](https://x9code.github.io/Telos/#personalize) · [See all 22 screenshots](https://x9code.github.io/Telos/#screenshots) · [Read the latest release notes](https://github.com/x9code/Telos/releases/latest)
+
+## Daily Wisdom on your home screen · 0.5.3
+
+<p align="center">
+  <a href="docs/screens/0.5.3/widget-glass.png"><img src="docs/screens/0.5.3/widget-glass.png" width="31%" alt="A medium Daily Wisdom widget with the glass intensity and opacity sliders"></a>
+  &nbsp;
+  <a href="docs/screens/0.5.3/widget-strip.png"><img src="docs/screens/0.5.3/widget-strip.png" width="31%" alt="A wide quote with the author and clock on a second line above content filters"></a>
+  &nbsp;
+  <a href="docs/screens/0.5.3/widget-compact.png"><img src="docs/screens/0.5.3/widget-compact.png" width="31%" alt="A Midnight square with the clock above the quote and the author below"></a>
+</p>
+
+**Edit the widget you see.** Open **Settings → Home screen widgets → Edit widget**. The preview opens at the installed size. Try Strip, Compact, Medium or Large, then save to the selected widget. Resize it on your home screen.
+
+**Choose what to see.** Follow Today, select a thinker, school or topic, or show saved ideas, questions, practices and reading shortcuts. Choose what a tap opens. Show or hide the author, quotation marks, source, date and Telos name.
+
+**Make the text easy to read.** Choose clear or tinted Liquid Glass, Soft Glass, a solid color or a transparent background. You can also follow the app or system theme. Set glass intensity and paper opacity separately. Automatic contrast uses wallpaper colors, or you can choose light or dark text yourself. Adjust corners, typeface, alignment, text size and padding. Hanging quotation marks keep wrapped lines aligned.
+
+<p align="center">
+  <a href="docs/screens/0.5.3/widget-soft.png"><img src="docs/screens/0.5.3/widget-soft.png" width="31%" alt="Soft Glass with automatic text contrast and corner controls"></a>
+  &nbsp;
+  <a href="docs/screens/0.5.3/widget-time.png"><img src="docs/screens/0.5.3/widget-time.png" width="31%" alt="Clock, seconds, daily refresh and layout refresh settings"></a>
+  &nbsp;
+  <a href="docs/screens/0.5.3/widget-home.png"><img src="docs/screens/0.5.3/widget-home.png" width="31%" alt="A pinned widget with its home dimensions and Edit widget action"></a>
+</p>
+
+**Add a clock.** The time follows your system’s 12- or 24-hour format, with optional terracotta seconds. On strips it sits beside the author when space allows. On compact squares it sits above the quote.
+
+**Keep separate routines.** Give each copy its own daily refresh time, content and actions. Apply an appearance to all widgets without changing their individual routines. Undo edits or reset the preview before saving.
+
+[Explore the widget layouts](https://x9code.github.io/Telos/#widgets)
 
 ## Inside the library
 
 <p align="center">
-  <a href="docs/screens/0.4.1/thinkers.png"><img src="docs/screens/0.4.1/thinkers.png" width="31%" alt="Questions about oral traditions and reasoning in the thinker index"></a>
+  <a href="docs/screens/0.5.3/thinkers.png"><img src="docs/screens/0.5.3/thinkers.png" width="31%" alt="Questions about oral traditions and reasoning in the thinker index"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/focus.png"><img src="docs/screens/0.4.1/focus.png" width="31%" alt="The first book of Meditations in Focus mode, with numbered paragraphs in serif type"></a>
+  <a href="docs/screens/0.5.3/focus.png"><img src="docs/screens/0.5.3/focus.png" width="31%" alt="The first book of Meditations in Focus mode, with numbered paragraphs in serif type"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/type-dark.png"><img src="docs/screens/0.4.1/type-dark.png" width="31%" alt="A reading sample above font, weight and spacing controls"></a>
+  <a href="docs/screens/0.5.3/type-dark.png"><img src="docs/screens/0.5.3/type-dark.png" width="31%" alt="A reading sample above font, weight and spacing controls"></a>
 </p>
 
 **43 books are ready to read offline.** Open *Meditations*, the *Bhagavad Gita*, the *Analects*, or *On Liberty*. Jump to a chapter, search within a book, or hide the controls in Focus mode.
@@ -94,11 +120,11 @@ Preview fonts, weight, spacing, alignment and margins on a sample passage. Give 
 Scrolling text fades gently into the paper at the top of the screen. Returning to the top restores full contrast. High contrast or Reduce transparency turns the fade off.
 
 <p align="center">
-  <a href="docs/screens/0.4.1/appearance.png"><img src="docs/screens/0.4.1/appearance.png" width="31%" alt="Theme, accent, paper and typography controls in Charcoal"></a>
+  <a href="docs/screens/0.5.3/appearance.png"><img src="docs/screens/0.5.3/appearance.png" width="31%" alt="Theme, accent, paper and typography controls in Charcoal"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/widget-sage.png"><img src="docs/screens/0.4.1/widget-sage.png" width="31%" alt="Daily Wisdom preview on sage paper with size and layout options"></a>
+  <a href="docs/screens/0.5.3/widget-text.png"><img src="docs/screens/0.5.3/widget-text.png" width="31%" alt="Sage paper with typeface, alignment, size and padding controls"></a>
   &nbsp;
-  <a href="docs/screens/0.4.1/updates.png"><img src="docs/screens/0.4.1/updates.png" width="31%" alt="Telos 0.4.1 update preferences with a manual check and an automatic updates switch"></a>
+  <a href="docs/screens/0.5.3/updates.png"><img src="docs/screens/0.5.3/updates.png" width="31%" alt="Telos 0.5.3 update preferences with a manual check and an automatic updates switch"></a>
 </p>
 
 Follow the system theme, choose Ivory, Charcoal or OLED, or schedule a change at night. Adjust text and interface scaling separately. Accessibility options include reading assistance, bold text, larger touch targets, reduced motion and a blue and orange palette.
@@ -129,7 +155,7 @@ Telos encrypts journal entries on your device and blocks screenshots on private 
 <details>
 <summary><strong>Add the Daily Wisdom widget</strong></summary>
 
-Long-press an empty area of your home screen, open **Widgets**, and choose **Telos → Daily Wisdom**. Resize it in your launcher. In Telos, open **Today → Settings → Home screen widgets** and choose the installed widget to change its appearance, action, and refresh time.
+Open **Settings → Home screen widgets → Design a new widget**. Choose your design, add it and confirm placement. If the launcher skips the prompt, long-press your home screen and choose **Widgets → Telos → Daily Wisdom** within 15 minutes to use the design you just submitted. Resize it in your launcher. In Telos, open **Today → Settings → Home screen widgets** and choose the installed widget to change its appearance, action, and refresh time.
 
 </details>
 
