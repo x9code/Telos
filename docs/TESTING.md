@@ -13,6 +13,14 @@ Use a clean, disposable emulator. Tests create synthetic journal data and modify
 - Launchers pending individual verification include Pixel, Samsung One UI, Xiaomi HyperOS, Nothing and Nova. On HyperOS check resizing, launcher margins and background restrictions with the screen off overnight. Do not infer support from the AOSP emulator.
 - Capture cold/warm start, content initialization, reading, journal save, scroll and search frame timings on a representative midrange device. Review compact, large, empty, error and loading states in each theme.
 
+## Widget editor checks
+- In Settings → Home screen widgets, choose Design a new widget. Change the paper, content and clock. Cancel the Android pin prompt and verify the draft remains editable. Add it again and accept. Compare the new preview with the launcher and make sure other copies kept their settings.
+- Open a pinned copy from Telos and from its launcher edit shortcut. Try another preview size, rotate, undo and discard. Confirm no change on the launcher. Save from the editor and reopen it. The initial size should follow the launcher, including after a resize.
+- With one installed copy, save a new design to that copy and confirm no duplicate appears. Also test Add another widget. If the launcher requires manual placement, add a single new copy within 15 minutes and verify that only the new copy receives the design.
+- Check Liquid Glass with zero paper opacity and automatic contrast over dark red and white wallpaper. Compare the preview and launcher. Check both compact sizes across glass, solid and system paper at normal and 200% text. The strip should put time beside attribution when two rows fit. The square should place the time above the passage. Ensure only one clock is visible and it never covers the quote.
+- Move both glass sliders repeatedly. Verify the preview stays visible, including at 200% text and in landscape. Check a narrow strip with seconds turned on. The quote should retain space, with a warning in Time when the clock cannot fit.
+- Choose Apply appearance to all widgets on copies with different content, tap actions, clocks and refresh times. Verify only the appearance was copied. Switch System paper between light and dark from the home screen with Telos in the background.
+
 ## Course checks
 - Open Learn and search Nyaya in the philosophy courses. Open the chapter, jump to the beginning through Outline, change size, then use the reflection link. Return to the reader without writing anything.
 - Open Thinkers, choose Patañjali, save the highlighted paragraph, switch to Library and open the saved reading. Confirm that it resumes at the Yoga discussion. Test 200 percent system text and return to the original setting.

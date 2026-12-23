@@ -21,3 +21,9 @@ Adds the offline study edition, searchable thinker questions, glossary, recall c
 - Automatic contrast adjusts text to the wallpaper on supported launchers. Manual text contrast and reduced transparency remain available.
 - The editor opens at the installed widget’s size. Each widget keeps its own settings.
 - Add a clock that follows the system’s 12- or 24-hour format. Optional seconds tick in the accent color, including on launchers that dropped seconds from styled clocks.
+
+# 0.5.3 • A better fit for Daily Wisdom
+- Edit an existing widget at its home-screen size or design a new one. Choose which copy receives your changes.
+- Preview style, text, content and time together. Save a design for manual placement when the launcher skips the pin confirmation.
+- Compact layouts give the quote more space across all styles. The clock sits beside the author on strips when space allows and above the quote on squares.
+- Hanging quotation marks align wrapped lines. Improved automatic contrast keeps glass widgets easier to read on dark or saturated wallpapers.

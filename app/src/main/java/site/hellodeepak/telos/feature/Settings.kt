@@ -1,8 +1,6 @@
 package site.hellodeepak.telos
 
 import android.app.*
-import android.appwidget.AppWidgetManager
-import android.content.ComponentName
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -83,30 +81,6 @@ fun ReadingControls(s: State, vm: Session) {
         Meta("Notifications are blocked. Allow them in Android Settings to receive reminders.")
     } else {
         Meta(if (s.has("reminder"))"Daily question around " + s.value("reminder") else "No reminders")
-    }
-}
-
-@Suppress("FunctionNaming") // Compose screen
-@Composable
-fun Widgets(vm: Session, go: (String) -> Unit) {
-    val ctx = LocalContext.current
-    val wm = AppWidgetManager.getInstance(ctx)
-    var ids by remember { mutableStateOf(ctx.widgets().toList()) }
-    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
-        ids = ctx.widgets().toList()
-        onPauseOrDispose {}
-    }
-    Title("Home screen widgets")
-    Prose("Daily Wisdom shares today’s thought. Resize it on your home screen. Each copy has its own settings.")
-    ids.forEach { Item("Daily Wisdom · $it", "Customize") { go("widget:$it") } }
-    Item("Preview sizes & themes") { go("widget:0") }
-    if (wm.isRequestPinAppWidgetSupported) {
-        Link("Add to home screen") { wm.requestPinAppWidget(ComponentName(ctx, Wisdom::class.java), null, null) }
-    } else {
-        Meta("Long press your home screen, open Widgets and select Telos.")
-    }
-    ResetButton("Reset all widgets", "Reset all installed widget layouts and schedules?") {
-        vm.runOp { resetPanel(panels.first { it.id == "widgets" }) }
     }
 }
 

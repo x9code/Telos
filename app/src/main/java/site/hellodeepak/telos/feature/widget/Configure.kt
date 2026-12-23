@@ -1,47 +1,35 @@
+@file:Suppress("FunctionNaming", "MagicNumber")
+
 package site.hellodeepak.telos
 
 import android.appwidget.AppWidgetManager
 import android.content.Intent
-import android.content.res.Configuration
 import android.os.Bundle
-import android.widget.FrameLayout
-import android.widget.ImageView
-import android.widget.RemoteViews
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.*
-import androidx.compose.ui.draw.*
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.*
-import androidx.compose.ui.text.font.*
-import androidx.compose.ui.unit.*
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.graphics.toColorInt
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
-import java.time.*
-import java.time.format.DateTimeFormatter
-import kotlinx.coroutines.Dispatchers
+import java.time.LocalTime
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -56,12 +44,11 @@ class Configure : ComponentActivity() {
         }
         enableEdgeToEdge()
         lifecycleScope.launch {
-            val theme = repo.theme.first()
-            val book = repo.book.await()
+            val theme = repo.dao.all().associate { it.id to it.value }.displayTheme(repo.theme.first(), LocalTime.now())
             setContent {
                 Paper(theme) {
-                    Column(Modifier.safeDrawingPadding().pageScroll().padding(22.dp)) {
-                        WidgetEditor(id, book, theme) {
+                    Box(Modifier.safeDrawingPadding()) {
+                        WidgetEditor(id, { finish() }) {
                             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
                             finish()
                         }
@@ -72,320 +59,299 @@ class Configure : ComponentActivity() {
     }
 }
 
-@Suppress("MagicNumber") // Neutral wallpaper swatches for checking widget opacity.
-private val previewColors = listOf(Color(0xffbdae9b), Color(0xff88877e), Color(0xff636c63))
-
 @Composable
-private fun rememberWidgetSize(id: Int): WidgetSize? {
-    val context = LocalContext.current
-    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val scope = rememberCoroutineScope()
-    var home by remember(id, landscape) { mutableStateOf(if (id == 0) previewSizes["Medium"] else null) }
-    LifecycleResumeEffect(id, landscape) {
-        val job = scope.launch {
-            if (id > 0) {
-                home = withContext(Dispatchers.IO) {
-                    AppWidgetManager.getInstance(context).getAppWidgetOptions(id).currentWidgetSize(landscape)
-                }
-            }
-        }
-        onPauseOrDispose { job.cancel() }
-    }
-    return home
-}
-
-@Composable fun WidgetEditor(id: Int, b: Book, theme: String, back: () -> Unit) {
-    val ctx = LocalContext.current
-    val repo = ctx.repo
-    val scope = rememberCoroutineScope()
-    var encoded by rememberSaveable(id) { mutableStateOf("") }
-    var message by remember { mutableStateOf("") }
-    LaunchedEffect(id) { if (encoded.isEmpty()) encoded = Json.encodeToString(repo.style(id)) }
-    val home = rememberWidgetSize(id)
-    if (encoded.isEmpty() || home == null) {
-        Meta("Loading appearance…")
-        return
-    }
-    val s = remember(encoded) { Json.decodeFromString<Style>(encoded) }
-    fun change(next: Style) {
-        encoded = Json.encodeToString(next)
-    }
-    val extras = listOf(s.reflect, s.bookmark, s.brand, s.date, s.source).any { it }
-    var format by remember(id, home) { mutableStateOf(home.format) }
-    val size = if (format == home.format) home else previewSizes.getValue(format)
-    val previewArea = remember { BringIntoViewRequester() }
-    var revealGlass by remember { mutableStateOf(false) }
-    LaunchedEffect(revealGlass) {
-        if (revealGlass) {
-            previewArea.bringIntoView()
-            revealGlass = false
-        }
-    }
-    val preview by produceState<Pair<Thought, Tile>?>(null, s.filter, s.time, s.ownTime, s.author, s.marks, s.tap) {
-        val thought = repo.daily(s)
-        value = thought to repo.tile(s, thought)
-    }
-    val tile = preview?.second
-    Title("Daily Wisdom")
-    Meta(if (id == 0) "Preview · Add Telos from your launcher’s widget picker." else "Home screen · Widget $id")
-    Gap()
-    val prefs = LocalPrefs.current
-    val external by produceState(setOf<String>(), prefs == null) {
-        if (prefs == null) {
-            val keys = listOf("opaque", "contrast", "still", "noDecor")
-            value = keys.filter { repo.dao.read(it) != null }.toSet()
-        }
-    }
-    val opaque = listOf("opaque", "contrast").any { prefs?.has(it) == true || it in external }
-    val still = prefs?.motionOff() == true || "still" in external || "noDecor" in external
-    val transparent = s.translucentPaper
-    val wallpaper by produceState<WidgetWallpaper?>(null, transparent) {
-        value = if (transparent) withContext(Dispatchers.IO) { ctx.homeColors() } else null
-    }
-    val sample = s.forWallpaper(wallpaper).accessiblePaper(opaque)
-    val backdrop = Brush.linearGradient(
-        wallpaper?.takeIf { transparent }?.let { listOf(Color(it.primary), Color(it.secondary)) }
-            ?: previewColors
-    )
-    Column(Modifier.bringIntoViewRequester(previewArea)) {
-        Box(
-            Modifier.fillMaxWidth().background(backdrop, RoundedCornerShape(26.dp))
-                .then(if (still) Modifier else Modifier.animateContentSize()).padding(14.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            val hostDensity = LocalResources.current.displayMetrics.density
-            Box(Modifier.previewAt(size, hostDensity)) {
-                val (w, h) = size
-                val t = preview?.first
-                val data = tile
-                if (t != null && data != null) {
-                    val appearance = sample.copy(opacity = 100, glassIntensity = 100)
-                    val views by produceState<RemoteViews?>(null, appearance, data, theme, w, h, t, wallpaper) {
-                        value = withContext(Dispatchers.Default) {
-                            val frame = WidgetFrame(-1, appearance, data, theme, b.chapter(t).work, t.id, wallpaper)
-                            ctx.render(frame, w, h)
-                        }
-                    }
-                    views?.let { WidgetSample(it, sample, data, still || opaque, wallpaper) }
-                }
-            }
-        }
-        if (s.isGlass) GlassControls(s, opaque, ::change)
-    }
-    Choices(previewSizes.keys.toList(), format) { format = it }
-    if (opaque && transparent) {
-        Meta("Accessibility settings keep this widget opaque.")
-    } else if (s.adaptive && wallpaper != null) {
-        Meta("Based on your wallpaper colors. Contrast may vary by position.")
-    } else if (s.opacity < 100) {
-        Meta("Check the contrast on your own wallpaper.")
-    }
-    SwitchRow("Show current time", s.showTime) { change(s.copy(showTime = it)) }
-    if (s.showTime) SwitchRow("Show seconds", s.showSeconds) { change(s.copy(showSeconds = it)) }
-    if (format != "Large" && tile?.canSave == true && extras) {
-        Link("Preview extras at large size") { format = "Large" }
-    }
-    if (id > 0) {
-        Primary("Save changes") {
-            scope.launch {
-                runCatching {
-                    repo.dao.put(Record("widget$id", encoded))
-                    ctx.updateWidgets()
-                }.onSuccess { back() }.onFailure { message = "Unable to update. Check the widget is still installed." }
-            }
-        }
-    }
-    if (message.isNotEmpty()) Meta(message)
-    Section("Paper")
-    PaperChoices(s.theme) {
-        change(s.selectPaper(it))
-        revealGlass = it in glassPapers
-    }
-    if (!s.isGlass) PaperOpacity(s, opaque, ::change)
-    Choices(listOf("Serif", "Sans", "Italic", "Medium"), s.font) { change(s.copy(font = it)) }
-    Choices(listOf("Left", "Center", "Right"), s.align) { change(s.copy(align = it)) }
-    Meta("Type adjustment · ${s.size} sp")
-    Slider(s.size.toFloat(), { change(s.copy(size = it.toInt())) }, valueRange = -4f..8f)
-    Meta("Padding adjustment · ${s.padding} dp")
-    Slider(s.padding.toFloat(), { change(s.copy(padding = it.toInt())) }, valueRange = -6f..12f)
-    Section("Content")
-    var group by rememberSaveable { mutableStateOf("Daily choices") }
-    Choices(listOf("Daily choices", "Thinker", "School", "Topic"), group) { group = it }
-    Choices(
-        when (group) {
-            "Thinker" -> b.chapters.map { it.name }
-            "School" -> b.chapters.map { it.school }.distinct()
-            "Topic" -> b.chapters.map { it.topic }
-            else -> listOf("Daily", "Saved", "Questions", "Practice", "Evening", "Time reflection", "Concept", "Continue reading", "Quick journal")
-        },
-        s.filter
-    ) { change(s.copy(filter = it)) }
-    Meta("Selected · ${s.filter}. Saved falls back to Daily when empty.")
-    if (tile?.canSave == true) {
-        Section("Attribution & actions")
-        SwitchRow("Quotation marks", s.marks) { change(s.copy(marks = it)) }
-        SwitchRow("Author", s.author) { change(s.copy(author = it)) }
-        Meta("Resize the widget to reveal details. Save and Reflect need a large widget.")
-        SwitchRow("Source", s.source) { change(s.copy(source = it)) }
-        SwitchRow("Date", s.date) { change(s.copy(date = it)) }
-        SwitchRow("Telos wordmark", s.brand) { change(s.copy(brand = it)) }
-        SwitchRow("Bookmark", s.bookmark) { change(s.copy(bookmark = it)) }
-        SwitchRow("Reflect", s.reflect) { change(s.copy(reflect = it)) }
-        Meta("Tap to open")
-        Choices(listOf("Meaning", "Today", "Profile", "Reflect"), s.tap) { change(s.copy(tap = it)) }
-    }
-    Meta("Corner radius")
-    Choices(listOf("Square", "Soft", "Round"), s.radius) { change(s.copy(radius = it)) }
-    SwitchRow("Use Today refresh time", s.followsApp) {
-        change(s.copy(ownTime = !it, time = if (it) "00:00" else s.time))
-    }
-    if (!s.followsApp) ClockPicker("Daily refresh", s.time) { change(s.copy(time = it, ownTime = true)) }
-    Meta("Refresh widget layout and actions")
-    Choices(
-        listOf("Daily", "1 hour", "3 hours", "6 hours"),
-        if (s.interval == 0) {
-            "Daily"
-        } else if (s.interval == 1) {
-            "1 hour"
+fun Widgets(vm: Session, go: (String) -> Unit) {
+    Title("Home screen widgets")
+    WithWidgetHome { home ->
+        val pending = home.next
+        if (home.copies.isEmpty()) {
+            val example = WidgetCopy(0, pending?.style ?: Style(), previewSizes.getValue("Medium"), 1)
+            WidgetPreview(example, home, rememberContent(example.style), Modifier.fillMaxWidth(), false)
+            Gap()
+            Primary("Design a new widget") { go("widget:0") }
         } else {
-            "${s.interval} hours"
+            Meta("Tap your widget to edit it. Save updates that copy on your home screen.")
+            home.copies.forEach { copy ->
+                key(copy.id) { WidgetEntry(copy, home) { go("widget:${copy.id}") } }
+            }
+            Link("Design a new widget") { go("widget:0") }
         }
-    ) {
-        change(s.copy(interval = it.substringBefore(" ").toIntOrNull() ?: 0))
-    }
-    Meta("Android may delay refresh while asleep.")
-    Link("Reset preview to defaults") { change(Style()) }
-    if (id > 0 && ctx.widgets().size > 1) {
-        Link("Apply appearance to all widgets") {
-            scope.launch {
-                ctx.widgets().forEach { other ->
-                    val old = repo.style(other)
-                    repo.dao.put(
-                        Record(
-                            "widget$other",
-                            Json.encodeToString(
-                                s.copy(
-                                    filter = old.filter,
-                                    tap = old.tap,
-                                    time = old.time,
-                                    ownTime = old.ownTime,
-                                    interval = old.interval
-                                )
-                            )
-                        )
-                    )
-                }
-                ctx.updateWidgets()
-                message = "Appearance applied"
+        if (pending != null) {
+            Gap(12)
+            Meta("Design ready for $PLACEMENT_MINUTES minutes. Add Telos from your home screen’s Widgets menu.")
+            Link("Cancel pending design") { vm.runOp { cancelPlacement(pending.token) } }
+        } else if (!home.canPin) {
+            Meta("To add a widget, long press your home screen and choose Widgets → Telos.")
+        }
+        if (home.copies.isNotEmpty()) {
+            Gap()
+            ResetButton("Reset all widgets", "Reset all installed widget layouts and schedules?") {
+                vm.runOp { resetPanel(panels.first { it.id == "widgets" }) }
             }
         }
     }
-    Gap(32)
 }
 
-@Suppress("FunctionNaming", "MagicNumber")
 @Composable
-private fun PaperChoices(selected: String, choose: (String) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        (glassPapers + "Transparent" + palettes.keys + listOf("Application", "System")).forEach { name ->
-            val paper = palettes[name]?.first()
-            FilterChip(
-                selected = selected == name,
-                onClick = { choose(name) },
-                label = { Text(name, fontFamily = sans) },
-                leadingIcon = if (name in glassPapers) {
-                    { GlassSwatch(name == SOFT_GLASS) }
-                } else if (paper == null) {
-                    null
-                } else {
-                    {
-                        val shape = androidx.compose.foundation.shape.CircleShape
-                        Box(
-                            Modifier.size(18.dp)
-                                .background(Color(("#" + paper).toColorInt()), shape)
-                                .border(1.dp, quiet.copy(alpha = .35f), shape)
-                        )
-                    }
-                },
-                shape = appShape(),
-                modifier = Modifier.heightIn(min = targetHeight(48))
-            )
+private fun WidgetEntry(copy: WidgetCopy, home: WidgetHome, edit: () -> Unit) {
+    val style = copy.style
+    val size = copy.size
+    Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Edit widget", onClick = edit).padding(vertical = 14.dp)) {
+        WidgetPreview(copy, home, rememberContent(style), Modifier.fillMaxWidth().heightIn(max = 184.dp), false)
+        Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("${style.filter} · ${style.theme}", color = ink, fontFamily = serif, fontSize = 19.sp)
+                Text(
+                    "${size.format} · ${size.width} × ${size.height} dp",
+                    fontSize = 13.sp,
+                    color = quiet,
+                    fontFamily = sans
+                )
+            }
+            Text("Edit widget  ›", fontFamily = sans, color = accent, modifier = Modifier.padding(start = 10.dp))
         }
     }
 }
 
-@Suppress("MagicNumber")
-private val glassBackdrop = listOf(Color(0xff583e36), Color(0xffcf8969), Color(0xffe8b57c), Color(0xff664337))
+// JSON is only used at the saved-state boundary, never on the slider's hot path.
+@Stable
+internal class WidgetDraft(val initial: Style, current: Style = initial) {
+    var style by mutableStateOf(current)
+        private set
+    var busy by mutableStateOf(false)
+    var message by mutableStateOf("")
+    val dirty get() = style != initial
 
-@Suppress("FunctionNaming", "MagicNumber")
-@Composable
-private fun GlassSwatch(soft: Boolean) {
-    val colors = if (soft) listOf(Color(0xffc19c88), Color(0xfff5d5ab)) else glassBackdrop
-    val shape = androidx.compose.foundation.shape.CircleShape
-    Box(
-        Modifier.size(18.dp)
-            .background(Brush.linearGradient(colors), shape)
-            .border(1.dp, Color.White.copy(alpha = .7f), shape)
-    )
+    fun change(next: Style) {
+        if (!busy) {
+            style = next
+            message = ""
+        }
+    }
+
+    companion object {
+        val saver = listSaver<WidgetDraft, String>(
+            save = { listOf(Json.encodeToString(it.initial), Json.encodeToString(it.style)) },
+            restore = { WidgetDraft(Json.decodeFromString(it[0]), Json.decodeFromString(it[1])) }
+        )
+    }
 }
 
-@Suppress("FunctionNaming")
 @Composable
-private fun WidgetSample(views: RemoteViews, style: Style, tile: Tile, still: Boolean, wallpaper: WidgetWallpaper?) {
-    AndroidView(
-        factory = {
-            object : FrameLayout(it) {
-                override fun onInterceptTouchEvent(ev: android.view.MotionEvent?) = true
+fun WidgetEditor(id: Int, cancel: (() -> Unit)? = null, back: () -> Unit) {
+    val exit = cancel ?: back
+    WithWidgetHome { home ->
+        val installed = home.copies.find { it.id == id }
+        if (id > 0 && installed == null) {
+            Column(Modifier.padding(22.dp)) {
+                Link("‹  Back", exit)
+                Title("Widget removed")
+                Meta("Choose another widget or add a new one from your home screen.")
+            }
+            return@WithWidgetHome
+        }
+        val copy = installed ?: WidgetCopy(0, home.next?.style ?: Style(), previewSizes.getValue("Medium"), 1)
+        EditorSession(copy, home, exit, back)
+    }
+}
+
+@Composable
+private fun EditorSession(copy: WidgetCopy, home: WidgetHome, exit: () -> Unit, back: () -> Unit) {
+    val id = copy.id
+    val draft = rememberSaveable(id, saver = WidgetDraft.saver) { WidgetDraft(copy.style) }
+    val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
+    var discard by rememberSaveable { mutableStateOf(false) }
+    var chooseTarget by rememberSaveable { mutableStateOf(false) }
+    var token by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(token) {
+        if (token.isNotEmpty()) {
+            pinnedDesigns.first { it == token }
+            back()
+        }
+    }
+    fun leave() {
+        if (draft.busy) return
+        if (draft.dirty && id > 0) discard = true else exit()
+    }
+    BackHandler { leave() }
+    if (discard) {
+        AlertDialog(
+            onDismissRequest = { discard = false },
+            title = { Text("Discard changes?", fontFamily = serif) },
+            text = { Text("Your home screen will keep the last saved design.") },
+            confirmButton = { Link("Discard", exit) },
+            dismissButton = { Link("Keep editing") { discard = false } }
+        )
+    }
+    fun save(target: Int, all: Boolean) {
+        if (draft.busy) return
+        token = if (target == 0) newPinToken() else ""
+        scope.launch { if (draft.submit(ctx, target, home, token, all)) back() }
+    }
+    if (chooseTarget) {
+        DesignDestination(home, { chooseTarget = false }) { target ->
+            chooseTarget = false
+            save(target, false)
+        }
+    }
+    EditorLayout(copy, home, draft, ::leave) { all ->
+        if (id == 0 && home.copies.isNotEmpty()) chooseTarget = true else save(id, all)
+    }
+}
+
+@Composable
+internal fun DesignDestination(home: WidgetHome, dismiss: () -> Unit, select: (Int) -> Unit) {
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text("Where should this design go?", fontFamily = serif) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Meta("Update one widget with this design and its settings, or add a separate copy.")
+                home.copies.forEachIndexed { index, copy ->
+                    val style = copy.style
+                    val label = if (home.copies.size == 1) "Update home widget" else "Update widget ${index + 1}"
+                    val detail = "${style.filter} · ${style.theme} · ${copy.size.format}"
+                    Item(label, detail) { select(copy.id) }
+                }
+                Link("Add another widget") { select(0) }
             }
         },
-        modifier = Modifier.fillMaxSize().lensTouch(style, still, wallpaper)
-            .clearAndSetSemantics { contentDescription = tile.text + " " + tile.by },
-        update = { host ->
-            // Both sliders can update a mounted preview without reinflating the widget.
-            if (host.tag !== views) {
-                host.removeAllViews()
-                host.addView(views.apply(host.context, host))
-                host.tag = views
-            }
-            host.findViewById<ImageView>(R.id.paper).imageAlpha = widgetAlpha(style.opacity)
-            host.findViewById<ImageView>(R.id.glass).imageAlpha = widgetAlpha(style.glassIntensity)
-        }
+        confirmButton = { Link("Cancel", dismiss) }
     )
 }
 
-@Suppress("FunctionNaming", "MagicNumber")
+private suspend fun WidgetDraft.submit(
+    ctx: android.content.Context,
+    id: Int,
+    home: WidgetHome,
+    token: String,
+    all: Boolean
+): Boolean {
+    busy = true
+    try {
+        if (id > 0) {
+            ctx.repo.saveWidget(id, style, all)
+            return true
+        }
+        ctx.repo.prepareWidget(style, token)
+        message = "Saved for $PLACEMENT_MINUTES minutes. Add Telos from your home screen if no prompt appears."
+        if (home.canPin) ctx.pinWidget(style, home, token)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: WidgetRemoved) {
+        message = "This widget has been removed from your home screen."
+    } catch (_: Exception) {
+        message = "Couldn’t update the home screen. Please try again."
+    } finally {
+        busy = false
+    }
+    return false
+}
+
 @Composable
-private fun GlassControls(style: Style, opaque: Boolean, change: (Style) -> Unit) {
-    Gap(12)
-    if (!opaque && style.theme == GLASS_PAPER) {
-        Choices(listOf("Clear", "Tinted"), if (style.glassTint) "Tinted" else "Clear") {
-            change(style.copy(glassTint = it == "Tinted"))
+private fun EditorLayout(
+    copy: WidgetCopy,
+    home: WidgetHome,
+    draft: WidgetDraft,
+    leave: () -> Unit,
+    submit: (Boolean) -> Unit
+) {
+    var format by rememberSaveable(copy.id) { mutableStateOf<String?>(null) }
+    val size = format?.let { previewSizes[it] } ?: copy.size
+    val sample = copy.copy(style = draft.style, size = size)
+    val content = rememberContent(draft.style)
+    val preview: @Composable (Modifier) -> Unit = { modifier ->
+        Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+            WidgetPreview(sample, home, content, Modifier.fillMaxWidth().weight(1f, fill = false))
+            SizeMenu(copy, size) { format = it }
         }
     }
-    Meta("${style.theme} · Intensity ${style.glassIntensity}%", accent)
-    Slider(
-        style.glassIntensity.toFloat(),
-        { change(style.copy(glassIntensity = it.toInt())) },
-        enabled = !opaque,
-        modifier = Modifier.semantics { contentDescription = "Glass intensity" },
-        valueRange = 0f..100f
-    )
-    PaperOpacity(style, opaque, change)
+    val controls: @Composable (Modifier) -> Unit = { modifier ->
+        Column(modifier) {
+            WidgetControls(sample, home, draft, content) { submit(true) }
+        }
+    }
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        EditorBar(copy.id, home, draft.busy, leave) { submit(false) }
+        if (draft.message.isNotEmpty()) {
+            Text(draft.message, Modifier.padding(horizontal = 18.dp), fontFamily = sans, color = accent)
+        }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            if (maxWidth > 570.dp && maxWidth > maxHeight) {
+                Row(Modifier.fillMaxSize()) {
+                    preview(Modifier.weight(.46f).padding(horizontal = 16.dp))
+                    controls(Modifier.weight(.54f))
+                }
+            } else {
+                val previewHeight = maxHeight * .43f
+                Column(Modifier.widthIn(max = 620.dp).fillMaxSize()) {
+                    preview(Modifier.heightIn(max = previewHeight).padding(horizontal = 18.dp))
+                    controls(Modifier.weight(1f))
+                }
+            }
+        }
+    }
 }
 
-@Suppress("FunctionNaming", "MagicNumber")
 @Composable
-private fun PaperOpacity(style: Style, opaque: Boolean, change: (Style) -> Unit) {
-    Meta("Opacity · ${if (opaque) 100 else style.opacity}%")
-    Slider(
-        if (opaque) 100f else style.opacity.toFloat(),
-        { change(style.copy(opacity = it.toInt())) },
-        enabled = !opaque,
-        modifier = Modifier.semantics { contentDescription = "Paper opacity" },
-        valueRange = 0f..100f
-    )
-    if (style.translucentPaper) {
-        SwitchRow("Automatic text contrast", style.autoContrast) { change(style.copy(autoContrast = it)) }
-        if (!style.autoContrast) SwitchRow("Light text", style.light) { change(style.copy(light = it)) }
+private fun EditorBar(id: Int, home: WidgetHome, busy: Boolean, back: () -> Unit, save: () -> Unit) {
+    val density = LocalDensity.current
+    val large = density.fontScale > 1.15f || LocalWindowInfo.current.containerSize.width < 360 * density.density
+    Row(
+        Modifier.widthIn(max = 850.dp).fillMaxWidth().padding(horizontal = 14.dp, vertical = 5.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Link("‹  Back", back)
+        if (!large) {
+            val title = if (id == 0) "New widget" else "Edit widget"
+            Text(title, Modifier.semantics { heading() }, fontFamily = serif, fontSize = 20.sp)
+        }
+        Button(
+            onClick = save,
+            enabled = !busy,
+            modifier = Modifier.heightIn(min = targetHeight(48)),
+            shape = CircleShape,
+            colors = ButtonDefaults.buttonColors(containerColor = ink, contentColor = MaterialTheme.colorScheme.surface)
+        ) {
+            val label = when {
+                busy -> "…"
+                id == 0 && home.copies.isEmpty() && home.canPin -> "Add"
+                else -> "Save"
+            }
+            Text(label, fontFamily = sans, fontSize = 15.sp)
+        }
+    }
+}
+
+@Composable
+private fun SizeMenu(copy: WidgetCopy, size: WidgetSize, choose: (String?) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val onHome = copy.id > 0 && copy.size == size
+    val hint = if (onHome) "Home size" else "Preview"
+    Box {
+        Link("$hint · ${size.format}  ▾") { expanded = true }
+        DropdownMenu(expanded, { expanded = false }) {
+            if (copy.id > 0) {
+                DropdownMenuItem(
+                    text = { Text("Home size · ${copy.size.width} × ${copy.size.height} dp", color = accent) },
+                    onClick = {
+                        expanded = false
+                        choose(null)
+                    }
+                )
+            }
+            previewSizes.forEach { (name, dimensions) ->
+                DropdownMenuItem(
+                    text = { Text(name, color = if (size == dimensions) accent else ink, fontFamily = sans) },
+                    onClick = {
+                        expanded = false
+                        choose(name)
+                    }
+                )
+            }
+            Text("Resize on your home screen.", Modifier.padding(16.dp), color = quiet, fontSize = 13.sp)
+        }
     }
 }

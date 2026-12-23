@@ -64,7 +64,7 @@ internal fun Modifier.lensTouch(style: Style, still: Boolean, wallpaper: WidgetW
         onDrawBehind {
             val power = style.glassIntensity / 100f
             clipPath(outline) {
-                val hardware = drawContext.canvas.nativeCanvas.isHardwareAccelerated
+                val hardware = pressure > 0f && drawContext.canvas.nativeCanvas.isHardwareAccelerated
                 if (Build.VERSION.SDK_INT >= 33 && lens != null && hardware) {
                     drawRect(lens.material(power, pressure, touch))
                 } else if (pressure > 0f) {

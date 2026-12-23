@@ -2,6 +2,7 @@ package site.hellodeepak.telos
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
 import android.text.format.DateFormat
@@ -38,6 +39,48 @@ class WidgetGlassTest {
         assertEquals("Medium", Bundle().currentWidgetSize(false).format)
     }
 
+    @Test fun quotationMarksHangInTheMargin() = runBlocking {
+        val thought = context.repo.daily()
+        val style = Style(theme = GLASS_PAPER, marks = true, showTime = true)
+        val tile = context.repo.tile(style, thought).copy(text = "“A silenced opinion might contain the part we missed.”")
+        val frame = WidgetFrame(-1, style, tile, "Ivory", "", thought.id)
+        val host = FrameLayout(context)
+        fun views(s: Style) = context.render(frame.copy(style = s), 360, 300)
+        val root = views(style).apply(context, host)
+        val quote = root.findViewById<TextView>(R.id.quote)
+        val open = root.findViewById<TextView>(R.id.open_quote)
+        val close = root.findViewById<TextView>(R.id.close_quote)
+        val density = context.resources.displayMetrics.density
+        fun exact(dp: Int) = View.MeasureSpec.makeMeasureSpec((dp * density).toInt(), View.MeasureSpec.EXACTLY)
+        fun layout() {
+            root.measure(exact(360), exact(300))
+            root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+        }
+        layout()
+        assertTrue(quote.lineCount > 1)
+        assertEquals(tile.text, open.text.toString() + quote.text)
+        assertEquals(open.right, quote.left)
+        assertEquals(open.top + open.baseline, quote.top + quote.baseline)
+        assertTrue(open.left >= 0 && open.width > 0)
+        assertEquals(View.GONE, close.visibility)
+        assertTrue(quote.contentDescription.toString().startsWith(tile.text))
+        views(style.copy(align = "Right")).reapply(context, root)
+        layout()
+        assertEquals(View.GONE, open.visibility)
+        assertEquals(View.VISIBLE, close.visibility)
+        assertEquals(quote.right, close.left)
+        assertEquals(quote.bottom, close.bottom)
+        assertEquals(tile.text, quote.text.toString() + close.text)
+        views(style.copy(align = "Center")).reapply(context, root)
+        assertEquals(View.GONE, close.visibility)
+        assertEquals(tile.text, quote.text.toString())
+        val plain = frame.copy(style = Style(), tile = context.repo.tile(Style(), thought))
+        context.render(plain, 360, 300).reapply(context, root)
+        assertEquals(View.GONE, open.visibility)
+        assertEquals(View.GONE, close.visibility)
+        assertEquals(thought.text, quote.text.toString())
+    }
+
     @Test fun longSourcesGetTheirOwnLine() = runBlocking {
         val thought = context.repo.daily()
         val tile = context.repo.tile(Style(), thought)
@@ -69,11 +112,22 @@ class WidgetGlassTest {
             fun views(s: Style) = context.render(WidgetFrame(-1, s, tile, "Ivory", "", thought.id), width, height)
             val root = views(style).apply(context, FrameLayout(context))
             val strip = height == 64
-            val clock = root.findViewById<View>(if (strip) R.id.strip_clock else R.id.widget_clock)
-            val time = clock.findViewById<TextClock>(if (strip) R.id.strip_time else R.id.widget_time)
-            val seconds = clock.findViewById<TextClock>(if (strip) R.id.strip_seconds else R.id.widget_seconds)
-            val colon = clock.findViewById<TextView>(if (strip) R.id.strip_colon else R.id.widget_colon)
-            val period = clock.findViewById<TextClock>(if (strip) R.id.strip_period else R.id.widget_period)
+            val inline = strip && root.findViewById<View>(R.id.byline).visibility == View.GONE
+            val group = when {
+                inline -> R.id.inline_clock
+                strip -> R.id.strip_clock
+                else -> R.id.widget_clock
+            }
+            val clock = root.findViewById<View>(group)
+            val fields = when {
+                inline -> listOf(R.id.inline_time, R.id.inline_colon, R.id.inline_seconds, R.id.inline_period)
+                strip -> listOf(R.id.strip_time, R.id.strip_colon, R.id.strip_seconds, R.id.strip_period)
+                else -> listOf(R.id.widget_time, R.id.widget_colon, R.id.widget_seconds, R.id.widget_period)
+            }
+            val time = clock.findViewById<TextClock>(fields[0])
+            val colon = clock.findViewById<TextView>(fields[1])
+            val seconds = clock.findViewById<TextClock>(fields[2])
+            val period = clock.findViewById<TextClock>(fields[3])
             assertEquals(View.VISIBLE, clock.visibility)
             assertEquals(View.VISIBLE, seconds.visibility)
             assertEquals(":", colon.text.toString())
@@ -93,6 +147,58 @@ class WidgetGlassTest {
             views(style.copy(showTime = false)).reapply(context, root)
             assertEquals(View.GONE, clock.visibility)
             assertEquals(thought.text, root.findViewById<TextView>(R.id.quote).text.toString())
+        }
+    }
+
+    @Test fun systemPaperFollowsTheHostWithoutRebuildingTheWidget() = runBlocking {
+        val content = context.repo.widgetContent(Style())
+        for (paper in listOf("System", "Application")) {
+            val frame = content.frame(0, Style(theme = paper), "System", null)
+            val views = context.render(frame, 330, 252)
+            for (mode in listOf(Configuration.UI_MODE_NIGHT_YES, Configuration.UI_MODE_NIGHT_NO)) {
+                val host = context.createConfigurationContext(Configuration().apply { uiMode = mode })
+                val root = views.apply(host, FrameLayout(host))
+                val quote = root.findViewById<TextView>(R.id.quote).currentTextColor
+                val background = root.findViewById<ImageView>(R.id.paper).imageTintList!!.defaultColor
+                assertEquals(mode == Configuration.UI_MODE_NIGHT_YES, Color.luminance(quote) > .5f)
+                assertEquals(mode == Configuration.UI_MODE_NIGHT_NO, Color.luminance(background) > .5f)
+            }
+        }
+    }
+
+    @Test fun shortNarrowWidgetKeepsSpaceForTheQuote() = runBlocking {
+        val style = Style(theme = SOFT_GLASS, showTime = true, showSeconds = true)
+        val frame = context.repo.widgetContent(style).frame(0, style, "Ivory", null)
+        val root = context.render(frame, 106, 48).apply(context, FrameLayout(context))
+        val density = context.resources.displayMetrics.density
+        fun exact(dp: Int) = View.MeasureSpec.makeMeasureSpec((dp * density).toInt(), View.MeasureSpec.EXACTLY)
+        root.measure(exact(106), exact(48))
+        root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+        assertEquals(View.GONE, root.findViewById<View>(R.id.strip_clock).visibility)
+        assertEquals(View.GONE, root.findViewById<View>(R.id.inline_clock).visibility)
+        assertTrue(root.findViewById<View>(R.id.quote).width >= 60 * density)
+    }
+
+    @Test fun previewAndHostRenderTheSameDesignWithoutPreviewActions() = runBlocking {
+        val style = Style(theme = SOFT_GLASS, marks = true, showTime = true, showSeconds = true, date = true)
+        val content = context.repo.widgetContent(style)
+        val palette = WidgetWallpaper(Color.WHITE, Color.LTGRAY, true)
+        val frame = content.frame(0, style.forWallpaper(palette), "Ivory", palette)
+        val parent = FrameLayout(context)
+        val sample = context.render(frame, 330, 180).apply(context, parent)
+        val actual = context.render(frame.copy(id = 12345), 330, 180).apply(context, parent)
+        assertTrue(!sample.findViewById<View>(R.id.panel).hasOnClickListeners())
+        assertTrue(actual.findViewById<View>(R.id.panel).hasOnClickListeners())
+        for (id in listOf(R.id.date, R.id.quote, R.id.open_quote, R.id.author, R.id.widget_source)) {
+            val left = sample.findViewById<TextView>(id)
+            val right = actual.findViewById<TextView>(id)
+            assertEquals(left.text.toString(), right.text.toString())
+            assertEquals(left.currentTextColor, right.currentTextColor)
+            assertEquals(left.textSize, right.textSize)
+            assertEquals(left.visibility, right.visibility)
+        }
+        for (id in listOf(R.id.paper, R.id.glass)) {
+            assertEquals(sample.findViewById<ImageView>(id).imageAlpha, actual.findViewById<ImageView>(id).imageAlpha)
         }
     }
 
@@ -179,6 +285,100 @@ class WidgetGlassTest {
                     assertEquals(!white, Color.luminance(tint) > 0.5f)
                 }
             }
+        }
+    }
+
+    @Test fun manualPinUsesTheSubmittedDesignOnlyOnce() = runBlocking {
+        val repo = context.repo
+        val first = 987001
+        val second = 987002
+        val style = Style(theme = GLASS_PAPER, opacity = 0, marks = true, showTime = true, showSeconds = true)
+        val token = newPinToken()
+        val existing = context.widgets()
+        try {
+            repo.prepareWidget(style, token)
+            repo.finishPlacement(existing)
+            assertEquals(token, repo.dao.read(NEXT_WIDGET).placement()?.token)
+            repo.finishPlacement(existing + first)
+            assertEquals(style, repo.style(first))
+            assertEquals(null, repo.dao.read(NEXT_WIDGET))
+            repo.finishPlacement(existing + first + second)
+            assertEquals(null, repo.dao.read("widget$second"))
+            repo.prepareWidget(Style(), token)
+            repo.finishPlacement(existing + first)
+            assertEquals(style, repo.style(first))
+        } finally {
+            repo.cancelPlacement(token)
+            repo.dao.remove("widget$first")
+            repo.dao.remove("widget$second")
+        }
+    }
+
+    @Test fun compactLayoutsSeparateThePassageFromTheClockAcrossPapers() = runBlocking {
+        val style = Style(showTime = true, showSeconds = true, marks = true)
+        val content = context.repo.widgetContent(style)
+        val density = context.resources.displayMetrics.density
+        fun exact(dp: Int) = View.MeasureSpec.makeMeasureSpec((dp * density).toInt(), View.MeasureSpec.EXACTLY)
+        for (paper in palettes.keys + glassPapers + listOf("Transparent", "System", "Application")) {
+            val frame = content.frame(0, style.selectPaper(paper), "Ivory", null)
+            for ((w, h) in listOf(356 to 84, 150 to 150)) {
+                val view = context.render(frame, w, h).apply(context, FrameLayout(context))
+                view.measure(exact(w), exact(h))
+                view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+                val quote = view.findViewById<View>(R.id.quote)
+                val author = view.findViewById<View>(R.id.byline)
+                val top = view.findViewById<View>(R.id.widget_clock)
+                val footer = view.findViewById<View>(R.id.strip_clock)
+                val inline = view.findViewById<View>(R.id.inline_clock)
+                assertEquals(1, listOf(top, footer, inline).count { it.visibility == View.VISIBLE })
+                assertTrue(quote.width > 0 && quote.height > 0)
+                if (h == 150) {
+                    assertEquals(View.VISIBLE, top.visibility)
+                } else if (author.visibility == View.VISIBLE) {
+                    assertEquals(View.VISIBLE, footer.visibility)
+                    assertTrue(quote.width > view.width * .8f)
+                    assertTrue(view.findViewById<View>(R.id.widget_author_row).right <= footer.left)
+                    assertTrue(view.findViewById<View>(R.id.quote_row).bottom <= author.top)
+                } else {
+                    assertEquals(View.VISIBLE, inline.visibility)
+                    assertTrue(quote.right <= inline.left)
+                }
+            }
+        }
+    }
+
+    @Test fun clearStripKeepsTheQuoteAndSecondsReadableOnRedAndWhite() = runBlocking {
+        val glass = Style(
+            theme = GLASS_PAPER,
+            opacity = 0,
+            glassIntensity = 100,
+            glassTint = true,
+            marks = true,
+            showTime = true,
+            showSeconds = true
+        )
+        val content = context.repo.widgetContent(glass)
+        for (background in listOf(Color.RED, Color.rgb(54, 0, 0), Color.WHITE)) {
+            val wall = WidgetWallpaper(background, background, false)
+            val style = glass.forWallpaper(wall)
+            val frame = content.frame(0, style, "Ivory", wall)
+            val root = context.render(frame, 356, 84).apply(context, FrameLayout(context))
+            val white = background != Color.WHITE
+            val inline = root.findViewById<View>(R.id.inline_clock).visibility == View.VISIBLE
+            val time = if (inline) R.id.inline_time else R.id.strip_time
+            val period = if (inline) R.id.inline_period else R.id.strip_period
+            val seconds = if (inline) R.id.inline_seconds else R.id.strip_seconds
+            for (id in listOf(R.id.quote, R.id.open_quote, time, period, R.id.widget_credit)) {
+                val word = root.findViewById<TextView>(id)
+                assertEquals(white, Color.luminance(word.currentTextColor) > .5f)
+                assertTrue(word.shadowRadius > 0f)
+            }
+            for (id in listOf(R.id.author, seconds)) {
+                val word = root.findViewById<TextView>(id)
+                assertEquals(Color.parseColor(if (white) "#F59B7A" else "#A9462A"), word.currentTextColor)
+                assertTrue(word.shadowRadius > 0f)
+            }
+            assertEquals(0, root.findViewById<ImageView>(R.id.paper).imageAlpha)
         }
     }
 

@@ -1,0 +1,5 @@
+<resources>
+    <style name="WisdomSystem" parent="WisdomOnDark">
+        <item name="android:textColorPrimary">#F0EFEA</item>
+    </style>
+</resources>

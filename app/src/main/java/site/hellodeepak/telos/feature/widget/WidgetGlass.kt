@@ -5,6 +5,7 @@ package site.hellodeepak.telos
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -97,6 +98,13 @@ private fun Canvas.drawLens(w: Float, h: Float, style: Style, shape: Path, color
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     val primary = colors?.primary ?: if (style.light) 0xff262624.toInt() else 0xfffaf9f5.toInt()
     val secondary = colors?.secondary ?: primary
+    // The launcher exposes wallpaper colors, not the pixels behind each letter. Keep
+    // some separation over local highlights even when the paper itself is transparent.
+    if (!soft && style.adaptive) {
+        paint.color = if (style.light) 0x38000000 else 0x30ffffff
+        drawPath(shape, paint)
+        paint.color = Color.WHITE
+    }
     paint.shader = if (soft) {
         diffusePaper(primary, secondary, w, h, style.light)
     } else {

@@ -61,7 +61,9 @@ This is one question you might find on **Today**. Read the idea behind it, check
 
 **Make the floating tabs your own.** Drag between tabs, change their order, or hide the bar while scrolling. Try clear glass, frosted glass, solid or minimal in the live preview. Adjust the selection bubble, reflections, motion and haptics. The active tab follows your accent in dark mode, too.
 
-**New in 0.5.0 · Daily Wisdom on glass.** In **Settings → Home screen widgets**, choose **Liquid Glass** for a clear or tinted edge, or **Soft Glass** for a quieter background. Adjust intensity and opacity separately. Automatic contrast adapts the text to your wallpaper, and the editor opens at the size of your installed widget. Turn on **Show current time** to add a clock, then **Show seconds** for two ticking accent digits.
+**New in 0.5.3 · A better fit for Daily Wisdom.** Open **Settings → Home screen widgets → Edit widget** to preview changes at the size you use and save directly to that widget. On short strips, the clock sits beside the author when space allows. On compact squares, it sits above the quote.
+
+**Daily Wisdom on glass.** In **Settings → Home screen widgets**, choose **Liquid Glass** for a clear or tinted edge, or **Soft Glass** for a quieter background. Adjust intensity and opacity separately. Automatic contrast adapts the text to your wallpaper, and the editor opens at the size of your installed widget. Turn on **Show current time** to add a clock, then **Show seconds** for two ticking accent digits.
 
 **Choose a rhythm.** Set the daily refresh time, favor shorter or longer passages, and avoid recent thoughts. Choose weekdays, quiet hours and private previews for six kinds of reminders. Give each Daily Wisdom widget its own appearance, refresh schedule and tap action.
 

@@ -19,7 +19,8 @@
 <activity android:name=".Configure" android:exported="true" android:theme="@style/Telos" android:excludeFromRecents="true">
 <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
 </activity>
-<receiver android:name=".Wisdom" android:label="Telos — Daily Wisdom" android:exported="false">
+<receiver android:name=".WidgetPinned" android:exported="false"/>
+  <receiver android:name=".Wisdom" android:label="Telos — Daily Wisdom" android:exported="false">
 <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
 <meta-data android:name="android.appwidget.provider" android:resource="@xml/wisdom"/>
 </receiver>

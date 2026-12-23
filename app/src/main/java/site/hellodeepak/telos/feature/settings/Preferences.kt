@@ -224,7 +224,7 @@ internal val panels = listOf(
         "widgets",
         "Home screen widgets",
         "pin add customize preview sizes theme transparency font typography alignment corners radius " +
-            "attribution tap refresh content schedule reset"
+            "glass clock seconds opacity attribution tap refresh content schedule reset"
     ),
     Panel(
         "storage",

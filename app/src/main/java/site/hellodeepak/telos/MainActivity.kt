@@ -226,6 +226,7 @@ private const val LIGHT_SURFACE = .4f
                             focus = when {
                                 page.startsWith("edit:") -> s.has("writeFocus")
                                 page.readingRoute() -> s.has("readerFocus")
+                                page.startsWith("widget:") -> true
                                 else -> false
                             }
                         }
@@ -240,6 +241,12 @@ private const val LIGHT_SURFACE = .4f
                         val scroll = rememberScrollState()
                         BackHandler(focus) { focus = false }
                         PageEnvironment(page, s, vm) {
+                            if (page.startsWith("widget:")) {
+                                Box(Modifier.fillMaxSize().navigationBarsPadding()) {
+                                    WidgetEditor(page.substringAfter(":").toIntOrNull() ?: 0) { go("back") }
+                                }
+                                return@PageEnvironment
+                            }
                             if (page.startsWith("study:")) {
                                 StudyPage(page, s, vm, go)
                                 return@PageEnvironment
@@ -297,11 +304,6 @@ private const val LIGHT_SURFACE = .4f
                                                 Title(it.title)
                                                 Reader(it, s, vm, go, page.substringAfterLast(":").toIntOrNull())
                                             } ?: Meta("Unavailable passage")
-                                            page.startsWith("widget:") -> WidgetEditor(
-                                                page.substringAfter(":").toIntOrNull() ?: 0,
-                                                s.book,
-                                                s.appearance()
-                                            ) { go("back") }
                                             page.startsWith("edit:") -> Editor(page.drop(5), s, vm, go)
                                             else -> s.book.entry(page)?.let { Detail(it, s, vm, go) } ?: Meta("This reading is unavailable in this edition.")
                                         }

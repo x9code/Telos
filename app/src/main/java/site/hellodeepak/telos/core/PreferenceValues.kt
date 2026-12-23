@@ -35,7 +35,10 @@ internal suspend fun Repository.resetPanel(panel: Panel?) {
     val groups = panel?.let { listOf(it) } ?: panels
     db.withTransaction {
         groups.flatMap { it.resetKeys }.forEach { dao.remove(it) }
-        if (panel == null || panel.id == "widgets") context.widgets().forEach { dao.remove("widget$it") }
+        if (panel == null || panel.id == "widgets") {
+            dao.remove(NEXT_WIDGET)
+            context.widgets().forEach { dao.remove("widget$it") }
+        }
     }
     if (panel == null || panel.id == "appearance") appearance("System")
     if (panel == null) setBackupSchedule(null)

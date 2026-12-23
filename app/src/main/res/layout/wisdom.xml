@@ -19,7 +19,7 @@
                 <ImageView android:id="@+id/sunrise"
                     android:tint="?android:attr/colorAccent" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/today"
                     android:layout_marginEnd="8dp" android:importantForAccessibility="no" />
-                <TextView android:id="@+id/date" android:textColor="?android:attr/colorAccent"
+                <TextView android:id="@+id/date" style="@style/WisdomInk" android:textColor="?android:attr/colorAccent"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
                     android:fontFamily="sans-serif-medium" android:letterSpacing="0.09" />
@@ -33,43 +33,58 @@
                 <TextClock android:id="@+id/widget_period" style="@style/WisdomClock.Period" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:id="@+id/quote"
+        <LinearLayout android:id="@+id/quote_row"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+            <TextView android:id="@+id/open_quote" style="@style/WisdomMark" android:layout_gravity="top" />
+            <TextView android:id="@+id/quote" style="@style/WisdomInk"
                 android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content"
                 android:includeFontPadding="false" android:ellipsize="end" android:maxLines="3"
                 android:textColor="?android:attr/textColorPrimary" android:textSize="20sp" android:fontFamily="serif"
                 android:text="A bowl owes its usefulness to the space inside." />
-            <LinearLayout android:id="@+id/strip_clock"
+            <TextView android:id="@+id/close_quote" style="@style/WisdomMark" android:layout_gravity="bottom" />
+            <LinearLayout android:id="@+id/inline_clock"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layoutDirection="ltr" android:visibility="gone">
-                <TextClock android:id="@+id/strip_time" style="@style/WisdomClock.Time" />
-                <TextView android:id="@+id/strip_colon" style="@style/WisdomClock.Colon" />
-                <TextClock android:id="@+id/strip_seconds" style="@style/WisdomClock.Seconds" />
-                <TextClock android:id="@+id/strip_period" style="@style/WisdomClock.Period" />
+                <TextClock android:id="@+id/inline_time" style="@style/WisdomClock.Time" />
+                <TextView android:id="@+id/inline_colon" style="@style/WisdomClock.Colon" />
+                <TextClock android:id="@+id/inline_seconds" style="@style/WisdomClock.Seconds" />
+                <TextClock android:id="@+id/inline_period" style="@style/WisdomClock.Period" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:id="@+id/byline"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:gravity="center_vertical" android:paddingTop="8dp">
-            <LinearLayout android:id="@+id/widget_author_row"
+            <LinearLayout android:id="@+id/widget_footer"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical">
-                <ImageView android:id="@+id/mini_sunrise"
-                    android:layout_width="16dp" android:layout_height="16dp" android:layout_marginEnd="6dp"
-                    android:src="@drawable/today" android:tint="?android:attr/colorAccent" android:importantForAccessibility="no" />
-                <TextView android:id="@+id/author"
+                android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+                <LinearLayout android:id="@+id/widget_author_row"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <ImageView android:id="@+id/mini_sunrise"
+                        android:layout_width="16dp" android:layout_height="16dp" android:layout_marginEnd="6dp"
+                        android:src="@drawable/today" android:tint="?android:attr/colorAccent" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/author" style="@style/WisdomInk"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
+                        android:textColor="?android:attr/colorAccent" android:textSize="13sp" android:fontFamily="sans-serif"
+                        android:text="Laozi" />
+                    <TextView android:id="@+id/widget_credit" style="@style/WisdomInk"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
+                        android:textColor="?android:attr/textColorPrimary" android:textSize="13sp" android:fontFamily="sans-serif"
+                        android:text=" · paraphrase" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/strip_clock"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
-                    android:textColor="?android:attr/colorAccent" android:textSize="13sp" android:fontFamily="sans-serif"
-                    android:text="Laozi" />
-                <TextView android:id="@+id/widget_credit"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
-                    android:textColor="?android:attr/textColorPrimary" android:textSize="13sp" android:fontFamily="sans-serif"
-                    android:text=" · paraphrase" />
+                    android:orientation="horizontal" android:layoutDirection="ltr" android:visibility="gone">
+                    <TextClock android:id="@+id/strip_time" style="@style/WisdomClock.Time" />
+                    <TextView android:id="@+id/strip_colon" style="@style/WisdomClock.Colon" />
+                    <TextClock android:id="@+id/strip_seconds" style="@style/WisdomClock.Seconds" />
+                    <TextClock android:id="@+id/strip_period" style="@style/WisdomClock.Period" />
+                </LinearLayout>
             </LinearLayout>
-            <TextView android:id="@+id/widget_source"
+            <TextView android:id="@+id/widget_source" style="@style/WisdomInk"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:includeFontPadding="false" android:ellipsize="end" android:maxLines="1"
                 android:textColor="?android:attr/textColorPrimary" android:textSize="13sp"
@@ -78,11 +93,11 @@
         <LinearLayout android:id="@+id/actions"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:paddingTop="6dp" android:orientation="horizontal" android:visibility="gone">
-            <TextView android:id="@+id/save"
+            <TextView android:id="@+id/save" style="@style/WisdomInk"
                 android:layout_height="48dp" android:layout_width="0dp" android:layout_weight="1"
                 android:gravity="center" android:fontFamily="sans-serif-medium" android:maxLines="1"
                 android:ellipsize="end" android:textColor="?android:attr/colorAccent" android:background="@drawable/widget_action" />
-            <TextView android:id="@+id/write"
+            <TextView android:id="@+id/write" style="@style/WisdomInk"
                 android:layout_height="48dp" android:layout_width="0dp" android:layout_weight="1"
                 android:gravity="center" android:layout_marginStart="6dp" android:maxLines="1"
                 android:ellipsize="end" android:fontFamily="sans-serif-medium" android:textColor="?android:attr/colorAccent" android:background="@drawable/widget_action" />

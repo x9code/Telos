@@ -4,7 +4,9 @@ package site.hellodeepak.telos
 
 import android.app.WallpaperColors
 import android.app.WallpaperManager
+import android.content.ComponentCallbacks
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -18,7 +20,7 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private const val LIGHT_THRESHOLD = 0.18
+private const val LIGHT_THRESHOLD = 0.23
 private const val SECONDARY_WEIGHT = 0.25f
 
 internal val Style.samplesWallpaper get() = adaptive || isGlass
@@ -33,19 +35,24 @@ internal fun Style.accessiblePaper(opaque: Boolean): Style {
 
 internal fun Style.forWallpaper(wallpaper: WidgetWallpaper?): Style {
     if (!adaptive || wallpaper == null) return this
-    // Around 0.18 relative luminance, black and white have equal contrast.
+    // Leave headroom for saturated backgrounds and small accent text on clear glass.
     val estimate = ColorUtils.blendARGB(wallpaper.primary, wallpaper.secondary, SECONDARY_WEIGHT)
     val bright = wallpaper.supportsDarkText || ColorUtils.calculateLuminance(estimate) >= LIGHT_THRESHOLD
     return copy(light = !bright)
 }
 
-internal fun Context.widgetLayout(style: Style): RemoteViews {
-    if (!style.adaptive) return RemoteViews(packageName, R.layout.wisdom)
-    val layout = if (style.light) R.layout.wisdom_on_dark else R.layout.wisdom_on_light
-    return RemoteViews(packageName, layout).apply {
-        // A launcher may know the actual region under this widget better than the global palette.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) setLightBackgroundLayoutId(R.layout.wisdom_on_light)
+internal fun Style.followsSystemPaper(app: String) = theme == "System" || (theme == "Application" && app == "System")
+
+internal fun Context.widgetLayout(style: Style, app: String): RemoteViews {
+    // Let the launcher resolve night resources even when Telos has no running process.
+    if (!style.adaptive) {
+        val paper = if (style.followsSystemPaper(app)) R.layout.wisdom_system else R.layout.wisdom
+        return RemoteViews(packageName, paper)
     }
+    val layout = if (style.light) R.layout.wisdom_on_dark else R.layout.wisdom_on_light
+    // Use one palette for the text, native clocks and glass. Some launchers request the
+    // light-background variant even over dark wallpaper, overriding a correct preview.
+    return RemoteViews(packageName, layout)
 }
 
 internal fun Context.homeColors(): WidgetWallpaper? {
@@ -58,6 +65,42 @@ internal fun Context.homeColors(): WidgetWallpaper? {
             WidgetWallpaper(primary, colors.secondaryColor?.toArgb() ?: primary, hint)
         }
     }.getOrNull()
+}
+
+// A font-scale change can alter how many lines fit without changing the widget bounds.
+// Some launchers also keep the old view tree through a night-mode change.
+internal object WidgetConfiguration {
+    private var listener: ComponentCallbacks? = null
+
+    @Synchronized
+    fun observe(app: Context, needed: Boolean) {
+        if (needed == (listener != null)) return
+        if (!needed) {
+            listener?.let(app::unregisterComponentCallbacks)
+            listener = null
+            return
+        }
+        val previous = Configuration(app.resources.configuration)
+        val callback = object : ComponentCallbacks {
+            @Deprecated("No retained resources to release")
+            override fun onLowMemory() = Unit
+
+            override fun onConfigurationChanged(newConfig: Configuration) {
+                val refit = previous.fontScale != newConfig.fontScale || previous.uiMode != newConfig.uiMode ||
+                    previous.densityDpi != newConfig.densityDpi
+                previous.setTo(newConfig)
+                if (refit) {
+                    WorkManager.getInstance(app).enqueueUniqueWork(
+                        "widgetConfiguration",
+                        ExistingWorkPolicy.REPLACE,
+                        OneTimeWorkRequestBuilder<DailyWorker>().build()
+                    )
+                }
+            }
+        }
+        app.registerComponentCallbacks(callback)
+        listener = callback
+    }
 }
 
 internal suspend fun Context.widgetWallpaper(needed: Boolean): WidgetWallpaper? = withContext(Dispatchers.IO) {

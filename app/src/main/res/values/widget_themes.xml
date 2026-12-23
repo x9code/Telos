@@ -1,15 +1,32 @@
 <resources>
+    <attr name="widgetTextShadow" format="color" />
+    <style name="WisdomInk">
+        <item name="android:shadowColor">?attr/widgetTextShadow</item>
+        <item name="android:shadowRadius">2.5</item>
+        <item name="android:shadowDy">1</item>
+    </style>
+    <style name="WisdomGlassDark" parent="WisdomOnDark">
+        <item name="widgetTextShadow">#D9000000</item>
+    </style>
+    <style name="WisdomGlassLight" parent="WisdomOnLight">
+        <item name="widgetTextShadow">#A6FFFFFF</item>
+    </style>
+    <style name="WisdomSystem" parent="WisdomOnLight">
+        <item name="android:textColorPrimary">#232320</item>
+    </style>
     <style name="WisdomOnLight">
+        <item name="widgetTextShadow">@android:color/transparent</item>
         <item name="android:colorBackground">#FAF9F5</item>
         <item name="android:textColorPrimary">#121210</item>
         <item name="android:colorAccent">@color/clay</item>
     </style>
     <style name="WisdomOnDark">
+        <item name="widgetTextShadow">@android:color/transparent</item>
         <item name="android:colorBackground">#262624</item>
         <item name="android:textColorPrimary">#FFFFFF</item>
         <item name="android:colorAccent">#F59B7A</item>
     </style>
-    <style name="WisdomClock">
+    <style name="WisdomClock" parent="WisdomInk">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:includeFontPadding">false</item>
@@ -36,5 +53,14 @@
         <item name="android:format12Hour">&#160;a</item>
         <!-- A zero-width literal keeps TextClock from falling back to the default time. -->
         <item name="android:format24Hour">&#8203;</item>
+    </style>
+    <style name="WisdomMark" parent="WisdomInk">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:visibility">gone</item>
     </style>
 </resources>

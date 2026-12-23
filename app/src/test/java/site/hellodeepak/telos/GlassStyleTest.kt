@@ -7,6 +7,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GlassStyleTest {
+    @Test fun manualPlacementRequiresOneNewIdAndExpires() {
+        val next = WidgetPlacement("request", Style(), setOf(2, 3), created = 10)
+        assertEquals(null, next.target(intArrayOf(2, 3)))
+        assertEquals(null, next.target(intArrayOf(0, 2, 3)))
+        assertEquals(null, next.target(intArrayOf(2, 3, 4, 5)))
+        assertEquals(4, next.target(intArrayOf(2, 3, 4)))
+        assertTrue(next.valid(11))
+        assertTrue(!next.valid(9))
+        assertTrue(!next.valid(10 + 15 * 60 * 1000L))
+    }
+
     @Test fun oldStylesKeepOpacityAndTextWhenSwitchingToGlass() {
         val old = Json.decodeFromString<Style>("""{"theme":"Transparent","opacity":29,"light":true}""")
         val glass = old.selectPaper(GLASS_PAPER)
@@ -34,6 +45,24 @@ class GlassStyleTest {
         assertTrue(!old.showTime && !old.showSeconds)
         val clock = old.copy(showTime = true, showSeconds = true)
         assertEquals(clock, Json.decodeFromString<Style>(Json.encodeToString(clock)))
+    }
+
+    @Test fun appearanceCopyLeavesPersonalContentAndActionsAlone() {
+        val mine = Style(
+            filter = "Questions", marks = true, author = false, bookmark = true, reflect = true,
+            showTime = true, showSeconds = true, tap = "Profile", time = "08:45", ownTime = true, interval = 3
+        )
+        val design = Style(
+            theme = GLASS_PAPER, opacity = 55, glassTint = true, glassIntensity = 88, light = true,
+            autoContrast = false, font = "Sans", size = 4, align = "Center", padding = 3, radius = "Round"
+        )
+        assertEquals(
+            design.copy(
+                filter = "Questions", marks = true, author = false, bookmark = true, reflect = true,
+                showTime = true, showSeconds = true, tap = "Profile", time = "08:45", ownTime = true, interval = 3
+            ),
+            mine.withAppearance(design)
+        )
     }
 
     @Test fun sliderIsBounded() {
